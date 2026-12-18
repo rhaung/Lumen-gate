@@ -1,0 +1,1788 @@
+/* ==========================================================================
+   Lumen Liquid Glass Design Tokens — Light & Dark Themes
+   ========================================================================== */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-base: #070b16;
+  --blob-1: rgba(99, 102, 241, 0.44);
+  --blob-2: rgba(14, 165, 233, 0.36);
+  --blob-3: rgba(192, 132, 252, 0.32);
+
+  /* Liquid Glass Card */
+  --glass-card-bg: linear-gradient(145deg, rgba(22, 29, 49, 0.68), rgba(13, 18, 34, 0.56));
+  --glass-card-border: rgba(255, 255, 255, 0.16);
+  --glass-card-top-highlight: rgba(255, 255, 255, 0.34);
+  --glass-card-shadow:
+    0 32px 84px -24px rgba(0, 0, 0, 0.72),
+    0 12px 32px -12px rgba(79, 70, 229, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --sheen-gradient: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 62%);
+
+  /* Liquid Glass Pill Bar (Source 1) */
+  --bar-bg: linear-gradient(180deg, rgba(24, 32, 54, 0.74), rgba(15, 21, 38, 0.66));
+  --bar-border: rgba(255, 255, 255, 0.16);
+  --bar-highlight: rgba(255, 255, 255, 0.28);
+  --bar-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --pill-indicator-bg: linear-gradient(145deg, rgba(163, 230, 53, 0.22), rgba(56, 189, 248, 0.18));
+  --pill-indicator-border: rgba(190, 242, 100, 0.48);
+  --pill-indicator-glow: 0 0 22px -4px rgba(163, 230, 53, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  --pill-idle-color: rgba(226, 232, 240, 0.72);
+  --pill-active-color: #d9f99d; /* Single crisp lime-yellow accent (Source 1) */
+
+  /* Typography */
+  --ink: #f8fafc;
+  --ink-muted: rgba(203, 213, 225, 0.76);
+  --placeholder: rgba(148, 163, 184, 0.72);
+
+  /* Liquid Glass Textbox */
+  --field-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.05));
+  --field-bg-focus: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(99, 102, 241, 0.09));
+  --field-border: rgba(255, 255, 255, 0.17);
+  --field-border-focus: rgba(129, 140, 248, 0.85);
+  --field-inner-top: rgba(255, 255, 255, 0.24);
+  --field-focus-ring: 0 0 0 4px rgba(99, 102, 241, 0.24), 0 12px 26px -14px rgba(56, 189, 248, 0.45);
+  --float-label-bg: rgba(19, 26, 46, 0.92);
+  --float-label-border: rgba(129, 140, 248, 0.42);
+  --icon-color: rgba(186, 199, 222, 0.82);
+
+  /* Accent & Liquid Buttons */
+  --accent: #818cf8;
+  --accent-strong: #6366f1;
+  --accent-2: #7c3aed;
+  --accent-cyan: #38bdf8;
+  --btn-ghost-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  --btn-ghost-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.10));
+  --btn-ghost-border: rgba(255, 255, 255, 0.22);
+
+  /* Session & Modal */
+  --session-bg: rgba(12, 17, 32, 0.84);
+  --session-pill-bg: rgba(99, 102, 241, 0.22);
+  --modal-backdrop: rgba(3, 7, 18, 0.62);
+  --strength-track: rgba(255, 255, 255, 0.14);
+
+  /* Toast */
+  --toast-bg: rgba(15, 23, 42, 0.88);
+  --toast-border: rgba(255, 255, 255, 0.16);
+  --toast-ink: #f8fafc;
+
+  --radius-card: 30px;
+  --radius-pill: 9999px;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-base: #e9effb;
+  --blob-1: rgba(99, 102, 241, 0.32);
+  --blob-2: rgba(56, 189, 248, 0.34);
+  --blob-3: rgba(244, 114, 182, 0.26);
+
+  /* Liquid Glass Card (Frosted Crystal Light) */
+  --glass-card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(246, 249, 255, 0.56));
+  --glass-card-border: rgba(255, 255, 255, 0.76);
+  --glass-card-top-highlight: rgba(255, 255, 255, 0.95);
+  --glass-card-shadow:
+    0 32px 76px -26px rgba(49, 46, 129, 0.24),
+    0 10px 28px -12px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --sheen-gradient: linear-gradient(125deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.12) 34%, transparent 62%);
+
+  /* Liquid Glass Pill Bar */
+  --bar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(241, 245, 255, 0.56));
+  --bar-border: rgba(255, 255, 255, 0.82);
+  --bar-highlight: rgba(255, 255, 255, 0.95);
+  --bar-shadow: 0 14px 32px -12px rgba(49, 46, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --pill-indicator-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.16), rgba(14, 165, 233, 0.18));
+  --pill-indicator-border: rgba(99, 102, 241, 0.42);
+  --pill-indicator-glow: 0 6px 18px -6px rgba(79, 70, 229, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --pill-idle-color: rgba(51, 65, 85, 0.72);
+  --pill-active-color: #4338ca;
+
+  /* Typography */
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --placeholder: #64748b;
+
+  /* Liquid Glass Textbox */
+  --field-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.52));
+  --field-bg-focus: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(238, 242, 255, 0.74));
+  --field-border: rgba(15, 23, 42, 0.14);
+  --field-border-focus: rgba(99, 102, 241, 0.78);
+  --field-inner-top: rgba(255, 255, 255, 0.95);
+  --field-focus-ring: 0 0 0 4px rgba(99, 102, 241, 0.16), 0 12px 24px -14px rgba(79, 70, 229, 0.32);
+  --float-label-bg: rgba(255, 255, 255, 0.94);
+  --float-label-border: rgba(99, 102, 241, 0.28);
+  --icon-color: #64748b;
+
+  /* Accent & Liquid Buttons */
+  --accent: #4f46e5;
+  --accent-strong: #4f46e5;
+  --accent-2: #7c3aed;
+  --accent-cyan: #0ea5e9;
+  --btn-ghost-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.54));
+  --btn-ghost-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(238, 242, 255, 0.80));
+  --btn-ghost-border: rgba(15, 23, 42, 0.14);
+
+  /* Session & Modal */
+  --session-bg: rgba(255, 255, 255, 0.76);
+  --session-pill-bg: rgba(79, 70, 229, 0.12);
+  --modal-backdrop: rgba(15, 23, 42, 0.34);
+  --strength-track: rgba(15, 23, 42, 0.10);
+
+  /* Toast */
+  --toast-bg: rgba(15, 23, 42, 0.88);
+  --toast-border: rgba(255, 255, 255, 0.14);
+  --toast-ink: #f8fafc;
+}
+
+/* Circular Theme Wipe via View Transitions (Source 4) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  clip-path: circle(0px at var(--wipe-x, 50%) var(--wipe-y, 40px));
+  animation: theme-circle-wipe 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes theme-circle-wipe {
+  to {
+    clip-path: circle(150vmax at var(--wipe-x, 50%) var(--wipe-y, 40px));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", "Noto Sans TC", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.3s ease;
+}
+
+@media (min-height: 730px) {
+  html,
+  body {
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Atmospheric Aurora Background (enhances Liquid Glass blur & refraction)
+   ========================================================================== */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  opacity: 0.92;
+  will-change: transform;
+}
+
+.ambient-blob--1 {
+  width: 540px;
+  height: 540px;
+  top: -120px;
+  left: -80px;
+  background: var(--blob-1);
+  animation: blob-drift-1 18s ease-in-out infinite alternate;
+}
+
+.ambient-blob--2 {
+  width: 520px;
+  height: 520px;
+  bottom: -140px;
+  right: -90px;
+  background: var(--blob-2);
+  animation: blob-drift-2 22s ease-in-out infinite alternate;
+}
+
+.ambient-blob--3 {
+  width: 380px;
+  height: 380px;
+  top: 42%;
+  left: 46%;
+  transform: translate(-50%, -50%);
+  background: var(--blob-3);
+  animation: blob-drift-3 16s ease-in-out infinite alternate;
+}
+
+@keyframes blob-drift-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(60px, 45px) scale(1.1); }
+}
+
+@keyframes blob-drift-2 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-55px, -40px) scale(1.08); }
+}
+
+@keyframes blob-drift-3 {
+  from { transform: translate(-50%, -50%) scale(0.95); }
+  to { transform: translate(-42%, -58%) scale(1.12); }
+}
+
+/* ==========================================================================
+   Top Floating Liquid Glass Name Pill Controls (Source 1)
+   ========================================================================== */
+.top-controls {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.liquid-pill-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bar-bg);
+  border: 1px solid var(--bar-border);
+  box-shadow: var(--bar-shadow);
+  backdrop-filter: blur(22px) saturate(1.65);
+  -webkit-backdrop-filter: blur(22px) saturate(1.65);
+  overflow: hidden;
+}
+
+/* Diagonal glass sheen + top specular edge on pill bars */
+.liquid-pill-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.20) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+/* Sliding + Stretching Liquid Name Pill Indicator (Source 1) */
+.name-pill-indicator {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  height: calc(100% - 10px);
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: var(--pill-indicator-bg);
+  border: 1px solid var(--pill-indicator-border);
+  box-shadow: var(--pill-indicator-glow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, width;
+  transition:
+    transform 0.44s cubic-bezier(0.22, 1.12, 0.36, 1),
+    width 0.44s cubic-bezier(0.22, 1.12, 0.36, 1),
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.name-pill-indicator.is-stretching {
+  transition:
+    transform 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pill-item {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: 36px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--pill-idle-color);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 0.26s ease,
+    padding 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    gap 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pill-item:hover:not(.is-active) {
+  color: var(--ink);
+}
+
+.pill-item.is-active {
+  color: var(--pill-active-color);
+  padding: 0 14px;
+  gap: 7px;
+}
+
+.pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pill-item.is-active .pill-icon {
+  transform: scale(1.06);
+}
+
+.pill-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pill-icon--glyph {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Unselected item keeps icon only; active item smoothly reveals clipped label (Source 1) */
+.pill-label {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateX(-6px);
+  transition:
+    max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pill-item.is-active .pill-label {
+  max-width: 92px;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s ease 0.08s,
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+}
+
+/* ==========================================================================
+   Page & Liquid Glass Split Auth Card
+   ========================================================================== */
+.page {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px 24px 24px;
+}
+
+.liquid-glass-card {
+  background: var(--glass-card-bg);
+  border: 1px solid var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+  backdrop-filter: blur(28px) saturate(1.7);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+}
+
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: 620px;
+  min-height: 620px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Subtle top specular rim + diagonal glass sheen across the login box */
+.card-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--sheen-gradient);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-card-top-highlight), transparent);
+}
+
+/* Liquid Wave SVG Layer */
+.wave-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Form Slots */
+.form-slot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 46px 50px;
+  transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.form-wrap {
+  width: 100%;
+  max-width: 344px;
+}
+
+.auth-card[data-mode="login"] .form-slot--left {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.auth-card[data-mode="login"] .form-slot--right {
+  opacity: 0;
+  transform: translateX(18px);
+  pointer-events: none;
+}
+
+.auth-card[data-mode="signup"] .form-slot--left {
+  opacity: 0;
+  transform: translateX(-18px);
+  pointer-events: none;
+}
+
+.auth-card[data-mode="signup"] .form-slot--right {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.auth-card.is-waving .form-slot {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #38bdf8);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.65);
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.form-title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.form-subtitle {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ==========================================================================
+   Liquid Glass Pill Textboxes + Selecting & Typing Animations
+   ========================================================================== */
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--field-bg);
+  box-shadow:
+    inset 0 1px 0 var(--field-inner-top),
+    0 6px 18px -12px rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.20) 0%, transparent 42%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.field.is-focused {
+  transform: translateY(-1px);
+  background: var(--field-bg-focus);
+}
+
+/* Soft click ripple inside the pill when selecting a textbox */
+.field-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.field-ripple::after {
+  content: "";
+  position: absolute;
+  left: var(--rx, 50%);
+  top: var(--ry, 50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.34) 0%, rgba(56, 189, 248, 0.14) 55%, transparent 72%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+
+.field.is-rippling .field-ripple::after {
+  animation: pill-ripple 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pill-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(16);
+    opacity: 0;
+  }
+}
+
+/* Floating Liquid Glass Pill Micro-Label */
+.field-float-label {
+  position: absolute;
+  left: 44px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.95);
+  padding: 1px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--float-label-bg);
+  border: 1px solid var(--float-label-border);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    top 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    color 0.2s ease;
+}
+
+.field.is-focused .field-float-label,
+.field.has-value .field-float-label {
+  top: 0;
+  left: 18px;
+  transform: translateY(-50%) scale(1);
+  opacity: 1;
+}
+
+.field.has-value:not(.is-focused) .field-float-label {
+  color: var(--ink-muted);
+  border-color: var(--field-border);
+}
+
+/* Soft liquid spotlight that glides smoothly behind your typed text */
+.field-caret-glow {
+  position: absolute;
+  inset: 1px;
+  border-radius: var(--radius-pill);
+  pointer-events: none;
+  z-index: 0;
+  opacity: calc(var(--type-energy, 0) * 0.85);
+  background: radial-gradient(
+    110px 44px at var(--caret-x, 18%) 52%,
+    rgba(129, 140, 248, 0.24),
+    rgba(56, 189, 248, 0.10) 48%,
+    transparent 76%
+  );
+  will-change: opacity, background;
+}
+
+/* Luminous liquid typing wave along the bottom rim — driven smoothly by --type-energy */
+.field-typing-bar {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(129, 140, 248, 0.85) 28%,
+    rgba(56, 189, 248, 0.95) 50%,
+    rgba(192, 132, 252, 0.82) 72%,
+    transparent 100%
+  );
+  background-size: 180% 100%;
+  background-position: var(--type-flow, 50%) 0;
+  opacity: calc(var(--type-energy, 0) * 0.92);
+  transform: scaleX(calc(0.32 + var(--type-energy, 0) * 0.68));
+  filter: blur(0.25px);
+  pointer-events: none;
+  z-index: 3;
+  will-change: opacity, transform, background-position;
+}
+
+.field-icon {
+  position: absolute;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--icon-color);
+  pointer-events: none;
+  z-index: 4;
+  transition: color 0.3s ease, filter 0.3s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.field-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.field.is-focused .field-icon {
+  color: var(--accent);
+  transform: scale(calc(1.06 + var(--type-energy, 0) * 0.08));
+  filter: drop-shadow(0 0 calc(4px + var(--type-energy, 0) * 6px) rgba(99, 102, 241, 0.45));
+  transition: color 0.3s ease;
+}
+
+.field input {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 48px;
+  padding: 0 18px 0 46px;
+  border: 1.25px solid var(--field-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--accent-cyan);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: normal;
+  outline: none;
+  transition: border-color 0.22s ease, box-shadow 0.24s ease;
+}
+
+/* Prevent browser autofill's opaque Light-Mode fill from hiding text */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus,
+.field input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 1000px transparent inset;
+  box-shadow: 0 0 0 1000px transparent inset;
+  transition: background-color 99999s ease-in-out 0s;
+}
+
+.field.has-mirror input,
+.field.has-mirror input:-webkit-autofill,
+.field.has-mirror input:-webkit-autofill:hover,
+.field.has-mirror input:-webkit-autofill:focus {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.field.has-mirror input::placeholder {
+  color: var(--placeholder);
+  -webkit-text-fill-color: var(--placeholder);
+}
+
+/* Pixel-aligned kinetic text mirror for silky per-character texting animation */
+.field-text-mirror {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  padding: 0 18px 0 46px;
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: normal;
+  color: var(--ink);
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.field.has-mirror .field-text-mirror {
+  opacity: 1;
+}
+
+.field--password .field-text-mirror {
+  padding-right: 72px;
+}
+
+.typed-char {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, opacity, filter;
+}
+
+.typed-char.is-new {
+  animation: char-liquid-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) var(--cd, 0ms) both;
+}
+
+.typed-char.is-dot {
+  font-size: 15px;
+  line-height: 1;
+  transform-origin: center;
+}
+
+@keyframes char-liquid-in {
+  0% {
+    opacity: 0;
+    transform: translateY(7px) scale(0.88);
+    filter: blur(2.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.field--password input {
+  padding-right: 72px;
+}
+
+.field input::placeholder {
+  color: var(--placeholder);
+  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.field.is-focused input::placeholder {
+  opacity: 0;
+  transform: translateX(6px);
+}
+
+.field input:focus {
+  border-color: var(--field-border-focus);
+  box-shadow: var(--field-focus-ring);
+}
+
+.field input.is-invalid {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18);
+  animation: field-shake 0.32s ease;
+}
+
+@keyframes field-shake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-5px); }
+  48% { transform: translateX(4px); }
+  74% { transform: translateX(-2px); }
+}
+
+/* Live Password Strength Meter */
+.strength-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 0;
+  margin-top: -10px;
+  padding: 0 10px;
+  opacity: 0;
+  overflow: hidden;
+  transition: height 0.24s ease, margin-top 0.24s ease, opacity 0.24s ease;
+}
+
+.strength-meter.is-active {
+  height: 18px;
+  margin-top: -4px;
+  opacity: 1;
+}
+
+.strength-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--strength-track);
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #ef4444;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
+}
+
+.strength-label {
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 50px;
+  text-align: right;
+  color: var(--ink-muted);
+  transition: color 0.25s ease;
+}
+
+/* Text "Show" / "Hide" toggle (Source 6: never eye icon) */
+.toggle-password {
+  position: absolute;
+  right: 16px;
+  z-index: 4;
+  border: 0;
+  background: transparent;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.toggle-password:hover,
+.toggle-password:focus-visible {
+  color: var(--accent);
+  outline: none;
+}
+
+.toggle-password:active {
+  transform: scale(0.94);
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  margin: 2px 4px 4px;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent-strong);
+  cursor: pointer;
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Liquid Glass Pill Buttons
+   ========================================================================== */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 26px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease,
+    background 0.24s ease,
+    border-color 0.24s ease,
+    opacity 0.2s ease;
+}
+
+/* Diagonal liquid sheen sweep across buttons on hover */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 90%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn:hover:not(:disabled)::before {
+  left: 140%;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Primary Liquid Glass Button */
+.btn-primary {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.92), rgba(124, 58, 237, 0.90) 55%, rgba(14, 165, 233, 0.90));
+  box-shadow:
+    0 14px 30px -12px rgba(79, 70, 229, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 18px 36px -12px rgba(79, 70, 229, 0.85),
+    0 0 22px -6px rgba(56, 189, 248, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58);
+}
+
+/* Secondary Frosted Liquid Glass Button */
+.btn-outline {
+  width: 100%;
+  border: 1px solid var(--btn-ghost-border);
+  background: var(--btn-ghost-bg);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 var(--field-inner-top),
+    0 8px 20px -14px rgba(15, 23, 42, 0.32);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.btn-outline:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--btn-ghost-bg-hover);
+  border-color: var(--field-border-focus);
+}
+
+/* Liquid Glass Button on Saturated Wave Panel */
+.btn-panel {
+  min-width: 168px;
+  border: 1.25px solid rgba(255, 255, 255, 0.56);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.10));
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 12px 26px -12px rgba(15, 23, 42, 0.40);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.btn-panel:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.94);
+  color: #4338ca;
+  border-color: #ffffff;
+}
+
+.brand-panel-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.panel-otp-box,
+.panel-reset-box {
+  width: 100%;
+  max-width: 268px;
+}
+
+.panel-reset-box {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.panel-glass-select {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1.25px solid rgba(255, 255, 255, 0.42);
+  background: rgba(15, 23, 42, 0.36);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.panel-glass-select option {
+  background: #1e1b4b;
+  color: #ffffff;
+}
+
+.panel-glass-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1.25px solid rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  text-align: center;
+  outline: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.panel-glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.panel-glass-input:focus {
+  border-color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.panel-glass-input--code {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.38em;
+  padding-left: 24px;
+}
+
+.modal-actions--triple {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.totp-modal-card {
+  max-width: 400px;
+  padding: 26px 28px;
+}
+
+.totp-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.totp-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.totp-status-badge {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(52, 211, 153, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #34d399;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .totp-status-badge {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.totp-qr-frame {
+  width: 204px;
+  height: 204px;
+  margin: 0 auto 12px;
+  padding: 6px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+}
+
+.totp-qr-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.totp-secret-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--field-border);
+}
+
+.totp-secret-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  word-break: break-all;
+}
+
+#totpModal .field input {
+  padding-left: 18px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+}
+
+.forgot-confirm-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.forgot-confirm-row[hidden] {
+  display: none;
+}
+
+.forgot-confirm-row .btn {
+  min-width: 118px;
+  height: 44px;
+  padding: 0 18px;
+}
+
+.btn-panel-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-panel-ghost:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.62);
+}
+
+.btn-panel-danger {
+  border: 1.25px solid rgba(254, 202, 202, 0.78);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.92), rgba(220, 38, 38, 0.92));
+  color: #ffffff;
+  box-shadow: 0 14px 28px -10px rgba(220, 38, 38, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-panel-danger:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Masked vertical text roll for primary button status transitions */
+.btn-label-viewport {
+  display: inline-block;
+  overflow: hidden;
+  height: 20px;
+  line-height: 20px;
+}
+
+.btn-label-text {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.btn-label-text.is-exiting {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.btn-label-text.is-entering {
+  transform: translateY(100%);
+  opacity: 0;
+  transition: none;
+}
+
+/* Login Text Masked-Rise Transition (Source 9) */
+.mask-char-clip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mask-char {
+  display: inline-block;
+  transform: translateY(115%);
+  opacity: 0;
+  transition:
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--ci, 0) * 20ms),
+    opacity 0.32s ease calc(var(--ci, 0) * 20ms);
+}
+
+.is-text-visible .mask-char {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Staggered rise for subtitle, fields, and CTA following the masked heading */
+.js-stagger-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.38s ease calc(var(--si, 0) * 45ms + 80ms),
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--si, 0) * 45ms + 80ms);
+}
+
+.is-text-visible .js-stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Brand Overlay Copy over the Liquid Wave */
+.brand-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 54px;
+  color: #ffffff;
+  text-align: center;
+  transition: opacity 0.26s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-overlay--right {
+  right: 0;
+}
+
+.brand-overlay--left {
+  left: 0;
+}
+
+.brand-copy {
+  max-width: 304px;
+  transition:
+    opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.2s ease;
+}
+
+.brand-copy.is-step-exiting {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.brand-copy.is-step-entering {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  filter: blur(3px);
+  transition: none;
+}
+
+.brand-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
+}
+
+.brand-copy h2 {
+  margin: 0 0 12px;
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.brand-copy p {
+  margin: 0 0 28px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.auth-card[data-mode="login"] .brand-overlay--right {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.auth-card[data-mode="login"] .brand-overlay--left {
+  opacity: 0;
+  transform: translateX(-16px);
+  pointer-events: none;
+}
+
+.auth-card[data-mode="signup"] .brand-overlay--left {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.auth-card[data-mode="signup"] .brand-overlay--right {
+  opacity: 0;
+  transform: translateX(16px);
+  pointer-events: none;
+}
+
+.auth-card.is-waving .brand-overlay,
+.auth-card.is-waving .session-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Authenticated Session Panel — sits on the same left side as Login beside the Liquid Wave */
+.session-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  z-index: 1;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 46px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-14px);
+  transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.session-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.auth-card.is-session-open #loginSlot {
+  opacity: 0;
+  transform: translateX(-14px);
+  pointer-events: none;
+}
+
+.auth-card.is-session-open #forgotPanelActions {
+  display: none !important;
+}
+
+.session-card {
+  width: 100%;
+  max-width: 344px;
+  text-align: center;
+}
+
+.session-avatar {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 14px 30px -12px rgba(79, 70, 229, 0.65);
+}
+
+.session-pill {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--session-pill-bg);
+  border: 1px solid var(--float-label-border);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.session-card h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.session-email {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.session-meta {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.session-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  max-width: 268px;
+  margin: 0 auto;
+}
+
+.session-actions .btn {
+  height: 44px;
+}
+
+.btn-danger-ghost {
+  width: 100%;
+  border: 1px solid rgba(248, 113, 113, 0.36);
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.14), rgba(239, 68, 68, 0.06));
+  color: #f87171;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html[data-theme="light"] .btn-danger-ghost {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.28);
+  background: linear-gradient(180deg, rgba(254, 226, 226, 0.72), rgba(254, 202, 202, 0.45));
+}
+
+.btn-danger-ghost:hover:not(:disabled),
+.btn-danger-ghost.is-armed {
+  transform: translateY(-1px);
+  border-color: rgba(239, 68, 68, 0.8);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.92), rgba(220, 38, 38, 0.92));
+  color: #ffffff;
+  box-shadow: 0 12px 26px -10px rgba(239, 68, 68, 0.65);
+}
+
+/* Centered Modal + Dimmed Backdrop (Source 3 + Liquid Glass) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: var(--modal-backdrop);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 26px;
+  padding: 32px;
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.is-open .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-card h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.modal-subtitle {
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.modal-actions:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
+/* Keep Forgot Password visible on the locked screen; only hide registration switchers */
+.auth-card.is-register-disabled .brand-overlay--right .js-switch-mode {
+  display: none !important;
+}
+
+.auth-card:not(.is-register-disabled) #forgotPanelActions,
+.auth-card:not(.is-register-disabled) #loginSlot .mobile-switch {
+  display: none !important;
+}
+
+/* During first-time setup (0 saved accounts), hide Sign In switchers */
+.auth-card.is-first-setup #signupSlot .mobile-switch {
+  display: none !important;
+}
+
+/* Dark Glass Toast Stack (Source 3) */
+.toast-stack {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  max-height: 64px;
+  border-radius: var(--radius-pill);
+  background: var(--toast-bg);
+  border: 1px solid var(--toast-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--toast-ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.48);
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition:
+    opacity 0.22s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    max-height 0.16s ease,
+    padding 0.16s ease,
+    margin 0.16s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.toast.is-evicted {
+  opacity: 0;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-bottom: -10px;
+  border-width: 0;
+  overflow: hidden;
+  transform: translateY(-8px) scale(0.94);
+  transition-duration: 0.15s;
+}
+
+.toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  flex: none;
+}
+
+.toast--error .toast-dot {
+  background: #f87171;
+}
+
+.mobile-switch {
+  display: none;
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+/* Mobile Layout */
+@media (max-width: 780px) {
+  .top-controls {
+    justify-content: center;
+    padding-top: 16px;
+  }
+
+  .auth-card {
+    grid-template-columns: 1fr;
+    min-height: 550px;
+    max-width: 440px;
+  }
+
+  .wave-layer,
+  .brand-overlay {
+    display: none;
+  }
+
+  .form-slot,
+  .session-overlay {
+    grid-area: 1 / 1;
+    width: 100%;
+    padding: 36px 26px;
+  }
+
+  .mobile-switch {
+    display: block;
+  }
+
+  /* Allow Forgot Password Authenticator flow to display cleanly on narrow viewports */
+  .auth-card.is-forgot-open #loginSlot {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .auth-card.is-forgot-open .brand-overlay--right {
+    display: flex;
+    width: 100%;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.92), rgba(124, 58, 237, 0.88) 50%, rgba(14, 165, 233, 0.90));
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

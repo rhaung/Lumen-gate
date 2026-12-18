@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen — Chrome Gate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Atmospheric Aurora Backdrop for Liquid Glass refraction -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-blob ambient-blob--1"></span>
+    <span class="ambient-blob ambient-blob--2"></span>
+    <span class="ambient-blob ambient-blob--3"></span>
+  </div>
+
+  <!-- Top Floating Liquid Glass Controls: Language & Light/Dark Name Pill Switchers -->
+  <header class="top-controls" aria-label="Appearance and Language">
+    <!-- Language Switcher (Liquid Glass Name Pill) -->
+    <div class="liquid-pill-bar" id="langSwitcher" role="radiogroup" aria-label="Language">
+      <span class="name-pill-indicator" id="langPillIndicator" aria-hidden="true"></span>
+
+      <button type="button" class="pill-item is-active" data-lang="en" role="radio" aria-checked="true" aria-label="English">
+        <span class="pill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.6 9h16.8M3.6 15h16.8" />
+            <path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
+          </svg>
+        </span>
+        <span class="pill-label">English</span>
+      </button>
+
+      <button type="button" class="pill-item" data-lang="zh-TW" role="radio" aria-checked="false" aria-label="繁體中文">
+        <span class="pill-icon pill-icon--glyph" aria-hidden="true">繁</span>
+        <span class="pill-label">繁體中文</span>
+      </button>
+
+      <button type="button" class="pill-item" data-lang="ja" role="radio" aria-checked="false" aria-label="日本語">
+        <span class="pill-icon pill-icon--glyph" aria-hidden="true">あ</span>
+        <span class="pill-label">日本語</span>
+      </button>
+    </div>
+
+    <!-- Light / Dark Theme Switcher (Liquid Glass Name Pill) -->
+    <div class="liquid-pill-bar" id="themeSwitcher" role="radiogroup" aria-label="Theme">
+      <span class="name-pill-indicator" id="themePillIndicator" aria-hidden="true"></span>
+
+      <button type="button" class="pill-item" data-theme-value="light" role="radio" aria-checked="false" aria-label="Light mode">
+        <span class="pill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+          </svg>
+        </span>
+        <span class="pill-label" data-i18n="themeLight">Light</span>
+      </button>
+
+      <button type="button" class="pill-item is-active" data-theme-value="dark" role="radio" aria-checked="true" aria-label="Dark mode">
+        <span class="pill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z" />
+          </svg>
+        </span>
+        <span class="pill-label" data-i18n="themeDark">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="auth-card liquid-glass-card" id="authCard" data-mode="login" aria-label="Chrome Authentication Gate">
+      <div class="card-sheen" aria-hidden="true"></div>
+
+      <!-- Dynamic SVG liquid wave overlay + brand panel background -->
+      <svg class="wave-layer" id="waveSvg" viewBox="0 0 960 620" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.92" />
+            <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.90" />
+          </linearGradient>
+
+          <linearGradient id="waveSheen" x1="0%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30" />
+            <stop offset="35%" stop-color="#ffffff" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0" />
+          </linearGradient>
+
+          <radialGradient id="orbGrad1" cx="32%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="28%" stop-color="#a5f3fc" stop-opacity="0.65" />
+            <stop offset="68%" stop-color="#6366f1" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#312e81" stop-opacity="0.06" />
+          </radialGradient>
+
+          <radialGradient id="orbGrad2" cx="30%" cy="26%" r="70%">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.88" />
+            <stop offset="30%" stop-color="#f472b6" stop-opacity="0.62" />
+            <stop offset="72%" stop-color="#7c3aed" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.04" />
+          </radialGradient>
+
+          <radialGradient id="orbGrad3" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86" />
+            <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#4338ca" stop-opacity="0.05" />
+          </radialGradient>
+
+          <clipPath id="waveClip">
+            <path id="wavePath" d="M 450 0 L 960 0 L 960 620 L 450 620 Q 410 310 450 0 Z" />
+          </clipPath>
+        </defs>
+
+        <g clip-path="url(#waveClip)">
+          <rect x="0" y="0" width="960" height="620" fill="url(#brandGrad)" />
+          <rect x="0" y="0" width="960" height="620" fill="url(#waveSheen)" />
+
+          <g id="brandDecor" class="brand-decor">
+            <ellipse cx="710" cy="310" rx="220" ry="120" transform="rotate(-24 710 310)" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.25" />
+            <ellipse cx="710" cy="310" rx="160" ry="270" transform="rotate(18 710 310)" fill="none" stroke="rgba(255,255,255,0.17)" stroke-width="1.15" />
+            <circle cx="710" cy="310" r="172" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="1" stroke-dasharray="4 6" />
+            <circle cx="826" cy="126" r="78" fill="url(#orbGrad1)" />
+            <circle cx="578" cy="500" r="96" fill="url(#orbGrad2)" />
+            <circle cx="842" cy="452" r="36" fill="url(#orbGrad3)" />
+            <circle cx="604" cy="140" r="22" fill="url(#orbGrad3)" />
+            <circle cx="766" cy="198" r="6" fill="rgba(255,255,255,0.78)" />
+            <circle cx="628" cy="386" r="4.5" fill="rgba(255,255,255,0.64)" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- LEFT SLOT: Sign In Form -->
+      <div class="form-slot form-slot--left" id="loginSlot">
+        <div class="form-wrap">
+          <div class="brand-mark">
+            <span class="brand-dot"></span>
+            <span class="brand-name">Lumen Gate</span>
+          </div>
+
+          <h1 class="form-title js-masked-text" data-i18n-masked="loginTitle">Unlock Chrome</h1>
+          <p class="form-subtitle js-stagger-item" data-i18n="loginSubtitle">Sign in with your saved Gmail and password to access Google.</p>
+
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="field liquid-field js-stagger-item">
+              <label class="sr-only" for="loginEmail" data-i18n="loginIdentifierLabel">Gmail or username</label>
+              <span class="field-ripple" aria-hidden="true"></span>
+              <span class="field-caret-glow" aria-hidden="true"></span>
+              <span class="field-text-mirror" aria-hidden="true"></span>
+              <span class="field-float-label" aria-hidden="true" data-i18n="loginIdentifierLabel">Gmail or username</span>
+              <span class="field-typing-bar" aria-hidden="true"></span>
+              <span class="field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path d="M5.5 19a6.5 6.5 0 0 1 13 0" />
+                </svg>
+              </span>
+              <input
+                id="loginEmail"
+                name="identifier"
+                type="text"
+                placeholder="Gmail or username"
+                data-i18n-placeholder="loginIdentifierLabel"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div class="field liquid-field field--password js-stagger-item">
+              <label class="sr-only" for="loginPassword" data-i18n="passwordLabel">Password</label>
+              <span class="field-ripple" aria-hidden="true"></span>
+              <span class="field-caret-glow" aria-hidden="true"></span>
+              <span class="field-text-mirror" aria-hidden="true"></span>
+              <span class="field-float-label" aria-hidden="true" data-i18n="passwordLabel">Password</span>
+              <span class="field-typing-bar" aria-hidden="true"></span>
+              <span class="field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="11" width="14" height="9" rx="2.5" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+              </span>
+              <input
+                id="loginPassword"
+                name="password"
+                type="password"
+                placeholder="Password"
+                data-i18n-placeholder="passwordLabel"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="toggle-password" data-target="loginPassword" aria-pressed="false">Show</button>
+            </div>
+
+            <div class="form-row js-stagger-item">
+              <span class="remember" data-i18n="locksOnRestart">Re-locks automatically on Chrome restart</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary liquid-btn js-stagger-item" id="loginSubmit">
+              <span class="btn-label-viewport"><span class="btn-label-text" data-i18n="signInBtn">Sign In &amp; Open Google</span></span>
+            </button>
+          </form>
+
+          <p class="mobile-switch" id="mobileForgotWrap">
+            <button type="button" class="link-btn" id="forgotMobileBtn" data-i18n="forgotPassword">Forgot password?</button>
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT SLOT: Save Gmail Account Form -->
+      <div class="form-slot form-slot--right" id="signupSlot" aria-hidden="true">
+        <div class="form-wrap">
+          <div class="brand-mark">
+            <span class="brand-dot"></span>
+            <span class="brand-name">Lumen Gate</span>
+          </div>
+
+          <h1 class="form-title js-masked-text" data-i18n-masked="signupTitle">Save account</h1>
+          <p class="form-subtitle js-stagger-item" data-i18n="signupSubtitle">Save your Gmail and password to protect Chrome.</p>
+
+          <form id="signupForm" class="auth-form" novalidate>
+            <div class="field liquid-field js-stagger-item">
+              <label class="sr-only" for="signupName" data-i18n="fullNameLabel">Your name</label>
+              <span class="field-ripple" aria-hidden="true"></span>
+              <span class="field-caret-glow" aria-hidden="true"></span>
+              <span class="field-text-mirror" aria-hidden="true"></span>
+              <span class="field-float-label" aria-hidden="true" data-i18n="fullNameLabel">Your name</span>
+              <span class="field-typing-bar" aria-hidden="true"></span>
+              <span class="field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path d="M5.5 19a6.5 6.5 0 0 1 13 0" />
+                </svg>
+              </span>
+              <input
+                id="signupName"
+                name="name"
+                type="text"
+                placeholder="Your name"
+                data-i18n-placeholder="fullNameLabel"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="field liquid-field js-stagger-item">
+              <label class="sr-only" for="signupEmail" data-i18n="emailLabel">Gmail address</label>
+              <span class="field-ripple" aria-hidden="true"></span>
+              <span class="field-caret-glow" aria-hidden="true"></span>
+              <span class="field-text-mirror" aria-hidden="true"></span>
+              <span class="field-float-label" aria-hidden="true" data-i18n="emailLabel">Gmail address</span>
+              <span class="field-typing-bar" aria-hidden="true"></span>
+              <span class="field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="3" />
+                  <path d="M4.5 7.5 12 13l7.5-5.5" />
+                </svg>
+              </span>
+              <input
+                id="signupEmail"
+                name="email"
+                type="email"
+                placeholder="Gmail address"
+                data-i18n-placeholder="emailLabel"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field liquid-field field--password js-stagger-item">
+              <label class="sr-only" for="signupPassword" data-i18n="passwordLabel">Password</label>
+              <span class="field-ripple" aria-hidden="true"></span>
+              <span class="field-caret-glow" aria-hidden="true"></span>
+              <span class="field-text-mirror" aria-hidden="true"></span>
+              <span class="field-float-label" aria-hidden="true" data-i18n="passwordLabel">Password</span>
+              <span class="field-typing-bar" aria-hidden="true"></span>
+              <span class="field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="11" width="14" height="9" rx="2.5" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+              </span>
+              <input
+                id="signupPassword"
+                name="password"
+                type="password"
+                placeholder="Create password (min 6 chars)"
+                data-i18n-placeholder="createPasswordPlaceholder"
+                autocomplete="new-password"
+                minlength="6"
+                required
+              />
+              <button type="button" class="toggle-password" data-target="signupPassword" aria-pressed="false">Show</button>
+            </div>
+
+            <div class="strength-meter js-stagger-item" id="strengthMeter" aria-hidden="true">
+              <div class="strength-track"><div class="strength-fill" id="strengthFill"></div></div>
+              <span class="strength-label" id="strengthLabel"></span>
+            </div>
+
+            <div class="field liquid-field field--password js-stagger-item">
+              <label class="sr-only" for="signupConfirm" data-i18n="confirmPasswordLabel">Confirm password</label>
+              <span class="field-ripple" aria-hidden="true"></span>
+              <span class="field-caret-glow" aria-hidden="true"></span>
+              <span class="field-text-mirror" aria-hidden="true"></span>
+              <span class="field-float-label" aria-hidden="true" data-i18n="confirmPasswordLabel">Confirm password</span>
+              <span class="field-typing-bar" aria-hidden="true"></span>
+              <span class="field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="8.5" cy="12" r="3.2" />
+                  <path d="M11.7 12H20" />
+                  <path d="M17.5 12v2.6" />
+                  <path d="M14.8 12v1.8" />
+                </svg>
+              </span>
+              <input
+                id="signupConfirm"
+                name="confirm"
+                type="password"
+                placeholder="Confirm password"
+                data-i18n-placeholder="confirmPasswordLabel"
+                autocomplete="new-password"
+                minlength="6"
+                required
+              />
+              <button type="button" class="toggle-password" data-target="signupConfirm" aria-pressed="false">Show</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary liquid-btn js-stagger-item" id="signupSubmit">
+              <span class="btn-label-viewport"><span class="btn-label-text" data-i18n="createAccountBtn">Save &amp; Unlock Chrome</span></span>
+            </button>
+          </form>
+
+          <p class="mobile-switch">
+            <span data-i18n="mobileHaveAccount">Already saved an account?</span>
+            <button type="button" class="link-btn js-switch-mode" data-i18n="mobileSignInLink">Sign in</button>
+          </p>
+        </div>
+      </div>
+
+      <!-- BRAND PANEL COPY -->
+      <div class="brand-overlay brand-overlay--right" id="brandOverlayRight">
+        <div class="brand-copy">
+          <span class="brand-badge">CHROME GATE</span>
+          <h2 class="js-masked-text" data-i18n-masked="panelLockedTitle">Chrome Protected</h2>
+          <p class="js-stagger-item" data-i18n="panelLockedDesc">This browser is locked by Lumen Gate. Sign in with your saved Gmail or username and password to continue.</p>
+          <div class="brand-panel-actions js-stagger-item" id="forgotPanelActions">
+            <button type="button" class="btn btn-panel liquid-btn-panel" id="forgotPanelBtn" data-i18n="forgotPassword">Forgot password?</button>
+
+            <!-- Inline Step 1: Enter 6-digit Google Authenticator code -->
+            <div class="panel-otp-box" id="forgotCodeWrap" hidden>
+              <input
+                type="text"
+                id="forgotCodeInput"
+                class="panel-glass-input panel-glass-input--code"
+                placeholder="6-digit code"
+                data-i18n-placeholder="forgotCodePlaceholder"
+                inputmode="numeric"
+                maxlength="6"
+                autocomplete="one-time-code"
+              />
+            </div>
+
+            <!-- Inline Step 2: Set new password after Google Authenticator passes -->
+            <div class="panel-reset-box" id="forgotResetWrap" hidden>
+              <select id="forgotAccountSelect" class="panel-glass-select" hidden aria-label="Select account"></select>
+              <input
+                type="password"
+                id="forgotNewPassInput"
+                class="panel-glass-input"
+                placeholder="New password (min 6 chars)"
+                data-i18n-placeholder="forgotNewPassPh"
+                minlength="6"
+                autocomplete="new-password"
+              />
+              <input
+                type="password"
+                id="forgotConfirmPassInput"
+                class="panel-glass-input"
+                placeholder="Confirm new password"
+                data-i18n-placeholder="forgotConfirmPassPh"
+                minlength="6"
+                autocomplete="new-password"
+              />
+            </div>
+
+            <div class="forgot-confirm-row" id="forgotConfirmRow" hidden>
+              <button type="button" class="btn btn-panel-ghost" id="cancelForgotBtn" data-i18n="cancelBtn">Cancel</button>
+              <button type="button" class="btn btn-panel liquid-btn-panel" id="confirmForgotBtn" data-i18n="forgotStep1Btn">Verify Code</button>
+            </div>
+          </div>
+
+          <!-- Unlocked Manage Account quick button to set up Google Authenticator -->
+          <div class="brand-panel-actions js-stagger-item" id="unlockedSetupActions" hidden>
+            <button type="button" class="btn btn-panel liquid-btn-panel" id="openTotpSetupBtn" data-i18n="totpSetupBtn">Authenticator Setup</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-overlay brand-overlay--left" id="brandOverlayLeft" aria-hidden="true">
+        <div class="brand-copy">
+          <span class="brand-badge">CHROME GATE</span>
+          <h2 class="js-masked-text" data-i18n-masked="panelBackTitle">Already saved?</h2>
+          <p class="js-stagger-item" data-i18n="panelBackDesc">Sign in with your saved Gmail and password to unlock Chrome and open Google.</p>
+          <button type="button" class="btn btn-panel liquid-btn-panel js-switch-mode js-stagger-item" data-i18n="signInBtnShort">Sign In</button>
+        </div>
+      </div>
+
+      <!-- AUTHENTICATED SESSION VIEW (Opened via toolbar -> Manage Account) -->
+      <div class="session-overlay" id="sessionView" aria-hidden="true">
+        <div class="session-card">
+          <div class="session-avatar" id="sessionAvatar">L</div>
+          <span class="session-pill" data-i18n="sessionBadge">Chrome Unlocked</span>
+          <h2 id="sessionName">Welcome back</h2>
+          <p class="session-email" id="sessionEmail">user@gmail.com</p>
+          <p class="session-meta" id="sessionMeta" data-i18n="sessionMeta">Chrome is unlocked for this browser session and will re-lock when closed.</p>
+          <div class="session-actions">
+            <button type="button" class="btn btn-primary liquid-btn" id="continueGoogleBtn" data-i18n="continueGoogleBtn">Open New Tab</button>
+            <button type="button" class="btn btn-outline liquid-btn-ghost" id="addAccountBtn" data-i18n="addUserBtn">Add New User</button>
+            <button type="button" class="btn btn-outline liquid-btn-ghost" id="logoutBtn" data-i18n="signOutBtn">Lock Chrome Now</button>
+            <button type="button" class="btn btn-danger-ghost" id="deleteAccountBtn" data-i18n="deleteAccountBtn">Delete Saved Account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unlocked-Only Google Authenticator (TOTP) Offline QR Setup Modal -->
+  <div class="modal-backdrop" id="totpModal" role="dialog" aria-modal="true" aria-labelledby="totpTitle" aria-hidden="true">
+    <div class="modal-card liquid-glass-card totp-modal-card">
+      <div class="totp-modal-header">
+        <h3 id="totpTitle" data-i18n="totpModalTitle">Google Authenticator Setup</h3>
+        <span class="totp-status-badge" id="totpStatusBadge" hidden data-i18n="totpActiveBadge">Active</span>
+      </div>
+      <p class="modal-subtitle" data-i18n="totpModalDesc">Scan this offline QR code with Google Authenticator on your phone, then enter the 6-digit code below to activate.</p>
+      <div class="totp-qr-frame" id="totpQrContainer" aria-label="Authenticator QR Code"></div>
+      <div class="totp-secret-row">
+        <code class="totp-secret-key" id="totpSecretText"></code>
+        <button type="button" class="link-btn" id="copyTotpSecretBtn" data-i18n="copyKeyBtn">Copy key</button>
+      </div>
+      <form id="totpForm" class="auth-form" novalidate>
+        <div class="field liquid-field">
+          <input
+            id="totpSetupCode"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="Enter 6-digit code from app"
+            data-i18n-placeholder="totpVerifyPh"
+            autocomplete="one-time-code"
+          />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline liquid-btn-ghost" id="closeTotpBtn" data-i18n="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary liquid-btn" id="saveTotpBtn" data-i18n="totpActivateBtn">Verify &amp; Activate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="totp.js"></script>
+  <script src="auth-store.js"></script>
+  <script src="lock.js"></script>
+</body>
+</html>

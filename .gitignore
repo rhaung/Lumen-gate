@@ -7,6 +7,10 @@ reports/
 __pycache__/
 *.py[cod]
 
+# Packed Chrome extension binaries & private signing keys
+*.pem
+*.crx
+
 # OS files
 .DS_Store
 Thumbs.db

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen Chrome Gate</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-card">
+    <div class="popup-head">
+      <span class="dot" id="statusDot"></span>
+      <span class="title">Lumen Chrome Gate</span>
+    </div>
+    <p class="status-text" id="statusText">Checking status...</p>
+    <p class="user-email" id="userEmail"></p>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="openGoogleBtn">Open New Tab</button>
+      <button type="button" class="btn btn-ghost" id="addUserBtn">Add New User</button>
+      <button type="button" class="btn btn-ghost" id="manageBtn">Manage Account</button>
+      <button type="button" class="btn btn-danger" id="lockNowBtn">Lock Chrome Now</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

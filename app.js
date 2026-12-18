@@ -385,6 +385,11 @@
 
     // Standard text nodes
     document.querySelectorAll("[data-i18n]").forEach((el) => {
+      if (el._labelTimer) {
+        clearTimeout(el._labelTimer);
+        el._labelTimer = null;
+      }
+      el.classList.remove("is-exiting", "is-entering");
       el.textContent = t(el.dataset.i18n);
     });
 
@@ -500,15 +505,28 @@
     });
   }
 
-  function setButtonLabel(btn, nextText) {
+  function setButtonLabel(btn, nextText, immediate = false) {
     const textEl = btn.querySelector(".btn-label-text");
     if (!textEl) {
       btn.textContent = nextText;
       return;
     }
-    if (textEl.textContent === nextText) return;
+
+    // Cancel any in-flight label swap so fast responses never get overwritten by a stale timer
+    if (textEl._labelTimer) {
+      clearTimeout(textEl._labelTimer);
+      textEl._labelTimer = null;
+    }
+
+    if (immediate || textEl.textContent === nextText) {
+      textEl.textContent = nextText;
+      textEl.classList.remove("is-exiting", "is-entering");
+      return;
+    }
+
     textEl.classList.add("is-exiting");
-    setTimeout(() => {
+    textEl._labelTimer = setTimeout(() => {
+      textEl._labelTimer = null;
       textEl.textContent = nextText;
       textEl.classList.remove("is-exiting");
       textEl.classList.add("is-entering");
@@ -922,7 +940,36 @@
   /* ========================================================================
      Toasts, Session View, Forms & Modal
      ======================================================================== */
+  const MAX_TOASTS = 2;
+
+  function dismissToast(toast, fast = false) {
+    if (!toast || toast.dataset.leaving === "true") return;
+    toast.dataset.leaving = "true";
+    clearTimeout(toast._dismissTimer);
+    clearTimeout(toast._removeTimer);
+    toast.classList.remove("is-visible");
+    if (fast) {
+      toast.classList.add("is-evicted");
+      toast._removeTimer = setTimeout(() => toast.remove(), 160);
+    } else {
+      toast._removeTimer = setTimeout(() => toast.remove(), 260);
+    }
+  }
+
   function showToast(message, type = "success") {
+    // Immediately purge any already-leaving toasts so no more than 2 ever appear
+    toastStack.querySelectorAll('.toast[data-leaving="true"]').forEach((el) => {
+      clearTimeout(el._removeTimer);
+      el.remove();
+    });
+
+    // If 2 active messages are already shown, dismiss the oldest as the new one appears
+    const activeToasts = Array.from(toastStack.querySelectorAll('.toast:not([data-leaving="true"])'));
+    while (activeToasts.length >= MAX_TOASTS) {
+      const oldest = activeToasts.shift();
+      dismissToast(oldest, true);
+    }
+
     const toast = document.createElement("div");
     toast.className = `toast ${type === "error" ? "toast--error" : ""}`;
     toast.innerHTML = `<span class="toast-dot"></span><span></span>`;
@@ -931,9 +978,8 @@
 
     requestAnimationFrame(() => toast.classList.add("is-visible"));
 
-    setTimeout(() => {
-      toast.classList.remove("is-visible");
-      setTimeout(() => toast.remove(), 260);
+    toast._dismissTimer = setTimeout(() => {
+      dismissToast(toast, false);
     }, 3200);
   }
 
@@ -954,6 +1000,16 @@
     currentUser = null;
     sessionView.classList.remove("is-visible", "is-text-visible");
     sessionView.setAttribute("aria-hidden", "true");
+    const loginBtn = document.getElementById("loginSubmit");
+    const signupBtn = document.getElementById("signupSubmit");
+    if (loginBtn) {
+      loginBtn.disabled = false;
+      setButtonLabel(loginBtn, t("signInBtn"), true);
+    }
+    if (signupBtn) {
+      signupBtn.disabled = false;
+      setButtonLabel(signupBtn, t("createAccountBtn"), true);
+    }
     playPanelTextReveal(mode);
   }
 
