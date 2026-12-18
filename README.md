@@ -1,4 +1,4 @@
-# my-first-login-web (Lumen Liquid Glass Login)
+# Lumen Gate
 
 A zero-dependency Liquid Glass login & sign-up web application with a Python authentication server, multilingual support, light/dark themes, kinetic typing animations, and automatic CSV audit sheet export on server shutdown.
 
@@ -35,7 +35,7 @@ Or use the launcher script:
 
 Then open the printed local URL (for example `http://127.0.0.1:8080`) in your browser. Type `shutdown` in the server terminal to stop and generate the CSV report.
 
-## Chrome Extension — Lumen Chrome Gate (`chrome-extension/`)
+## Chrome Extension — Lumen Gate (`chrome-extension/`)
 
 A **100% offline Manifest V3 Chrome Extension** built with the same Liquid Glass UI that locks Google Chrome behind your saved username/Gmail & password on every browser startup (no Python server required).
 
@@ -56,7 +56,7 @@ A **100% offline Manifest V3 Chrome Extension** built with the same Liquid Glass
 
 ### Install in Google Chrome
 1. Open `chrome://extensions` and turn **Developer mode** ON.
-2. Click **Load unpacked** and select `my-first-login-web/chrome-extension`.
+2. Click **Load unpacked** and select `lumen-gate/chrome-extension`.
 3. Save your first username, Gmail, and password on the initial setup screen.
 4. *(Recommended)* Unlock Chrome → toolbar icon → **Manage Account** → **Authenticator Setup** → scan the offline QR code in **Google Authenticator** and verify a 6-digit code.
 5. *(Optional)* Enable **Allow in Incognito** under the extension's **Details** page.
@@ -64,13 +64,13 @@ A **100% offline Manifest V3 Chrome Extension** built with the same Liquid Glass
 ## Project Structure
 
 ```text
-my-first-login-web/
+lumen-gate/
 ├── index.html          # Standalone web app split liquid-glass auth UI
 ├── styles.css          # Light & dark liquid glass tokens, animations, responsive layout
 ├── app.js              # i18n (EN/繁體中文/日本語), liquid wave, Name Pill, kinetic typing & API client
 ├── server.py           # Threaded Python HTTP + Auth API server + shutdown CSV report generator
 ├── start.sh            # Quick start helper script
-├── chrome-extension/   # Lumen Chrome Gate (Manifest V3 offline Chrome lock extension)
+├── chrome-extension/   # Lumen Gate (Manifest V3 offline Chrome lock extension)
 │   ├── manifest.json   # MV3 config (storage, tabs, webNavigation; zero external hosts)
 │   ├── background.js   # Borderless fullscreen gatekeeper, tab save/restore & lockdown worker
 │   ├── totp.js         # Offline RFC 6238 TOTP & ISO/IEC 18004 QR Code SVG generator

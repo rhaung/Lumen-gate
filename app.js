@@ -8,7 +8,7 @@
      ======================================================================== */
   const I18N = {
     en: {
-      pageTitle: "Lumen — Sign In",
+      pageTitle: "Lumen Gate — Sign In",
       themeLight: "Light",
       themeDark: "Dark",
       loginTitle: "Welcome back",
@@ -66,7 +66,7 @@
       toastNetworkErr: "Unable to reach server.",
     },
     "zh-TW": {
-      pageTitle: "Lumen — 登入",
+      pageTitle: "Lumen Gate — 登入",
       themeLight: "淺色",
       themeDark: "深色",
       loginTitle: "歡迎回來",
@@ -124,7 +124,7 @@
       toastNetworkErr: "無法連線至伺服器。",
     },
     ja: {
-      pageTitle: "Lumen — ログイン",
+      pageTitle: "Lumen Gate — ログイン",
       themeLight: "ライト",
       themeDark: "ダーク",
       loginTitle: "おかえりなさい",

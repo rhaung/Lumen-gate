@@ -8,7 +8,7 @@
      ======================================================================== */
   const I18N = {
     en: {
-      pageTitle: "Lumen — Chrome Gate",
+      pageTitle: "Lumen Gate",
       themeLight: "Light",
       themeDark: "Dark",
       loginTitle: "Unlock Chrome",
@@ -110,7 +110,7 @@
       toastSignedOut: "Chrome has been locked",
     },
     "zh-TW": {
-      pageTitle: "Lumen — Chrome 登入鎖",
+      pageTitle: "Lumen Gate — 登入鎖",
       themeLight: "淺色",
       themeDark: "深色",
       loginTitle: "解鎖 Chrome",
@@ -212,7 +212,7 @@
       toastSignedOut: "已鎖定 Chrome",
     },
     ja: {
-      pageTitle: "Lumen — Chrome ゲート",
+      pageTitle: "Lumen Gate — ゲート",
       themeLight: "ライト",
       themeDark: "ダーク",
       loginTitle: "Chrome のロック解除",

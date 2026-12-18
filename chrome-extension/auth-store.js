@@ -1,5 +1,5 @@
 /**
- * Lumen Chrome Gate — Local Salted PBKDF2 Auth Store
+ * Lumen Gate — Local Salted PBKDF2 Auth Store
  * Stores hashed Gmail & password credentials safely in chrome.storage.local
  * using Web Crypto PBKDF2-HMAC-SHA256 (120,000 iterations, random 16-byte salt).
  */

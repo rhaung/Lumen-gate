@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Lumen Liquid Login — Zero-dependency Python HTTP + Auth API server.
+Lumen Gate — Zero-dependency Python HTTP + Auth API server.
 Automatically exports a CSV account-changes sheet (ADDED / DELETED) on every shutdown.
 Usage: python3 server.py [port] [--open]
 """
@@ -476,7 +476,7 @@ def main():
 
     threading.Thread(target=watch_stdin_commands, daemon=True).start()
 
-    print(f"Lumen Login Server is running at: {url}")
+    print(f"Lumen Gate Server is running at: {url}")
     print("Demo account: demo@lumen.io / demo1234")
     print(f"Shutdown CSV reports directory: {REPORTS_DIR}")
     print("Type 'shutdown' and press Enter (or Ctrl+C) to stop and generate the account-changes sheet.")

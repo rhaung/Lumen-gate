@@ -1,5 +1,5 @@
 /**
- * Lumen Chrome Gate — Zero-Dependency Offline RFC 6238 TOTP & QR Code SVG Engine
+ * Lumen Gate — Zero-Dependency Offline RFC 6238 TOTP & QR Code SVG Engine
  *
  * - Generates 160-bit Base32 secrets compatible with Google Authenticator, Authy,
  *   Microsoft Authenticator, and Apple Passwords.

@@ -1,5 +1,5 @@
 /**
- * Lumen Chrome Gate — Manifest V3 Background Service Worker (Borderless Fullscreen)
+ * Lumen Gate — Manifest V3 Background Service Worker (Borderless Fullscreen)
  *
  * - Automatically locks Chrome on every startup (chrome.storage.session).
  * - Opens a dedicated chromeless borderless fullscreen window (type: "popup",
