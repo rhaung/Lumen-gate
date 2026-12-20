@@ -192,6 +192,26 @@
 }
 
 @layer components {
+  /* Skip Link */
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 120;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-strong);
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 600;
+    box-shadow: 0 12px 28px -8px rgba(79, 70, 229, 0.7);
+    transition: top 0.2s var(--spring-smooth);
+  }
+
+  .skip-link:focus {
+    top: 16px;
+  }
+
   /* Scroll Reading Progress Bar */
   .scroll-progress {
     position: fixed;
@@ -213,13 +233,22 @@
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
+    contain: strict;
   }
 
   .ambient-blob {
     position: absolute;
     border-radius: 50%;
-    filter: blur(92px);
+    filter: blur(88px);
     opacity: 0.9;
+    will-change: transform;
+  }
+
+  html.is-page-hidden .ambient-blob,
+  html.is-page-hidden .status-pulse,
+  html.is-page-hidden .warn-pulse,
+  html.is-page-hidden .scroll-cue-line {
+    animation-play-state: paused !important;
   }
 
   .ambient-blob--1 {
@@ -1288,6 +1317,20 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .code-row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
+  .copy-btn--accent {
+    background: linear-gradient(135deg, var(--accent-strong), var(--accent-cyan));
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #fff;
   }
 
   .code-row code {
@@ -1372,6 +1415,48 @@
     color: var(--ink-muted);
   }
 
+  /* Back to Top Liquid Glass Pill */
+  .back-to-top {
+    position: fixed;
+    right: clamp(16px, 3vw, 28px);
+    bottom: clamp(18px, 3vw, 28px);
+    z-index: 75;
+    inline-size: 46px;
+    block-size: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+    pointer-events: none;
+    transition:
+      opacity 0.24s var(--ease-effects),
+      transform 0.36s var(--spring-snappy),
+      border-color 0.22s var(--ease-effects);
+  }
+
+  .back-to-top svg {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+
+  .back-to-top.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .back-to-top:hover {
+    transform: translateY(-3px) scale(1.04);
+    border-color: var(--glass-border-strong);
+  }
+
+  .back-to-top:active {
+    transform: scale(0.94);
+  }
+
   /* Toast */
   .toast-stack {
     position: fixed;
@@ -1410,16 +1495,16 @@
    ========================================================================== */
 @layer motion {
   @keyframes blob-drift-1 {
-    from { transform: translate(0, 0) scale(1); }
-    to { transform: translate(70px, 50px) scale(1.1); }
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(70px, 50px, 0) scale(1.1); }
   }
   @keyframes blob-drift-2 {
-    from { transform: translate(0, 0) scale(1); }
-    to { transform: translate(-60px, -45px) scale(1.08); }
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-60px, -45px, 0) scale(1.08); }
   }
   @keyframes blob-drift-3 {
-    from { transform: translate(-50%, -50%) scale(0.95); }
-    to { transform: translate(-42%, -58%) scale(1.12); }
+    from { transform: translate3d(-50%, -50%, 0) scale(0.95); }
+    to { transform: translate3d(-42%, -58%, 0) scale(1.12); }
   }
   @keyframes pulse-soft {
     0%, 100% { transform: scale(1); opacity: 1; }

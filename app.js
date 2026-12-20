@@ -4,6 +4,7 @@
   const I18N = {
     en: {
       pageTitle: "Lumen Gate — Liquid Glass Firewall for Google Chrome",
+      skipToContent: "Skip to content",
       navOverview: "Overview",
       navFeatures: "Features",
       navSecurity: "Security",
@@ -15,6 +16,7 @@
       heroSubtitle:
         "Lumen Gate locks Google Chrome behind a silky Liquid Glass gate with PBKDF2-HMAC-SHA256 authentication, offline Google Authenticator TOTP recovery, zero-refresh tab preservation, and smart inactivity countdowns.",
       heroCtaInstall: "Get Started",
+      heroCtaDemo: "Try Live Demo",
       heroCtaExplore: "Explore Features",
       metricPbkdf: "PBKDF2-SHA256",
       metricZeroRefresh: "Tab Refresh on Unlock",
@@ -91,19 +93,23 @@
         "Register the per-user Native Messaging host (no admin rights needed) to protect Chrome from taskbar closing even on the Home Page.",
       copyBtn: "Copy",
       copiedBtn: "Copied",
+      downloadZipBtn: "Download ZIP",
       copiedToast: "Copied to clipboard",
       copyFailedToast: "Unable to copy — please copy manually",
       ctaTitle: "Ready to protect your browser?",
       ctaDesc:
         "Experience the Liquid Glass login demo or grab the Chrome extension source directly from GitHub.",
       ctaDemo: "Open Live Login Demo",
+      ctaDownload: "Download Extension ZIP",
       ctaGithub: "View on GitHub",
+      backToTopLabel: "Back to top",
       footerNote:
         "100% Offline Liquid Glass Chrome Firewall • Built with zero external dependencies",
     },
 
     "zh-TW": {
       pageTitle: "Lumen Gate — Google Chrome 液態玻璃防火牆",
+      skipToContent: "跳至主要內容",
       navOverview: "總覽",
       navFeatures: "核心功能",
       navSecurity: "安全架構",
@@ -115,6 +121,7 @@
       heroSubtitle:
         "Lumen Gate 以流暢的液態玻璃介面守護 Google Chrome，結合 PBKDF2-HMAC-SHA256 加密驗證、離線 Google Authenticator TOTP 密碼重設、解鎖零重整分頁保留與智慧閒置倒數鎖定。",
       heroCtaInstall: "立即開始",
+      heroCtaDemo: "體驗線上示範",
       heroCtaExplore: "探索功能",
       metricPbkdf: "PBKDF2-SHA256 迭代",
       metricZeroRefresh: "解鎖免重整分頁",
@@ -189,17 +196,21 @@
         "註冊目前使用者的原生訊息主機（不需系統管理員權限），讓 Chrome 即使停留在首頁也能抵禦工作列右鍵關閉。",
       copyBtn: "複製",
       copiedBtn: "已複製",
+      downloadZipBtn: "下載 ZIP",
       copiedToast: "已複製到剪貼簿",
       copyFailedToast: "無法自動複製，請手動選取複製",
       ctaTitle: "準備好守護你的瀏覽器了嗎？",
       ctaDesc: "立即體驗液態玻璃登入示範頁面，或直接前往 GitHub 取得 Chrome 擴充功能原始碼。",
       ctaDemo: "開啟互動登入示範",
+      ctaDownload: "下載擴充功能 ZIP",
       ctaGithub: "前往 GitHub 檢視",
+      backToTopLabel: "回到頂部",
       footerNote: "100% 離線液態玻璃 Chrome 防火牆 • 零外部相依套件打造",
     },
 
     ja: {
       pageTitle: "Lumen Gate — Google Chrome 用リキッドグラス・ファイアウォール",
+      skipToContent: "メインコンテンツへ移動",
       navOverview: "概要",
       navFeatures: "機能",
       navSecurity: "セキュリティ",
@@ -211,6 +222,7 @@
       heroSubtitle:
         "Lumen Gate は PBKDF2-HMAC-SHA256 認証、オフライン Google Authenticator TOTP 復旧、リロードなしのタブ保持、スマート自動ロック通知を融合したリキッドグラス製 Chrome ロック拡張機能です。",
       heroCtaInstall: "はじめる",
+      heroCtaDemo: "ライブデモを試す",
       heroCtaExplore: "機能を見る",
       metricPbkdf: "PBKDF2-SHA256 反復",
       metricZeroRefresh: "解除時のタブ再読込ゼロ",
@@ -286,13 +298,16 @@
         "管理者権限不要のユーザー単位ネイティブホストを登録すると、ホームページ表示中でもタスクバーからの強制終了を防御できます。",
       copyBtn: "コピー",
       copiedBtn: "完了",
+      downloadZipBtn: "ZIP をダウンロード",
       copiedToast: "クリップボードにコピーしました",
       copyFailedToast: "コピーできませんでした。手動でコピーしてください",
       ctaTitle: "ブラウザを守る準備はできましたか？",
       ctaDesc:
         "リキッドグラスのログインデモを体験するか、GitHub から Chrome 拡張機能のソースを取得してください。",
       ctaDemo: "ライブログインデモを開く",
+      ctaDownload: "拡張機能 ZIP をダウンロード",
       ctaGithub: "GitHub で見る",
+      backToTopLabel: "ページ上部へ戻る",
       footerNote: "100% オフライン・リキッドグラス Chrome ファイアウォール • 外部依存ゼロ",
     },
   };
@@ -327,6 +342,8 @@
     storyVault: document.getElementById("storyVault"),
     setupTimeline: document.getElementById("setupTimeline"),
     timelineRailFill: document.getElementById("timelineRailFill"),
+    backToTop: document.getElementById("backToTop"),
+    metaThemeColor: document.getElementById("metaThemeColor"),
     toastStack: document.getElementById("toastStack"),
   };
 
@@ -345,6 +362,7 @@
 
     let currentItem = bar.querySelector(".pill-item.is-active");
     let stretchTimeout = null;
+    let settleTimeout = null;
     let rafId = null;
 
     const getMetrics = (item) => {
@@ -384,6 +402,7 @@
       currentItem = targetItem;
 
       if (stretchTimeout) clearTimeout(stretchTimeout);
+      if (settleTimeout) clearTimeout(settleTimeout);
       if (rafId) cancelAnimationFrame(rafId);
 
       const measureAndMove = () => {
@@ -421,7 +440,7 @@
       rafId = requestAnimationFrame(() => {
         measureAndMove();
         // Final settle sync after label transition completes
-        setTimeout(() => {
+        settleTimeout = setTimeout(() => {
           if (currentItem === targetItem) {
             const finalMetrics = getMetrics(targetItem);
             if (finalMetrics) {
@@ -557,8 +576,11 @@
       }
     });
 
-    // Re-sync dynamic preview labels for current lock state
+    // Re-sync dynamic preview labels & aria labels for current language
     updatePreviewLabels();
+    if (dom.backToTop) {
+      dom.backToTop.setAttribute("aria-label", t("backToTopLabel"));
+    }
 
     // Update language Name Pill
     if (dom.langSwitcher) {
@@ -583,6 +605,9 @@
 
     const commitTheme = () => {
       document.documentElement.setAttribute("data-theme", resolved);
+      if (dom.metaThemeColor) {
+        dom.metaThemeColor.setAttribute("content", resolved === "light" ? "#e9effb" : "#070b16");
+      }
       try {
         localStorage.setItem("lumen_theme", resolved);
       } catch {
@@ -1020,13 +1045,42 @@
     }
     setPreviewLocked(true);
 
-    // Initialize motion, observers, hover glass lens, and copy buttons
+    // Initialize motion, observers, hover glass lens, back-to-top, and copy buttons
     setupMaskedHeadingsObserver();
     setupScrollSpy();
     setupStickyStorytelling();
     setupScrollFallbacks();
     setupGlassLensHover();
     setupCopyButtons();
+
+    if (dom.backToTop) {
+      let topTicking = false;
+      const syncBackToTop = () => {
+        topTicking = false;
+        dom.backToTop.classList.toggle("is-visible", window.scrollY > 420);
+      };
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!topTicking) {
+            topTicking = true;
+            requestAnimationFrame(syncBackToTop);
+          }
+        },
+        { passive: true }
+      );
+      dom.backToTop.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+        });
+      });
+      syncBackToTop();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      document.documentElement.classList.toggle("is-page-hidden", document.hidden);
+    });
 
     // Final snap of all three Name Pills once layout settles
     requestAnimationFrame(() => {

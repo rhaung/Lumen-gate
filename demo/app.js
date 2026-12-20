@@ -1117,6 +1117,142 @@
   });
 
   // Login submit
+  /* ========================================================================
+     Smart API Client with Static-Host (GitHub Pages) Sandbox Fallback
+     ======================================================================== */
+  const DEMO_USERS_KEY = "lumen_demo_users_v1";
+  const DEMO_SESSION_KEY = "lumen_demo_session_v1";
+
+  function loadDemoUsers() {
+    try {
+      const raw = localStorage.getItem(DEMO_USERS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return parsed;
+      }
+    } catch {}
+    const seeded = {
+      "demo@lumen.io": {
+        name: "Demo User",
+        email: "demo@lumen.io",
+        password: "demo1234",
+      },
+    };
+    saveDemoUsers(seeded);
+    return seeded;
+  }
+
+  function saveDemoUsers(users) {
+    try {
+      localStorage.setItem(DEMO_USERS_KEY, JSON.stringify(users));
+    } catch {}
+  }
+
+  function getDemoSessionEmail() {
+    try {
+      return localStorage.getItem(DEMO_SESSION_KEY) || "";
+    } catch {
+      return "";
+    }
+  }
+
+  function setDemoSessionEmail(email) {
+    try {
+      if (email) localStorage.setItem(DEMO_SESSION_KEY, email);
+      else localStorage.removeItem(DEMO_SESSION_KEY);
+    } catch {}
+  }
+
+  function runStaticDemoApi(endpoint, body = {}) {
+    const users = loadDemoUsers();
+    if (endpoint === "/api/me") {
+      const email = getDemoSessionEmail();
+      const user = email ? users[email] : null;
+      if (!user) return { ok: false, status: 401, data: { error: "Not authenticated" } };
+      return { ok: true, status: 200, data: { user: { name: user.name, email: user.email } } };
+    }
+
+    if (endpoint === "/api/login") {
+      const email = String(body.email || "").trim().toLowerCase();
+      const password = String(body.password || "");
+      const user = users[email];
+      if (!user || user.password !== password) {
+        return { ok: false, status: 401, data: { error: "Invalid email or password." } };
+      }
+      setDemoSessionEmail(email);
+      return { ok: true, status: 200, data: { user: { name: user.name, email: user.email } } };
+    }
+
+    if (endpoint === "/api/signup") {
+      const name = String(body.name || "").trim();
+      const email = String(body.email || "").trim().toLowerCase();
+      const password = String(body.password || "");
+      if (!name || !email || !email.includes("@")) {
+        return { ok: false, status: 400, data: { error: "Valid name and email are required." } };
+      }
+      if (password.length < 6) {
+        return { ok: false, status: 400, data: { error: "Password must be at least 6 characters." } };
+      }
+      if (users[email]) {
+        return { ok: false, status: 409, data: { error: "An account with this email already exists." } };
+      }
+      users[email] = { name, email, password };
+      saveDemoUsers(users);
+      setDemoSessionEmail(email);
+      return { ok: true, status: 201, data: { user: { name, email } } };
+    }
+
+    if (endpoint === "/api/logout") {
+      setDemoSessionEmail("");
+      return { ok: true, status: 200, data: { ok: true } };
+    }
+
+    if (endpoint === "/api/delete-account") {
+      const email = getDemoSessionEmail();
+      if (!email || !users[email]) {
+        return { ok: false, status: 401, data: { error: "Not authenticated" } };
+      }
+      delete users[email];
+      saveDemoUsers(users);
+      setDemoSessionEmail("");
+      return { ok: true, status: 200, data: { ok: true, deleted: email } };
+    }
+
+    if (endpoint === "/api/forgot-password") {
+      return { ok: true, status: 200, data: { ok: true } };
+    }
+
+    return { ok: false, status: 404, data: { error: "Not found" } };
+  }
+
+  async function apiRequest(endpoint, { method = "GET", body = null } = {}) {
+    const isStaticHost =
+      window.location.protocol === "file:" ||
+      /github\.io$|netlify\.app$|pages\.dev$|vercel\.app$/i.test(window.location.hostname);
+
+    if (isStaticHost) {
+      return runStaticDemoApi(endpoint, body || {});
+    }
+
+    try {
+      const init = { method };
+      if (body !== null) {
+        init.headers = { "Content-Type": "application/json" };
+        init.body = JSON.stringify(body);
+      }
+      const res = await fetch(endpoint, init);
+      const ct = res.headers.get("content-type") || "";
+      if (!ct.includes("application/json")) {
+        // Static server returned HTML 404/405 -> seamlessly use browser demo sandbox
+        return runStaticDemoApi(endpoint, body || {});
+      }
+      const data = await res.json();
+      return { ok: res.ok, status: res.status, data };
+    } catch {
+      return runStaticDemoApi(endpoint, body || {});
+    }
+  }
+
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const emailEl = document.getElementById("loginEmail");
@@ -1137,13 +1273,11 @@
     setButtonLabel(submitBtn, t("signingInBtn"));
 
     try {
-      const res = await fetch("/api/login", {
+      const { ok, data } = await apiRequest("/api/login", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: { email, password },
       });
-      const data = await res.json();
-      if (!res.ok) {
+      if (!ok) {
         showToast(data.error || t("toastSignInFailed"), "error");
         return;
       }
@@ -1193,13 +1327,11 @@
     setButtonLabel(submitBtn, t("creatingAccountBtn"));
 
     try {
-      const res = await fetch("/api/signup", {
+      const { ok, data } = await apiRequest("/api/signup", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
+        body: { name, email, password },
       });
-      const data = await res.json();
-      if (!res.ok) {
+      if (!ok) {
         showToast(data.error || t("toastCreateFailed"), "error");
         return;
       }
@@ -1223,7 +1355,7 @@
   logoutBtn.addEventListener("click", async () => {
     disarmDeleteBtn();
     try {
-      await fetch("/api/logout", { method: "POST" });
+      await apiRequest("/api/logout", { method: "POST" });
     } finally {
       hideSession();
       showToast(t("toastSignedOut"));
@@ -1257,9 +1389,8 @@
       disarmDeleteBtn();
       deleteAccountBtn.disabled = true;
       try {
-        const res = await fetch("/api/delete-account", { method: "POST" });
-        const data = await res.json();
-        if (!res.ok) {
+        const { ok, data } = await apiRequest("/api/delete-account", { method: "POST" });
+        if (!ok) {
           showToast(data.error || t("toastDeleteFailed"), "error");
           return;
         }
@@ -1307,12 +1438,10 @@
     }
 
     try {
-      const res = await fetch("/api/forgot-password", {
+      await apiRequest("/api/forgot-password", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: { email },
       });
-      await res.json();
       closeForgotModal();
       forgotForm.reset();
       forgotForm.querySelectorAll(".field").forEach((f) => {
@@ -1348,10 +1477,9 @@
     });
   }
 
-  fetch("/api/me")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      if (data && data.user) showSession(data.user);
+  apiRequest("/api/me")
+    .then(({ ok, data }) => {
+      if (ok && data && data.user) showSession(data.user);
     })
     .catch(() => {});
 })();
