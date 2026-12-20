@@ -4,8 +4,8 @@
 
 **Borderless Liquid Glass Firewall for Google Chrome — 100% Offline, Zero Dependencies.**
 
-[![Live Website](https://img.shields.io/badge/Live%20Website-rhaung.github.io%2Flumen--gate-6366f1?style=for-the-badge)](https://rhaung.github.io/lumen-gate/)
-[![Interactive Demo](https://img.shields.io/badge/Live%20Login%20Demo-Try%20Online-0ea5e9?style=for-the-badge)](https://rhaung.github.io/lumen-gate/demo/)
+[![Live Website](https://img.shields.io/badge/Live%20Website-Open%20Now-6366f1?style=for-the-badge)](https://rhaung.github.io/Lumen-gate-/)
+[![Interactive Demo](https://img.shields.io/badge/Live%20Login%20Demo-Try%20Online-0ea5e9?style=for-the-badge)](https://rhaung.github.io/Lumen-gate-/demo/)
 [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-7c3aed?style=for-the-badge)](chrome-extension/manifest.json)
 [![Zero Dependencies](https://img.shields.io/badge/Privacy-100%25%20Offline-10b981?style=for-the-badge)](#security-architecture)
 
@@ -21,8 +21,8 @@
 
 | Component | Purpose | Highlight |
 | :--- | :--- | :--- |
-| **[Showcase Website](https://rhaung.github.io/lumen-gate/)** | Scroll-driven product introduction | CSS `scroll()` / `view()` motion, interactive hero preview, Light/Dark circular wipe, EN/繁/JA |
-| **[Live Login Demo](https://rhaung.github.io/lumen-gate/demo/)** | Interactive Liquid Glass auth UI | Works both on GitHub Pages (browser sandbox) & locally with `server.py` (`demo@lumen.io` / `demo1234`) |
+| **[Showcase Website](https://rhaung.github.io/Lumen-gate-/)** | Scroll-driven product introduction | CSS `scroll()` / `view()` motion, interactive hero preview, Light/Dark circular wipe, EN/繁/JA |
+| **[Live Login Demo](https://rhaung.github.io/Lumen-gate-/demo/)** | Interactive Liquid Glass auth UI | Works both on GitHub Pages (browser sandbox) & locally with `server.py` (`demo@lumen.io` / `demo1234`) |
 | **Chrome Extension (`chrome-extension/`)** | Offline browser firewall | Borderless fullscreen lock, zero-refresh unlock, offline TOTP QR, idle auto-lock countdown |
 | **Windows Guard (`native-host/`)** | Optional taskbar-close defense | Per-user HKCU Native Messaging host (no admin rights) protecting even the Chrome Home Page |
 
@@ -49,9 +49,9 @@
 
 ## Quick Install (Chrome Extension)
 
-1. **Get the files** — clone or [download ZIP](https://github.com/rhaung/lumen-gate/archive/refs/heads/main.zip):
+1. **Get the files** — clone or [download ZIP](https://github.com/rhaung/Lumen-gate-/archive/refs/heads/main.zip):
    ```bash
-   git clone https://github.com/rhaung/lumen-gate.git
+   git clone https://github.com/rhaung/Lumen-gate-.git
    ```
 2. **Load in Google Chrome**:
    - Open `chrome://extensions` and enable **Developer mode**.
