@@ -3,425 +3,448 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lumen Gate — Sign In</title>
+  <title>Lumen Gate — Liquid Glass Firewall for Google Chrome</title>
   <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <!-- Atmospheric Aurora Backdrop for Liquid Glass refraction -->
+  <!-- Scroll-Driven Reading Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Atmospheric Aurora Backdrop -->
   <div class="ambient-bg" aria-hidden="true">
     <span class="ambient-blob ambient-blob--1"></span>
     <span class="ambient-blob ambient-blob--2"></span>
     <span class="ambient-blob ambient-blob--3"></span>
   </div>
 
-  <!-- Top Floating Liquid Glass Controls: Language & Light/Dark Name Pill Switchers -->
-  <header class="top-controls" aria-label="Appearance and Language">
-    <!-- Language Switcher (Liquid Glass Name Pill) -->
-    <div class="liquid-pill-bar" id="langSwitcher" role="radiogroup" aria-label="Language">
-      <span class="name-pill-indicator" id="langPillIndicator" aria-hidden="true"></span>
+  <!-- Floating Liquid Glass Navbar with Name Pill Navigation -->
+  <header class="site-header">
+    <div class="nav-shell liquid-glass">
+      <a href="#hero" class="nav-brand" aria-label="Lumen Gate Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">Lumen Gate</span>
+      </a>
 
-      <button type="button" class="pill-item is-active" data-lang="en" role="radio" aria-checked="true" aria-label="English">
-        <span class="pill-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3.6 9h16.8M3.6 15h16.8" />
-            <path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
-          </svg>
-        </span>
-        <span class="pill-label">English</span>
-      </button>
+      <nav class="liquid-pill-bar nav-links" id="navPillBar" aria-label="Primary navigation">
+        <span class="name-pill-indicator" id="navPillIndicator" aria-hidden="true"></span>
+        <a href="#hero" class="pill-item is-active" data-section="hero">
+          <span class="pill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 9v11a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1V9l-8-6Z"/></svg>
+          </span>
+          <span class="pill-label" data-i18n="navOverview">Overview</span>
+        </a>
+        <a href="#features" class="pill-item" data-section="features">
+          <span class="pill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          </span>
+          <span class="pill-label" data-i18n="navFeatures">Features</span>
+        </a>
+        <a href="#security" class="pill-item" data-section="security">
+          <span class="pill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 5 3.5 8.5 7 9.5 3.5-1 7-4.5 7-9.5V6l-7-3Z"/></svg>
+          </span>
+          <span class="pill-label" data-i18n="navSecurity">Security</span>
+        </a>
+        <a href="#setup" class="pill-item" data-section="setup">
+          <span class="pill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+          <span class="pill-label" data-i18n="navSetup">Setup</span>
+        </a>
+      </nav>
 
-      <button type="button" class="pill-item" data-lang="zh-TW" role="radio" aria-checked="false" aria-label="繁體中文">
-        <span class="pill-icon pill-icon--glyph" aria-hidden="true">繁</span>
-        <span class="pill-label">繁體中文</span>
-      </button>
+      <div class="nav-controls">
+        <!-- Language Name Pill -->
+        <div class="liquid-pill-bar compact-pill-bar" id="langSwitcher" role="radiogroup" aria-label="Language">
+          <span class="name-pill-indicator" id="langPillIndicator" aria-hidden="true"></span>
+          <button type="button" class="pill-item is-active" data-lang="en" role="radio" aria-checked="true">
+            <span class="pill-icon pill-icon--glyph">EN</span>
+            <span class="pill-label">English</span>
+          </button>
+          <button type="button" class="pill-item" data-lang="zh-TW" role="radio" aria-checked="false">
+            <span class="pill-icon pill-icon--glyph">繁</span>
+            <span class="pill-label">繁體中文</span>
+          </button>
+          <button type="button" class="pill-item" data-lang="ja" role="radio" aria-checked="false">
+            <span class="pill-icon pill-icon--glyph">あ</span>
+            <span class="pill-label">日本語</span>
+          </button>
+        </div>
 
-      <button type="button" class="pill-item" data-lang="ja" role="radio" aria-checked="false" aria-label="日本語">
-        <span class="pill-icon pill-icon--glyph" aria-hidden="true">あ</span>
-        <span class="pill-label">日本語</span>
-      </button>
-    </div>
-
-    <!-- Light / Dark Theme Switcher (Liquid Glass Name Pill, Source 1) -->
-    <div class="liquid-pill-bar" id="themeSwitcher" role="radiogroup" aria-label="Theme">
-      <span class="name-pill-indicator" id="themePillIndicator" aria-hidden="true"></span>
-
-      <button type="button" class="pill-item" data-theme-value="light" role="radio" aria-checked="false" aria-label="Light mode">
-        <span class="pill-icon" aria-hidden="true">
-          <!-- Thin outline sun icon -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
-          </svg>
-        </span>
-        <span class="pill-label" data-i18n="themeLight">Light</span>
-      </button>
-
-      <button type="button" class="pill-item is-active" data-theme-value="dark" role="radio" aria-checked="true" aria-label="Dark mode">
-        <span class="pill-icon" aria-hidden="true">
-          <!-- Thin outline moon icon -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z" />
-          </svg>
-        </span>
-        <span class="pill-label" data-i18n="themeDark">Dark</span>
-      </button>
+        <!-- Light / Dark Theme Pill -->
+        <div class="liquid-pill-bar compact-pill-bar" id="themeSwitcher" role="radiogroup" aria-label="Theme">
+          <span class="name-pill-indicator" id="themePillIndicator" aria-hidden="true"></span>
+          <button type="button" class="pill-item" data-theme-value="light" role="radio" aria-checked="false" aria-label="Light mode">
+            <span class="pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+            </span>
+            <span class="pill-label" data-i18n="themeLight">Light</span>
+          </button>
+          <button type="button" class="pill-item is-active" data-theme-value="dark" role="radio" aria-checked="true" aria-label="Dark mode">
+            <span class="pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/></svg>
+            </span>
+            <span class="pill-label" data-i18n="themeDark">Dark</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="page">
-    <section class="auth-card liquid-glass-card" id="authCard" data-mode="login" aria-label="Authentication">
-      <!-- Liquid Glass specular sheen overlay -->
-      <div class="card-sheen" aria-hidden="true"></div>
-
-      <!-- Dynamic SVG liquid wave overlay + brand panel background -->
-      <svg class="wave-layer" id="waveSvg" viewBox="0 0 960 620" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.92" />
-            <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.88" />
-            <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.90" />
-          </linearGradient>
-
-          <linearGradient id="waveSheen" x1="0%" y1="0%" x2="80%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30" />
-            <stop offset="35%" stop-color="#ffffff" stop-opacity="0.06" />
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0" />
-          </linearGradient>
-
-          <radialGradient id="orbGrad1" cx="32%" cy="28%" r="68%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-            <stop offset="28%" stop-color="#a5f3fc" stop-opacity="0.65" />
-            <stop offset="68%" stop-color="#6366f1" stop-opacity="0.34" />
-            <stop offset="100%" stop-color="#312e81" stop-opacity="0.06" />
-          </radialGradient>
-
-          <radialGradient id="orbGrad2" cx="30%" cy="26%" r="70%">
-            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.88" />
-            <stop offset="30%" stop-color="#f472b6" stop-opacity="0.62" />
-            <stop offset="72%" stop-color="#7c3aed" stop-opacity="0.32" />
-            <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.04" />
-          </radialGradient>
-
-          <radialGradient id="orbGrad3" cx="35%" cy="30%" r="65%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86" />
-            <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#4338ca" stop-opacity="0.05" />
-          </radialGradient>
-
-          <clipPath id="waveClip">
-            <path id="wavePath" d="M 450 0 L 960 0 L 960 620 L 450 620 Q 410 310 450 0 Z" />
-          </clipPath>
-        </defs>
-
-        <g clip-path="url(#waveClip)">
-          <rect x="0" y="0" width="960" height="620" fill="url(#brandGrad)" />
-          <rect x="0" y="0" width="960" height="620" fill="url(#waveSheen)" />
-
-          <!-- Subtle orbital rings and glossy gradient spheres inside the liquid panel -->
-          <g id="brandDecor" class="brand-decor">
-            <ellipse cx="710" cy="310" rx="220" ry="120" transform="rotate(-24 710 310)" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.25" />
-            <ellipse cx="710" cy="310" rx="160" ry="270" transform="rotate(18 710 310)" fill="none" stroke="rgba(255,255,255,0.17)" stroke-width="1.15" />
-            <circle cx="710" cy="310" r="172" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="1" stroke-dasharray="4 6" />
-
-            <!-- Glossy gradient spheres -->
-            <circle cx="826" cy="126" r="78" fill="url(#orbGrad1)" />
-            <circle cx="578" cy="500" r="96" fill="url(#orbGrad2)" />
-            <circle cx="842" cy="452" r="36" fill="url(#orbGrad3)" />
-            <circle cx="604" cy="140" r="22" fill="url(#orbGrad3)" />
-            <circle cx="766" cy="198" r="6" fill="rgba(255,255,255,0.78)" />
-            <circle cx="628" cy="386" r="4.5" fill="rgba(255,255,255,0.64)" />
-          </g>
-        </g>
-      </svg>
-
-      <!-- LEFT SLOT: Sign In Form -->
-      <div class="form-slot form-slot--left" id="loginSlot">
-        <div class="form-wrap">
-          <div class="brand-mark">
-            <span class="brand-dot"></span>
-            <span class="brand-name">Lumen Gate</span>
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow liquid-chip">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Manifest V3 • 100% Offline Privacy</span>
           </div>
 
-          <h1 class="form-title js-masked-text" data-i18n-masked="loginTitle">Welcome back</h1>
-          <p class="form-subtitle js-stagger-item" data-i18n="loginSubtitle">Sign in to continue to your workspace.</p>
-
-          <form id="loginForm" class="auth-form" novalidate>
-            <div class="field liquid-field js-stagger-item">
-              <label class="sr-only" for="loginEmail" data-i18n="emailLabel">Email address</label>
-              <span class="field-ripple" aria-hidden="true"></span>
-              <span class="field-caret-glow" aria-hidden="true"></span>
-              <span class="field-text-mirror" aria-hidden="true"></span>
-              <span class="field-float-label" aria-hidden="true" data-i18n="emailLabel">Email address</span>
-              <span class="field-typing-bar" aria-hidden="true"></span>
-              <span class="field-icon" aria-hidden="true">
-                <!-- Thin geometric outline envelope icon (Source 6) -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="5" width="18" height="14" rx="3" />
-                  <path d="M4.5 7.5 12 13l7.5-5.5" />
-                </svg>
-              </span>
-              <input
-                id="loginEmail"
-                name="email"
-                type="email"
-                placeholder="Email address"
-                data-i18n-placeholder="emailLabel"
-                autocomplete="email"
-                required
-              />
-            </div>
-
-            <div class="field liquid-field field--password js-stagger-item">
-              <label class="sr-only" for="loginPassword" data-i18n="passwordLabel">Password</label>
-              <span class="field-ripple" aria-hidden="true"></span>
-              <span class="field-caret-glow" aria-hidden="true"></span>
-              <span class="field-text-mirror" aria-hidden="true"></span>
-              <span class="field-float-label" aria-hidden="true" data-i18n="passwordLabel">Password</span>
-              <span class="field-typing-bar" aria-hidden="true"></span>
-              <span class="field-icon" aria-hidden="true">
-                <!-- Thin geometric outline lock icon (Source 6) -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="5" y="11" width="14" height="9" rx="2.5" />
-                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                </svg>
-              </span>
-              <input
-                id="loginPassword"
-                name="password"
-                type="password"
-                placeholder="Password"
-                data-i18n-placeholder="passwordLabel"
-                autocomplete="current-password"
-                required
-              />
-              <button type="button" class="toggle-password" data-target="loginPassword" aria-pressed="false">Show</button>
-            </div>
-
-            <div class="form-row js-stagger-item">
-              <label class="remember">
-                <input type="checkbox" name="remember" checked />
-                <span data-i18n="keepSignedIn">Keep me signed in</span>
-              </label>
-              <button type="button" class="link-btn" id="openForgotBtn" data-i18n="forgotPassword">Forgot password?</button>
-            </div>
-
-            <button type="submit" class="btn btn-primary liquid-btn js-stagger-item" id="loginSubmit">
-              <span class="btn-label-viewport"><span class="btn-label-text" data-i18n="signInBtn">Sign In</span></span>
-            </button>
-            <button type="button" class="btn btn-outline liquid-btn-ghost js-stagger-item" id="fillDemoBtn" data-i18n="fillDemoBtn">Fill Demo Account</button>
-          </form>
-
-          <p class="mobile-switch">
-            <span data-i18n="mobileNewHere">New here?</span>
-            <button type="button" class="link-btn js-switch-mode" data-i18n="mobileCreateLink">Create an account</button>
+          <h1 class="hero-title js-masked-heading" data-i18n-masked="heroTitle">Borderless Liquid Glass Firewall for Chrome.</h1>
+          <p class="hero-lead" data-i18n="heroSubtitle">
+            Lumen Gate locks Google Chrome behind a silky Liquid Glass gate with PBKDF2-HMAC-SHA256 authentication, offline Google Authenticator TOTP recovery, zero-refresh tab preservation, and smart inactivity countdowns.
           </p>
-        </div>
-      </div>
 
-      <!-- RIGHT SLOT: Sign Up Form -->
-      <div class="form-slot form-slot--right" id="signupSlot" aria-hidden="true">
-        <div class="form-wrap">
-          <div class="brand-mark">
-            <span class="brand-dot"></span>
-            <span class="brand-name">Lumen Gate</span>
+          <div class="hero-actions">
+            <a href="#setup" class="btn btn-primary liquid-btn" data-i18n="heroCtaInstall">Get Started</a>
+            <a href="#features" class="btn btn-ghost liquid-btn-ghost" data-i18n="heroCtaExplore">Explore Features</a>
           </div>
 
-          <h1 class="form-title js-masked-text" data-i18n-masked="signupTitle">Create account</h1>
-          <p class="form-subtitle js-stagger-item" data-i18n="signupSubtitle">Start your workspace in seconds.</p>
+          <ul class="hero-metrics" aria-label="Key specifications">
+            <li class="metric-chip liquid-glass-subtle">
+              <strong>120,000×</strong>
+              <span data-i18n="metricPbkdf">PBKDF2-SHA256</span>
+            </li>
+            <li class="metric-chip liquid-glass-subtle">
+              <strong>0 ms</strong>
+              <span data-i18n="metricZeroRefresh">Tab Refresh on Unlock</span>
+            </li>
+            <li class="metric-chip liquid-glass-subtle">
+              <strong>100%</strong>
+              <span data-i18n="metricOffline">Offline TOTP &amp; QR</span>
+            </li>
+          </ul>
+        </div>
 
-          <form id="signupForm" class="auth-form" novalidate>
-            <div class="field liquid-field js-stagger-item">
-              <label class="sr-only" for="signupName" data-i18n="fullNameLabel">Full name</label>
-              <span class="field-ripple" aria-hidden="true"></span>
-              <span class="field-caret-glow" aria-hidden="true"></span>
-              <span class="field-text-mirror" aria-hidden="true"></span>
-              <span class="field-float-label" aria-hidden="true" data-i18n="fullNameLabel">Full name</span>
-              <span class="field-typing-bar" aria-hidden="true"></span>
-              <span class="field-icon" aria-hidden="true">
-                <!-- Thin geometric outline user icon (Source 6) -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="8" r="3.5" />
-                  <path d="M5.5 19a6.5 6.5 0 0 1 13 0" />
-                </svg>
-              </span>
-              <input
-                id="signupName"
-                name="name"
-                type="text"
-                placeholder="Full name"
-                data-i18n-placeholder="fullNameLabel"
-                autocomplete="name"
-                required
-              />
+        <!-- Parallax Interactive Mini Lumen Gate Preview -->
+        <div class="hero-stage" aria-label="Interactive Lumen Gate preview">
+          <div class="preview-frame liquid-glass-card" id="heroPreviewCard">
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="preview-topbar">
+              <div class="preview-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="preview-pill" id="previewStatusPill" data-i18n="previewLocked">CHROME LOCKED</span>
+              <button type="button" class="preview-action-chip" id="previewToggleBtn" data-i18n="previewTryUnlock">Simulate Unlock</button>
             </div>
 
-            <div class="field liquid-field js-stagger-item">
-              <label class="sr-only" for="signupEmail" data-i18n="emailLabel">Email address</label>
-              <span class="field-ripple" aria-hidden="true"></span>
-              <span class="field-caret-glow" aria-hidden="true"></span>
-              <span class="field-text-mirror" aria-hidden="true"></span>
-              <span class="field-float-label" aria-hidden="true" data-i18n="emailLabel">Email address</span>
-              <span class="field-typing-bar" aria-hidden="true"></span>
-              <span class="field-icon" aria-hidden="true">
-                <!-- Thin geometric outline envelope icon (Source 6) -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="5" width="18" height="14" rx="3" />
-                  <path d="M4.5 7.5 12 13l7.5-5.5" />
-                </svg>
-              </span>
-              <input
-                id="signupEmail"
-                name="email"
-                type="email"
-                placeholder="Email address"
-                data-i18n-placeholder="emailLabel"
-                autocomplete="email"
-                required
-              />
+            <div class="preview-body" id="previewBody" data-state="locked">
+              <!-- Locked visual -->
+              <div class="preview-split preview-split--locked">
+                <div class="preview-form">
+                  <div class="preview-brand">
+                    <span class="brand-dot"></span>
+                    <span>Lumen Gate</span>
+                  </div>
+                  <h2 data-i18n="previewCardTitle">Unlock Chrome</h2>
+                  <div class="mock-field">
+                    <span class="mock-dot"></span>
+                    <span>user@gmail.com</span>
+                  </div>
+                  <div class="mock-field">
+                    <span class="mock-dot"></span>
+                    <span>••••••••••••</span>
+                  </div>
+                  <div class="mock-btn" data-i18n="previewCardBtn">Sign In &amp; Unlock</div>
+                </div>
+                <div class="preview-wave-panel">
+                  <span class="mock-badge">CHROME GATE</span>
+                  <strong data-i18n="previewPanelTitle">Chrome Protected</strong>
+                  <p data-i18n="previewPanelDesc">Borderless fullscreen • Alt+Tab &amp; Ctrl+N blocked</p>
+                </div>
+              </div>
+
+              <!-- Unlocked visual with live countdown simulator -->
+              <div class="preview-split preview-split--unlocked" aria-hidden="true">
+                <div class="preview-browser-bar">
+                  <span class="mock-tab is-active">YouTube — Playing 04:18</span>
+                  <span class="mock-tab">Google Docs</span>
+                  <span class="mock-ext-badge" id="previewBadge">28s</span>
+                </div>
+                <div class="preview-unlocked-content">
+                  <div class="preview-toast-card">
+                    <div class="preview-toast-head">
+                      <span class="warn-pulse"></span>
+                      <span data-i18n="previewCountdownTitle">Auto-locking soon</span>
+                      <strong id="previewClock">00:28</strong>
+                    </div>
+                    <div class="preview-bar-track">
+                      <div class="preview-bar-fill" id="previewBarFill"></div>
+                    </div>
+                    <span class="preview-toast-note" data-i18n="previewZeroRefreshNote">Original tabs stay alive — zero refresh on unlock</span>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
 
-            <div class="field liquid-field field--password js-stagger-item">
-              <label class="sr-only" for="signupPassword" data-i18n="passwordLabel">Password</label>
-              <span class="field-ripple" aria-hidden="true"></span>
-              <span class="field-caret-glow" aria-hidden="true"></span>
-              <span class="field-text-mirror" aria-hidden="true"></span>
-              <span class="field-float-label" aria-hidden="true" data-i18n="passwordLabel">Password</span>
-              <span class="field-typing-bar" aria-hidden="true"></span>
-              <span class="field-icon" aria-hidden="true">
-                <!-- Thin geometric outline lock icon (Source 6) -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="5" y="11" width="14" height="9" rx="2.5" />
-                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                </svg>
-              </span>
-              <input
-                id="signupPassword"
-                name="password"
-                type="password"
-                placeholder="Create password (min 6 chars)"
-                data-i18n-placeholder="createPasswordPlaceholder"
-                autocomplete="new-password"
-                minlength="6"
-                required
-              />
-              <button type="button" class="toggle-password" data-target="signupPassword" aria-pressed="false">Show</button>
+          <!-- Floating Scroll-Parallax Badge -->
+          <div class="floating-badge liquid-glass" aria-hidden="true">
+            <span class="floating-badge-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <div>
+              <strong data-i18n="floatTitle">Zero Cloud Needed</strong>
+              <span data-i18n="floatSub">Local salted vault + offline QR</span>
             </div>
-
-            <div class="strength-meter js-stagger-item" id="strengthMeter" aria-hidden="true">
-              <div class="strength-track"><div class="strength-fill" id="strengthFill"></div></div>
-              <span class="strength-label" id="strengthLabel"></span>
-            </div>
-
-            <div class="field liquid-field field--password js-stagger-item">
-              <label class="sr-only" for="signupConfirm" data-i18n="confirmPasswordLabel">Confirm password</label>
-              <span class="field-ripple" aria-hidden="true"></span>
-              <span class="field-caret-glow" aria-hidden="true"></span>
-              <span class="field-text-mirror" aria-hidden="true"></span>
-              <span class="field-float-label" aria-hidden="true" data-i18n="confirmPasswordLabel">Confirm password</span>
-              <span class="field-typing-bar" aria-hidden="true"></span>
-              <span class="field-icon" aria-hidden="true">
-                <!-- Thin geometric outline key icon (Source 6) -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="8.5" cy="12" r="3.2" />
-                  <path d="M11.7 12H20" />
-                  <path d="M17.5 12v2.6" />
-                  <path d="M14.8 12v1.8" />
-                </svg>
-              </span>
-              <input
-                id="signupConfirm"
-                name="confirm"
-                type="password"
-                placeholder="Confirm password"
-                data-i18n-placeholder="confirmPasswordLabel"
-                autocomplete="new-password"
-                minlength="6"
-                required
-              />
-              <button type="button" class="toggle-password" data-target="signupConfirm" aria-pressed="false">Show</button>
-            </div>
-
-            <button type="submit" class="btn btn-primary liquid-btn js-stagger-item" id="signupSubmit">
-              <span class="btn-label-viewport"><span class="btn-label-text" data-i18n="createAccountBtn">Create Account</span></span>
-            </button>
-          </form>
-
-          <p class="mobile-switch">
-            <span data-i18n="mobileHaveAccount">Already have an account?</span>
-            <button type="button" class="link-btn js-switch-mode" data-i18n="mobileSignInLink">Sign in</button>
-          </p>
+          </div>
         </div>
       </div>
 
-      <!-- BRAND PANEL COPY (Sits over the active liquid side) -->
-      <div class="brand-overlay brand-overlay--right" id="brandOverlayRight">
-        <div class="brand-copy">
-          <span class="brand-badge">LUMEN CLOUD</span>
-          <h2 class="js-masked-text" data-i18n-masked="panelNewTitle">New to Lumen?</h2>
-          <p class="js-stagger-item" data-i18n="panelNewDesc">Create your account to sync projects, manage sessions, and pick up right where you left off.</p>
-          <button type="button" class="btn btn-panel liquid-btn-panel js-switch-mode js-stagger-item" data-i18n="signUpBtn">Sign Up</button>
+      <div class="scroll-cue" aria-hidden="true">
+        <span data-i18n="scrollExplore">Scroll to explore</span>
+        <span class="scroll-cue-line"></span>
+      </div>
+    </section>
+
+    <!-- FEATURE BENTO GRID (Scroll-Driven Reveals + Glass Lens Hover) -->
+    <section class="section" id="features">
+      <div class="container">
+        <header class="section-head reveal-item">
+          <span class="section-kicker" data-i18n="featKicker">CORE CAPABILITIES</span>
+          <h2 class="section-title js-masked-heading" data-i18n-masked="featTitle">Crafted like glass. Built like a vault.</h2>
+          <p class="section-desc" data-i18n="featDesc">Every interaction blends tactile Liquid Glass aesthetics with hardened browser firewall engineering.</p>
+        </header>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--wide liquid-glass-card glass-lens-card reveal-item">
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3"/></svg>
+            </div>
+            <h3 data-i18n="bento1Title">Borderless Fullscreen Gate</h3>
+            <p data-i18n="bento1Desc">Launches a dedicated chromeless popup window on tick 0 with zero address bar, zero tabs, and instant blocking of Ctrl+N, Ctrl+T, Alt+Tab peeking, and right-click menus.</p>
+            <div class="bento-tags">
+              <span>Zero-Waterfall Boot</span>
+              <span>Multi-Monitor Safe</span>
+              <span>Esc / F1–F12 Guard</span>
+            </div>
+          </article>
+
+          <article class="bento-card liquid-glass-card glass-lens-card reveal-item">
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </div>
+            <h3 data-i18n="bento2Title">Zero-Refresh Unlock</h3>
+            <p data-i18n="bento2Desc">Minimizes your open Chrome windows in place behind a blank Lumen Gate shield tab — videos, drafts, and scroll positions resume instantly without reloading.</p>
+          </article>
+
+          <article class="bento-card liquid-glass-card glass-lens-card reveal-item">
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2v6h-6v-2h4z"/></svg>
+            </div>
+            <h3 data-i18n="bento3Title">100% Offline Authenticator</h3>
+            <p data-i18n="bento3Desc">Built-in RFC 6238 TOTP verifier and ISO/IEC 18004 QR SVG encoder. Reset forgotten passwords securely via Google Authenticator with zero cloud servers.</p>
+          </article>
+
+          <article class="bento-card liquid-glass-card glass-lens-card reveal-item">
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+            </div>
+            <h3 data-i18n="bento4Title">Inactivity Auto-Lock &amp; Countdown</h3>
+            <p data-i18n="bento4Desc">Set any idle timer (1m–1440m). Shortly before locking, a live ticking badge and Liquid Glass popup countdown appear in the extension bar with a Stay Unlocked button.</p>
+          </article>
+
+          <article class="bento-card bento-card--wide liquid-glass-card glass-lens-card reveal-item">
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 5 3.5 8.5 7 9.5 3.5-1 7-4.5 7-9.5V6l-7-3Z"/><path d="m9.5 12 1.8 1.8 3.7-3.8"/></svg>
+            </div>
+            <h3 data-i18n="bento5Title">Smart Soft-Lock &amp; Windows Guard</h3>
+            <p data-i18n="bento5Desc">Choose whether Chrome locks on every close. On manual or timer locks, Esc/F1–F12 minimize safely instead of terminating, and the optional per-user Windows Native Messaging Guard protects even the Home Page from taskbar closes.</p>
+            <div class="bento-tags">
+              <span>Lock-on-Close Toggle</span>
+              <span>Auto Tab Recovery</span>
+              <span>Native Messaging Guard</span>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="brand-overlay brand-overlay--left" id="brandOverlayLeft" aria-hidden="true">
-        <div class="brand-copy">
-          <span class="brand-badge">LUMEN CLOUD</span>
-          <h2 class="js-masked-text" data-i18n-masked="panelBackTitle">One of us?</h2>
-          <p class="js-stagger-item" data-i18n="panelBackDesc">Sign in with your credentials to jump straight back into your active workspace.</p>
-          <button type="button" class="btn btn-panel liquid-btn-panel js-switch-mode js-stagger-item" data-i18n="signInBtn">Sign In</button>
+    <!-- STICKY SPLIT-SCREEN SCROLL STORYTELLING (Security Architecture) -->
+    <section class="section section--story" id="security">
+      <div class="container">
+        <header class="section-head reveal-item">
+          <span class="section-kicker" data-i18n="secKicker">SECURITY ARCHITECTURE</span>
+          <h2 class="section-title js-masked-heading" data-i18n-masked="secTitle">Defense in depth, all on your device.</h2>
+          <p class="section-desc" data-i18n="secDesc">Scroll through the four security layers protecting your browser session.</p>
+        </header>
+
+        <div class="story-layout">
+          <!-- Sticky Visual Stage -->
+          <aside class="story-visual-col" aria-live="polite">
+            <div class="story-vault liquid-glass-card" id="storyVault" data-active-layer="0">
+              <div class="card-sheen" aria-hidden="true"></div>
+              <div class="vault-ring vault-ring--outer" aria-hidden="true"></div>
+              <div class="vault-ring vault-ring--inner" aria-hidden="true"></div>
+
+              <div class="vault-stack">
+                <div class="vault-layer is-active" data-layer-idx="0">
+                  <span class="layer-num">01</span>
+                  <div class="layer-text">
+                    <strong data-i18n="layer1Name">PBKDF2-HMAC-SHA256</strong>
+                    <span data-i18n="layer1Sub">120,000 iterations • 16-byte random salt</span>
+                  </div>
+                </div>
+                <div class="vault-layer" data-layer-idx="1">
+                  <span class="layer-num">02</span>
+                  <div class="layer-text">
+                    <strong data-i18n="layer2Name">5-Attempt Brute-Force Lockout</strong>
+                    <span data-i18n="layer2Sub">Persistent 30s timer • constant-time compare</span>
+                  </div>
+                </div>
+                <div class="vault-layer" data-layer-idx="2">
+                  <span class="layer-num">03</span>
+                  <div class="layer-text">
+                    <strong data-i18n="layer3Name">Offline RFC 6238 TOTP</strong>
+                    <span data-i18n="layer3Sub">Single-use 2-min reset token • local QR SVG</span>
+                  </div>
+                </div>
+                <div class="vault-layer" data-layer-idx="3">
+                  <span class="layer-num">04</span>
+                  <div class="layer-text">
+                    <strong data-i18n="layer4Name">Multi-Layer Firewall &amp; Guard</strong>
+                    <span data-i18n="layer4Sub">Survivor guard • beforeunload • HKCU native host</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Scrolling Story Chapters -->
+          <div class="story-steps">
+            <article class="story-step liquid-glass-card is-active" data-story-step="0">
+              <span class="step-pill">01 / CRYPTOGRAPHY</span>
+              <h3 data-i18n="story1Title">Passwords never stored in plaintext</h3>
+              <p data-i18n="story1Desc">Every account password is derived via Web Crypto PBKDF2-HMAC-SHA256 with 120,000 iterations and a unique cryptographic 16-byte salt, compared in constant time so credentials never leave your local Chrome profile.</p>
+            </article>
+
+            <article class="story-step liquid-glass-card" data-story-step="1">
+              <span class="step-pill">02 / ANTI-BRUTEFORCE</span>
+              <h3 data-i18n="story2Title">Persistent lockout across restarts</h3>
+              <p data-i18n="story2Desc">Both password login and Authenticator verification share a persistent 5-attempt counter stored in local storage. Hitting 5 failures triggers a 30-second cooldown that survives browser restarts.</p>
+            </article>
+
+            <article class="story-step liquid-glass-card" data-story-step="2">
+              <span class="step-pill">03 / RECOVERY</span>
+              <h3 data-i18n="story3Title">Zero-cloud Google Authenticator recovery</h3>
+              <p data-i18n="story3Desc">Scan an offline SVG QR code generated locally in your browser. When you forget your password, verify a 6-digit TOTP code right inside the Liquid Glass panel to reset your password safely—no EmailJS, no OAuth, no third-party servers.</p>
+            </article>
+
+            <article class="story-step liquid-glass-card" data-story-step="3">
+              <span class="step-pill">04 / BYPASS DEFENSE</span>
+              <h3 data-i18n="story4Title">Hardened against sneaky exits &amp; peeking</h3>
+              <p data-i18n="story4Desc">Blocks unauthorized new windows and tabs, snaps back automatically if a beforeunload dialog is cancelled, preserves your real tabs behind a blank shield page, and pairs with an optional Windows Native Messaging host to guard even the Home Page.</p>
+            </article>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- AUTHENTICATED SESSION VIEW -->
-      <div class="session-overlay" id="sessionView" aria-hidden="true">
-        <div class="session-card">
-          <div class="session-avatar" id="sessionAvatar">L</div>
-          <span class="session-pill" data-i18n="sessionBadge">Authenticated Session</span>
-          <h2 id="sessionName">Welcome back</h2>
-          <p class="session-email" id="sessionEmail">user@example.com</p>
-          <p class="session-meta" id="sessionMeta" data-i18n="sessionMeta">Signed in securely with HTTP-only session cookie.</p>
-          <div class="session-actions">
-            <button type="button" class="btn btn-outline liquid-btn-ghost" id="logoutBtn" data-i18n="signOutBtn">Sign Out</button>
-            <button type="button" class="btn btn-danger-ghost" id="deleteAccountBtn" data-i18n="deleteAccountBtn">Delete Account</button>
+    <!-- SCROLL-DRIVEN SETUP TIMELINE -->
+    <section class="section" id="setup">
+      <div class="container">
+        <header class="section-head reveal-item">
+          <span class="section-kicker" data-i18n="setupKicker">QUICK INSTALL</span>
+          <h2 class="section-title js-masked-heading" data-i18n-masked="setupTitle">Up and locked in under a minute.</h2>
+          <p class="section-desc" data-i18n="setupDesc">Zero build tools, zero cloud setup — load straight into Google Chrome.</p>
+        </header>
+
+        <div class="timeline" id="setupTimeline">
+          <div class="timeline-rail" aria-hidden="true">
+            <div class="timeline-rail-fill" id="timelineRailFill"></div>
+          </div>
+
+          <div class="timeline-item reveal-item">
+            <span class="timeline-node">1</span>
+            <div class="timeline-card liquid-glass-card glass-lens-card">
+              <h3 data-i18n="step1Title">Clone Lumen Gate</h3>
+              <p data-i18n="step1Desc">Download the repository containing the Manifest V3 extension and optional Windows Guard helper.</p>
+              <div class="code-row">
+                <code>git clone https://github.com/rhaung/my-first-login-web.git</code>
+                <button type="button" class="copy-btn" data-copy="git clone https://github.com/rhaung/my-first-login-web.git" data-i18n="copyBtn">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-item">
+            <span class="timeline-node">2</span>
+            <div class="timeline-card liquid-glass-card glass-lens-card">
+              <h3 data-i18n="step2Title">Load Unpacked in Chrome</h3>
+              <p data-i18n="step2Desc">Open chrome://extensions, enable Developer mode, click Load unpacked, and select the chrome-extension/ folder.</p>
+              <div class="code-row">
+                <code>chrome://extensions</code>
+                <button type="button" class="copy-btn" data-copy="chrome://extensions" data-i18n="copyBtn">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-item">
+            <span class="timeline-node">3</span>
+            <div class="timeline-card liquid-glass-card glass-lens-card">
+              <h3 data-i18n="step3Title">Save Account &amp; Configure Settings</h3>
+              <p data-i18n="step3Desc">Create your first username, Gmail, and password. Open Manage Account to bind offline Google Authenticator and tune Lock-on-Close or your Inactivity Auto-Lock timer.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-item">
+            <span class="timeline-node">4</span>
+            <div class="timeline-card liquid-glass-card glass-lens-card">
+              <h3 data-i18n="step4Title">Optional: Enable Windows Taskbar Guard</h3>
+              <p data-i18n="step4Desc">Register the per-user Native Messaging host (no admin rights needed) to protect Chrome from taskbar closing even on the Home Page.</p>
+              <div class="code-row">
+                <code>powershell -ExecutionPolicy Bypass -File native-host\install-guard.ps1</code>
+                <button type="button" class="copy-btn" data-copy="powershell -ExecutionPolicy Bypass -File native-host\install-guard.ps1" data-i18n="copyBtn">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section section--cta">
+      <div class="container">
+        <div class="cta-banner liquid-glass-card reveal-item">
+          <div class="card-sheen" aria-hidden="true"></div>
+          <span class="section-kicker">LUMEN GATE</span>
+          <h2 class="cta-title js-masked-heading" data-i18n-masked="ctaTitle">Ready to protect your browser?</h2>
+          <p class="cta-desc" data-i18n="ctaDesc">Experience the Liquid Glass login demo or grab the Chrome extension source directly from GitHub.</p>
+          <div class="hero-actions hero-actions--center">
+            <a href="demo/" class="btn btn-primary liquid-btn" data-i18n="ctaDemo">Open Live Login Demo</a>
+            <a href="https://github.com/rhaung/my-first-login-web" target="_blank" rel="noopener noreferrer" class="btn btn-ghost liquid-btn-ghost" data-i18n="ctaGithub">View on GitHub</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Forgot Password Modal (Source 3 centered modal + liquid glass surface) -->
-  <div class="modal-backdrop" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle" aria-hidden="true">
-    <div class="modal-card liquid-glass-card">
-      <h3 id="forgotTitle" data-i18n="forgotTitle">Reset your password</h3>
-      <p class="modal-subtitle" data-i18n="forgotDesc">Enter the email associated with your account and we will send a reset link.</p>
-      <form id="forgotForm" class="auth-form" novalidate>
-        <div class="field liquid-field">
-          <label class="sr-only" for="forgotEmail" data-i18n="emailLabel">Email address</label>
-          <span class="field-ripple" aria-hidden="true"></span>
-          <span class="field-caret-glow" aria-hidden="true"></span>
-          <span class="field-text-mirror" aria-hidden="true"></span>
-          <span class="field-float-label" aria-hidden="true" data-i18n="emailLabel">Email address</span>
-          <span class="field-typing-bar" aria-hidden="true"></span>
-          <span class="field-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="3" />
-              <path d="M4.5 7.5 12 13l7.5-5.5" />
-            </svg>
-          </span>
-          <input id="forgotEmail" name="email" type="email" placeholder="Email address" data-i18n-placeholder="emailLabel" required />
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-outline liquid-btn-ghost" id="closeForgotBtn" data-i18n="cancelBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary liquid-btn" data-i18n="sendResetBtn">Send Reset Link</button>
-        </div>
-      </form>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Lumen Gate</span>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">100% Offline Liquid Glass Chrome Firewall • Built with zero external dependencies</p>
     </div>
-  </div>
+  </footer>
 
-  <!-- Dark Toast Container (Source 3) -->
   <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
-
-  <script src="app.js"></script>
 </body>
 </html>

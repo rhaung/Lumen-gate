@@ -8,10 +8,46 @@
   const BRUTEFORCE_KEY = "lumen_gate_bruteforce";
   const TOTP_KEY = "lumen_gate_totp";
   const TOTP_SESSION_KEY = "lumen_gate_totp_reset";
+  const SETTINGS_KEY = "lumen_gate_settings";
+  const PERSISTED_UNLOCK_KEY = "lumen_gate_persisted_unlock";
+  const DEFAULT_SETTINGS = {
+    lockOnClose: true,
+    idleLockMinutes: 0,
+  };
   const MAX_FAILED_ATTEMPTS = 5;
   const LOCKOUT_MS = 30 * 1000;
   const TOTP_RESET_WINDOW_MS = 2 * 60 * 1000;
   const ITERATIONS = 120000;
+  const TEXT_ENCODER = new TextEncoder();
+  let totpLoadPromise = null;
+
+  // Lazy-load totp.js only when Authenticator Setup or Forgot Password is used
+  function ensureTotpLoaded() {
+    if (window.LumenTOTP) return Promise.resolve(window.LumenTOTP);
+    if (totpLoadPromise) return totpLoadPromise;
+    totpLoadPromise = new Promise((resolve, reject) => {
+      if (typeof document === "undefined") {
+        reject(new Error("LumenTOTP is not loaded"));
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "totp.js";
+      script.onload = () => {
+        if (window.LumenTOTP) {
+          resolve(window.LumenTOTP);
+        } else {
+          totpLoadPromise = null;
+          reject(new Error("LumenTOTP failed to initialize"));
+        }
+      };
+      script.onerror = () => {
+        totpLoadPromise = null;
+        reject(new Error("Failed to load totp.js"));
+      };
+      document.head.appendChild(script);
+    });
+    return totpLoadPromise;
+  }
 
   function toHex(bytes) {
     return Array.from(bytes)
@@ -37,10 +73,9 @@
   }
 
   async function deriveHash(password, saltBytes) {
-    const enc = new TextEncoder();
     const keyMaterial = await crypto.subtle.importKey(
       "raw",
-      enc.encode(password),
+      TEXT_ENCODER.encode(password),
       { name: "PBKDF2" },
       false,
       ["deriveBits"]
@@ -236,6 +271,7 @@
     }
     delete users[cleanEmail];
     await saveUsers(users);
+    await chrome.storage.local.remove([PERSISTED_UNLOCK_KEY]).catch(() => {});
     return { ok: true };
   }
 
@@ -264,13 +300,14 @@
     if (!session.unlocked) {
       return { ok: false, errorKey: "toastSetupRequiresUnlock" };
     }
-    const secret = window.LumenTOTP.generateSecret(20);
-    const uri = window.LumenTOTP.buildOtpAuthUri(accountLabel || "Chrome", secret, "Lumen");
-    const qrSvg = window.LumenTOTP.renderQRSvg(uri, 4);
+    const totp = await ensureTotpLoaded();
+    const secret = totp.generateSecret(20);
+    const uri = totp.buildOtpAuthUri(accountLabel || "Chrome", secret, "Lumen");
+    const qrSvg = totp.renderQRSvg(uri, 4);
     return {
       ok: true,
       secret,
-      formattedSecret: window.LumenTOTP.formatSecret(secret),
+      formattedSecret: totp.formatSecret(secret),
       uri,
       qrSvg,
     };
@@ -285,7 +322,8 @@
     if (!/^\d{6}$/.test(cleanCode)) {
       return { ok: false, errorKey: "toastOtpInvalidFormat" };
     }
-    const valid = await window.LumenTOTP.verifyTOTP(secret, cleanCode, 1);
+    const totp = await ensureTotpLoaded();
+    const valid = await totp.verifyTOTP(secret, cleanCode, 1);
     if (!valid) {
       return { ok: false, errorKey: "toastTotpSetupMismatch" };
     }
@@ -319,7 +357,8 @@
       return { ok: false, errorKey: "toastOtpInvalidFormat" };
     }
 
-    const valid = await window.LumenTOTP.verifyTOTP(rec.secret, cleanCode, 1);
+    const totp = await ensureTotpLoaded();
+    const valid = await totp.verifyTOTP(rec.secret, cleanCode, 1);
     if (!valid) {
       // Share brute-force lockout protection on wrong Authenticator codes too
       const prev = await loadBruteForceState();
@@ -414,6 +453,7 @@
     }
     await saveUsers({});
     await saveBruteForceState({ failedAttempts: 0, lockUntil: 0 });
+    await chrome.storage.local.remove([PERSISTED_UNLOCK_KEY]).catch(() => {});
     await chrome.storage.session.remove([TOTP_SESSION_KEY]);
     await chrome.storage.session.set({ unlocked: false, currentUser: null });
     return { ok: true, remainingUsers: 0 };
@@ -426,6 +466,7 @@
     }
     await saveUsers({});
     await saveBruteForceState({ failedAttempts: 0, lockUntil: 0 });
+    await chrome.storage.local.remove([PERSISTED_UNLOCK_KEY]).catch(() => {});
     await chrome.storage.session.set({ unlocked: false, currentUser: null });
     return { ok: true };
   }
@@ -435,6 +476,79 @@
     return {
       unlocked: Boolean(data.unlocked),
       user: data.currentUser || null,
+    };
+  }
+
+  function normalizeSettings(raw) {
+    const src = raw && typeof raw === "object" ? raw : {};
+    const lockOnClose = src.lockOnClose !== false;
+    const rawMins = Number(src.idleLockMinutes);
+    const idleLockMinutes =
+      Number.isFinite(rawMins) && rawMins > 0
+        ? Math.min(1440, Math.max(1, Math.round(rawMins)))
+        : 0;
+    return { lockOnClose, idleLockMinutes };
+  }
+
+  async function getSettings() {
+    const data = await chrome.storage.local.get([SETTINGS_KEY]).catch(() => ({}));
+    return normalizeSettings(data[SETTINGS_KEY]);
+  }
+
+  async function saveSettings(nextSettings) {
+    const session = await getSession();
+    if (!session.unlocked) {
+      return { ok: false, errorKey: "toastSettingsRequiresUnlock" };
+    }
+    const clean = normalizeSettings(nextSettings);
+    await chrome.storage.local.set({ [SETTINGS_KEY]: clean });
+    if (clean.lockOnClose) {
+      await chrome.storage.local.remove([PERSISTED_UNLOCK_KEY]).catch(() => {});
+    } else if (session.user) {
+      await chrome.storage.local.set({
+        [PERSISTED_UNLOCK_KEY]: {
+          unlocked: true,
+          user: session.user,
+          savedAt: Date.now(),
+        },
+      });
+    }
+    await chrome.runtime.sendMessage({ type: "SETTINGS_UPDATED", settings: clean }).catch(() => {});
+    return { ok: true, settings: clean };
+  }
+
+  // Single parallel IPC read for lock.html cold-start bootstrap (replaces 4 serial storage reads)
+  async function getBootstrapState() {
+    const [sessionData, localData] = await Promise.all([
+      chrome.storage.session.get(["unlocked", "currentUser"]).catch(() => ({})),
+      chrome.storage.local.get([USERS_KEY, TOTP_KEY, BRUTEFORCE_KEY, SETTINGS_KEY]).catch(() => ({})),
+    ]);
+
+    const users = localData[USERS_KEY];
+    const hasUsers = Boolean(users && typeof users === "object" && Object.keys(users).length > 0);
+    const totpRec = localData[TOTP_KEY];
+    const totpConfigured = Boolean(totpRec && typeof totpRec === "object" && totpRec.secret);
+    const bf = localData[BRUTEFORCE_KEY];
+    const failedAttempts = bf && typeof bf === "object" ? Number(bf.failedAttempts) || 0 : 0;
+    const lockUntil = bf && typeof bf === "object" ? Number(bf.lockUntil) || 0 : 0;
+    const now = Date.now();
+    const lockedOut = lockUntil > now;
+    const settings = normalizeSettings(localData[SETTINGS_KEY]);
+
+    return {
+      session: {
+        unlocked: Boolean(sessionData.unlocked),
+        user: sessionData.currentUser || null,
+      },
+      hasUsers,
+      totpConfigured,
+      settings,
+      lockState: {
+        lockedOut,
+        remainingSec: lockedOut ? Math.ceil((lockUntil - now) / 1000) : 0,
+        failedAttempts,
+        maxAttempts: MAX_FAILED_ATTEMPTS,
+      },
     };
   }
 
@@ -486,6 +600,9 @@
     resetVerifiedPassword,
     resetVerifiedAccountAndLogout,
     getSession,
+    getBootstrapState,
+    getSettings,
+    saveSettings,
     unlockChrome,
     lockChrome,
     ensureLockedFullscreen,

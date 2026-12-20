@@ -39,7 +39,17 @@ def resolve_reports_dir() -> str:
 
 
 REPORTS_DIR = resolve_reports_dir()
-ALLOWED_STATIC = {"/", "/index.html", "/styles.css", "/app.js"}
+ALLOWED_STATIC = {
+    "/",
+    "/index.html",
+    "/styles.css",
+    "/app.js",
+    "/demo",
+    "/demo/",
+    "/demo/index.html",
+    "/demo/styles.css",
+    "/demo/app.js",
+}
 
 DATA_LOCK = threading.Lock()
 SESSIONS = {}  # token -> {"email": str, "created": float}

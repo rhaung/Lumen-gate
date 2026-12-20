@@ -2,6 +2,7 @@
 users.json
 users.json.tmp
 reports/
+native-host/com.lumengate.guard.json
 
 # Python caches
 __pycache__/

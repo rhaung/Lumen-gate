@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lumen Gate</title>
   <link rel="stylesheet" href="styles.css" />
+  <script defer src="auth-store.js"></script>
+  <script defer src="lock.js"></script>
 </head>
 <body>
   <!-- Atmospheric Aurora Backdrop for Liquid Glass refraction -->
@@ -388,8 +390,9 @@
             </div>
           </div>
 
-          <!-- Unlocked Manage Account quick button to set up Google Authenticator -->
-          <div class="brand-panel-actions js-stagger-item" id="unlockedSetupActions" hidden>
+          <!-- Unlocked Manage Account quick buttons (Authenticator Setup + Settings) -->
+          <div class="brand-panel-actions brand-panel-actions--stack js-stagger-item" id="unlockedSetupActions" hidden>
+            <button type="button" class="btn btn-panel liquid-btn-panel" id="openSettingsBtn" data-i18n="settingsBtn">Settings</button>
             <button type="button" class="btn btn-panel liquid-btn-panel" id="openTotpSetupBtn" data-i18n="totpSetupBtn">Authenticator Setup</button>
           </div>
         </div>
@@ -456,10 +459,96 @@
     </div>
   </div>
 
-  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+  <!-- Unlocked-Only Security Settings Modal (Lock-on-Close + Inactivity Auto-Lock Timer) -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
+    <div class="modal-card liquid-glass-card settings-modal-card">
+      <div class="settings-modal-header">
+        <h3 id="settingsTitle" data-i18n="settingsModalTitle">Security Settings</h3>
+        <span class="settings-badge" data-i18n="settingsBadge">Gate Rules</span>
+      </div>
+      <p class="modal-subtitle" data-i18n="settingsModalDesc">Configure when Lumen Gate automatically locks Google Chrome.</p>
 
-  <script src="totp.js"></script>
-  <script src="auth-store.js"></script>
-  <script src="lock.js"></script>
+      <form id="settingsForm" class="settings-form" novalidate>
+        <!-- Setting 1: Lock on Chrome Close / Terminate Switch -->
+        <div class="setting-tile">
+          <div class="setting-tile-copy">
+            <span class="setting-tile-title" id="settingLockCloseLabel" data-i18n="settingLockCloseTitle">Lock when Chrome closes</span>
+            <span class="setting-tile-desc" data-i18n="settingLockCloseDesc">Require sign-in every time Chrome is closed or terminated.</span>
+          </div>
+          <button
+            type="button"
+            id="settingLockOnCloseSwitch"
+            class="lg-switch is-on"
+            role="switch"
+            aria-checked="true"
+            aria-labelledby="settingLockCloseLabel"
+          >
+            <span class="lg-switch-thumb" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Setting 2: Inactivity Auto-Lock Timer -->
+        <div class="setting-tile setting-tile--column">
+          <div class="setting-tile-copy">
+            <span class="setting-tile-title" data-i18n="settingIdleTitle">Auto-lock after inactivity</span>
+            <span class="setting-tile-desc" data-i18n="settingIdleDesc">Automatically lock Chrome when no activity occurs for this duration.</span>
+          </div>
+
+          <div class="idle-preset-grid" id="idlePresetGrid" role="radiogroup" aria-label="Inactivity lock timer">
+            <button type="button" class="idle-preset-btn is-active" data-minutes="0" role="radio" aria-checked="true" data-i18n="idleOff">Off</button>
+            <button type="button" class="idle-preset-btn" data-minutes="1" role="radio" aria-checked="false">1m</button>
+            <button type="button" class="idle-preset-btn" data-minutes="5" role="radio" aria-checked="false">5m</button>
+            <button type="button" class="idle-preset-btn" data-minutes="10" role="radio" aria-checked="false">10m</button>
+            <button type="button" class="idle-preset-btn" data-minutes="15" role="radio" aria-checked="false">15m</button>
+            <button type="button" class="idle-preset-btn" data-minutes="30" role="radio" aria-checked="false">30m</button>
+          </div>
+
+          <div class="idle-custom-row">
+            <label class="idle-custom-label" for="settingIdleCustomInput" data-i18n="idleCustomLabel">Custom (minutes)</label>
+            <div class="idle-custom-input-wrap">
+              <input
+                id="settingIdleCustomInput"
+                class="idle-custom-input"
+                type="number"
+                min="0"
+                max="1440"
+                step="1"
+                placeholder="0"
+                inputmode="numeric"
+              />
+              <span class="idle-custom-unit" data-i18n="idleUnitMin">min</span>
+            </div>
+          </div>
+
+          <p class="setting-idle-hint" id="settingIdleHint"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline liquid-btn-ghost" id="closeSettingsBtn" data-i18n="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary liquid-btn" id="saveSettingsBtn" data-i18n="saveSettingsBtn">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Taskbar Close Attempt Warning Messagebox -->
+  <div class="modal-backdrop" id="naughtyModal" role="alertdialog" aria-modal="true" aria-labelledby="naughtyTitle" aria-describedby="naughtyDesc" aria-hidden="true">
+    <div class="modal-card liquid-glass-card naughty-modal-card">
+      <div class="naughty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.5 21 19.5H3L12 3.5Z" />
+          <path d="M12 9.5v4.5" />
+          <circle cx="12" cy="16.8" r="0.8" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <h3 id="naughtyTitle" data-i18n="naughtyTitle">Warning</h3>
+      <p class="modal-subtitle naughty-desc" id="naughtyDesc" data-i18n="naughtyDesc">You are being naughty</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary liquid-btn" id="closeNaughtyBtn" data-i18n="naughtyOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

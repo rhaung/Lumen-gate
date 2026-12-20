@@ -108,6 +108,29 @@
       toastCreateFailed: "Could not save account.",
       toastRegisterLocked: "Registration is disabled while Chrome is locked.",
       toastSignedOut: "Chrome has been locked",
+      settingsBtn: "Settings",
+      settingsModalTitle: "Security Settings",
+      settingsBadge: "Gate Rules",
+      settingsModalDesc: "Configure when Lumen Gate automatically locks Google Chrome.",
+      settingLockCloseTitle: "Lock when Chrome closes",
+      settingLockCloseDesc: "Require sign-in every time Chrome is closed or terminated.",
+      settingIdleTitle: "Auto-lock after inactivity",
+      settingIdleDesc: "Automatically lock Chrome when no activity occurs for this duration.",
+      idleOff: "Off",
+      idleCustomLabel: "Custom (minutes)",
+      idleUnitMin: "min",
+      saveSettingsBtn: "Save Settings",
+      idleHintOff: "Inactivity auto-lock is turned off.",
+      idleHintActive: (mins, warnSec) =>
+        `Locks after ${mins} min of inactivity. Countdown alert pops up in the extension bar ${warnSec}s before locking.`,
+      sessionMetaLockClose: "Chrome locks automatically when closed.",
+      sessionMetaStayUnlocked: "Chrome stays unlocked when closed until you lock it.",
+      sessionMetaIdleSuffix: (mins) => ` Auto-locks after ${mins} min idle.`,
+      toastSettingsSaved: "Security settings saved",
+      toastSettingsRequiresUnlock: "Unlock Chrome before changing settings.",
+      naughtyTitle: "Warning",
+      naughtyDesc: "You are being naughty",
+      naughtyOkBtn: "OK",
     },
     "zh-TW": {
       pageTitle: "Lumen Gate — 登入鎖",
@@ -210,6 +233,29 @@
       toastCreateFailed: "無法儲存帳號。",
       toastRegisterLocked: "鎖定狀態下已停用註冊功能。",
       toastSignedOut: "已鎖定 Chrome",
+      settingsBtn: "設定",
+      settingsModalTitle: "安全設定",
+      settingsBadge: "鎖定規則",
+      settingsModalDesc: "自訂 Lumen Gate 自動鎖定 Google Chrome 的時機。",
+      settingLockCloseTitle: "關閉 Chrome 時自動鎖定",
+      settingLockCloseDesc: "每次關閉或結束 Chrome 時，下次開啟都需要重新登入。",
+      settingIdleTitle: "閒置自動鎖定計時器",
+      settingIdleDesc: "當 Chrome 在指定時間內無任何活動時，自動鎖定瀏覽器。",
+      idleOff: "關閉",
+      idleCustomLabel: "自訂時間（分鐘）",
+      idleUnitMin: "分鐘",
+      saveSettingsBtn: "儲存設定",
+      idleHintOff: "閒置自動鎖定目前已關閉。",
+      idleHintActive: (mins, warnSec) =>
+        `無活動滿 ${mins} 分鐘後自動鎖定；鎖定前 ${warnSec} 秒會在擴充功能列跳出倒數通知。`,
+      sessionMetaLockClose: "關閉 Chrome 後會自動重新鎖定。",
+      sessionMetaStayUnlocked: "關閉 Chrome 後會維持解鎖狀態，直到手動或閒置鎖定。",
+      sessionMetaIdleSuffix: (mins) => ` 閒置 ${mins} 分鐘後自動鎖定。`,
+      toastSettingsSaved: "已儲存安全設定",
+      toastSettingsRequiresUnlock: "請先解鎖 Chrome 再修改設定。",
+      naughtyTitle: "警告",
+      naughtyDesc: "You are being naughty",
+      naughtyOkBtn: "知道了",
     },
     ja: {
       pageTitle: "Lumen Gate — ゲート",
@@ -312,6 +358,29 @@
       toastCreateFailed: "アカウントを保存できませんでした。",
       toastRegisterLocked: "ロック中は新規登録できません。",
       toastSignedOut: "Chrome をロックしました",
+      settingsBtn: "設定",
+      settingsModalTitle: "セキュリティ設定",
+      settingsBadge: "ロック設定",
+      settingsModalDesc: "Lumen Gate が Chrome を自動ロックする条件を設定します。",
+      settingLockCloseTitle: "Chrome 終了時に毎回ロック",
+      settingLockCloseDesc: "Chrome を閉じるか終了するたびに、次回起動時に再ログインを求めます。",
+      settingIdleTitle: "無操作で自動ロック",
+      settingIdleDesc: "指定時間 Chrome で操作がない場合、自動的にロックします。",
+      idleOff: "オフ",
+      idleCustomLabel: "カスタム（分）",
+      idleUnitMin: "分",
+      saveSettingsBtn: "設定を保存",
+      idleHintOff: "無操作自動ロックは現在オフです。",
+      idleHintActive: (mins, warnSec) =>
+        `${mins} 分間操作がないと自動ロックされます。ロック ${warnSec} 秒前に拡張機能バーへカウントダウン通知を表示します。`,
+      sessionMetaLockClose: "Chrome を閉じると自動的に再ロックされます。",
+      sessionMetaStayUnlocked: "手動または無操作ロックまで終了後もロック解除を維持します。",
+      sessionMetaIdleSuffix: (mins) => ` ${mins} 分間の無操作で自動ロック。`,
+      toastSettingsSaved: "セキュリティ設定を保存しました",
+      toastSettingsRequiresUnlock: "設定を変更するには Chrome のロックを解除してください。",
+      naughtyTitle: "警告",
+      naughtyDesc: "You are being naughty",
+      naughtyOkBtn: "OK",
     },
   };
 
@@ -345,6 +414,7 @@
   const confirmForgotBtn = document.getElementById("confirmForgotBtn");
   const forgotMobileBtn = document.getElementById("forgotMobileBtn");
   const unlockedSetupActions = document.getElementById("unlockedSetupActions");
+  const openSettingsBtn = document.getElementById("openSettingsBtn");
   const openTotpSetupBtn = document.getElementById("openTotpSetupBtn");
   const totpModal = document.getElementById("totpModal");
   const totpStatusBadge = document.getElementById("totpStatusBadge");
@@ -355,10 +425,21 @@
   const totpSetupCode = document.getElementById("totpSetupCode");
   const closeTotpBtn = document.getElementById("closeTotpBtn");
 
+  const settingsModal = document.getElementById("settingsModal");
+  const settingsForm = document.getElementById("settingsForm");
+  const settingLockOnCloseSwitch = document.getElementById("settingLockOnCloseSwitch");
+  const idlePresetGrid = document.getElementById("idlePresetGrid");
+  const settingIdleCustomInput = document.getElementById("settingIdleCustomInput");
+  const settingIdleHint = document.getElementById("settingIdleHint");
+  const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+  const naughtyModal = document.getElementById("naughtyModal");
+  const closeNaughtyBtn = document.getElementById("closeNaughtyBtn");
+
   const sessionView = document.getElementById("sessionView");
   const sessionAvatar = document.getElementById("sessionAvatar");
   const sessionName = document.getElementById("sessionName");
   const sessionEmail = document.getElementById("sessionEmail");
+  const sessionMeta = document.getElementById("sessionMeta");
   const continueGoogleBtn = document.getElementById("continueGoogleBtn");
   const addAccountBtn = document.getElementById("addAccountBtn");
   const logoutBtn = document.getElementById("logoutBtn");
@@ -373,6 +454,7 @@
   const nextUrl = rawNext && /^https?:\/\//i.test(rawNext) ? rawNext : "";
   const isManageView = window.location.hash === "#manage";
   const isRegisterView = window.location.hash === "#register";
+  const isSettingsView = window.location.hash === "#settings";
 
   let mode = "login";
   let isAnimating = false;
@@ -383,7 +465,10 @@
   let forgotResetAccounts = [];
   let totpConfigured = false;
   let pendingTotpSecret = "";
+  let currentSettings = { lockOnClose: true, idleLockMinutes: 0 };
+  let draftSettings = { lockOnClose: true, idleLockMinutes: 0 };
   let fullscreenWatchTimer = null;
+  let suppressBeforeUnload = false;
   let currentLang = localStorage.getItem("lumen_lang") || "en";
   if (!I18N[currentLang]) currentLang = "en";
   let currentTheme = localStorage.getItem("lumen_theme") || "dark";
@@ -479,10 +564,12 @@
   /* ========================================================================
      Theme & Language Switching
      ======================================================================== */
-  function applyTheme(nextTheme, sourceEl, withTransition = true) {
+  function applyTheme(nextTheme, sourceEl, withTransition = true, persist = true) {
     currentTheme = nextTheme;
-    localStorage.setItem("lumen_theme", currentTheme);
-    chrome.storage.local.set({ lumen_theme: currentTheme }).catch(() => {});
+    if (persist) {
+      localStorage.setItem("lumen_theme", currentTheme);
+      chrome.storage.local.set({ lumen_theme: currentTheme }).catch(() => {});
+    }
 
     const targetBtn = themeSwitcher.querySelector(`[data-theme-value="${currentTheme}"]`);
     if (withTransition && targetBtn) {
@@ -493,7 +580,7 @@
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-checked", String(active));
       });
-      themePillCtrl.snapToActive(false);
+      if (persist) themePillCtrl.snapToActive(false);
     }
 
     const commit = () => {
@@ -525,11 +612,13 @@
     });
   }
 
-  function applyLanguage(lang, animate = true) {
+  function applyLanguage(lang, animate = true, persist = true) {
     if (!I18N[lang]) return;
     currentLang = lang;
-    localStorage.setItem("lumen_lang", currentLang);
-    chrome.storage.local.set({ lumen_lang: currentLang }).catch(() => {});
+    if (persist) {
+      localStorage.setItem("lumen_lang", currentLang);
+      chrome.storage.local.set({ lumen_lang: currentLang }).catch(() => {});
+    }
     document.documentElement.lang = currentLang;
     document.title = t("pageTitle");
 
@@ -557,6 +646,10 @@
     const signupPass = document.getElementById("signupPassword");
     if (signupPass && signupPass.value) updatePasswordStrength(signupPass.value);
     if (currentUser) splitMaskedHeading(sessionName, t("sessionWelcome", currentUser.name));
+    updateSessionMetaCopy();
+    if (settingsModal && settingsModal.classList.contains("is-open")) {
+      renderSettingsControls();
+    }
 
     const targetLangBtn = langSwitcher.querySelector(`[data-lang="${currentLang}"]`);
     if (animate && targetLangBtn) {
@@ -567,12 +660,11 @@
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-checked", String(active));
       });
-      langPillCtrl.snapToActive(false);
+      if (persist) langPillCtrl.snapToActive(false);
     }
 
-    requestAnimationFrame(() => themePillCtrl.snapToActive(true));
-
     if (animate) {
+      requestAnimationFrame(() => themePillCtrl.snapToActive(true));
       playPanelTextReveal(mode);
       if (currentUser) {
         sessionView.classList.remove("is-text-visible");
@@ -594,6 +686,10 @@
      ======================================================================== */
   function splitMaskedHeading(el, text) {
     const content = text !== undefined ? text : el.textContent;
+    if (el.dataset.maskedRendered === content && el.querySelector(".mask-char")) {
+      return;
+    }
+    el.dataset.maskedRendered = content;
     el.setAttribute("aria-label", content);
     el.textContent = "";
     const frag = document.createDocumentFragment();
@@ -615,8 +711,7 @@
     el.appendChild(frag);
   }
 
-  function initMaskedAndStagger() {
-    document.querySelectorAll(".js-masked-text").forEach((el) => splitMaskedHeading(el));
+  function initStaggerIndices() {
     [loginSlot, signupSlot, brandOverlayRight, brandOverlayLeft].forEach((container) => {
       container.querySelectorAll(".js-stagger-item").forEach((el, idx) => {
         el.style.setProperty("--si", String(idx));
@@ -718,9 +813,17 @@
       function renderTextMirror(animateAll = false) {
         if (!mirror) return;
         const chars = getDisplayChars();
-        const prevChars = [...prevDisplay];
         const isPassDots = input.type === "password";
 
+        if (chars.length === 0) {
+          if (mirror.firstChild) mirror.textContent = "";
+          prevDisplay = "";
+          syncMirrorVisibility();
+          syncMirrorScroll();
+          return;
+        }
+
+        const prevChars = [...prevDisplay];
         let prefix = 0;
         while (prefix < prevChars.length && prefix < chars.length && prevChars[prefix] === chars[prefix]) {
           prefix++;
@@ -734,24 +837,55 @@
           suffix++;
         }
 
-        const insertStart = animateAll ? 0 : prefix;
-        const insertEnd = animateAll ? chars.length : chars.length - suffix;
-        const insertedCount = Math.max(0, insertEnd - insertStart);
+        const canPatchInPlace = !animateAll && mirror.childElementCount === prevChars.length;
+        if (canPatchInPlace) {
+          const removeCount = prevChars.length - prefix - suffix;
+          const insertStart = prefix;
+          const insertEnd = chars.length - suffix;
+          const insertedCount = Math.max(0, insertEnd - insertStart);
 
-        const frag = document.createDocumentFragment();
-        chars.forEach((ch, idx) => {
-          const span = document.createElement("span");
-          const isNew = idx >= insertStart && idx < insertEnd;
-          span.className = "typed-char" + (isPassDots ? " is-dot" : "") + (isNew ? " is-new" : "");
-          if (isNew && insertedCount > 1) {
-            span.style.setProperty("--cd", `${Math.min((idx - insertStart) * 16, 180)}ms`);
+          if (removeCount === 0 && insertedCount === 0) {
+            syncMirrorVisibility();
+            syncMirrorScroll();
+            return;
           }
-          span.textContent = ch;
-          frag.appendChild(span);
-        });
 
-        mirror.textContent = "";
-        mirror.appendChild(frag);
+          for (let r = 0; r < removeCount; r++) {
+            const node = mirror.children[prefix];
+            if (node) node.remove();
+          }
+
+          if (insertedCount > 0) {
+            const frag = document.createDocumentFragment();
+            const baseClass = "typed-char" + (isPassDots ? " is-dot" : "") + " is-new";
+            for (let idx = insertStart; idx < insertEnd; idx++) {
+              const span = document.createElement("span");
+              span.className = baseClass;
+              if (insertedCount > 1) {
+                span.style.setProperty("--cd", `${Math.min((idx - insertStart) * 16, 180)}ms`);
+              }
+              span.textContent = chars[idx];
+              frag.appendChild(span);
+            }
+            mirror.insertBefore(frag, mirror.children[prefix] || null);
+          }
+        } else {
+          const frag = document.createDocumentFragment();
+          const insertedCount = chars.length;
+          const baseClass = "typed-char" + (isPassDots ? " is-dot" : "") + " is-new";
+          for (let idx = 0; idx < chars.length; idx++) {
+            const span = document.createElement("span");
+            span.className = baseClass;
+            if (insertedCount > 1) {
+              span.style.setProperty("--cd", `${Math.min(idx * 16, 180)}ms`);
+            }
+            span.textContent = chars[idx];
+            frag.appendChild(span);
+          }
+          mirror.textContent = "";
+          mirror.appendChild(frag);
+        }
+
         prevDisplay = chars.join("");
         syncMirrorVisibility();
         syncMirrorScroll();
@@ -891,59 +1025,73 @@
   }
 
   /* ========================================================================
-     Liquid Wave Panel Switch
+     Liquid Wave Panel Switch (Precomputed LUTs + Zero-Alloc Hot Path)
      ======================================================================== */
-  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const easeInOutCubic = (tVal) =>
     tVal < 0.5 ? 4 * tVal * tVal * tVal : 1 - Math.pow(-2 * tVal + 2, 3) / 2;
 
-  function rowOffset(normY, phase) {
-    const shifted = normY * Math.PI + phase;
-    const raw = (Math.sin(shifted) + 1) * 0.5;
-    const centerArch = Math.sin(normY * Math.PI);
-    return clamp01(0.62 * centerArch + 0.38 * raw);
+  const WAVE_REST_EDGE_RIGHT = SVG_W * 0.49;
+  const WAVE_REST_EDGE_LEFT = SVG_W * 0.51;
+  const WAVE_REST_BULGE = 34;
+  const WAVE_LEAD = 0.28;
+  const WAVE_NY_PI = new Float64Array(ROWS + 1);
+  const WAVE_CENTER_ARCH = new Float64Array(ROWS + 1);
+  const WAVE_REST_X_RIGHT = new Float64Array(ROWS + 1);
+  const WAVE_REST_X_LEFT = new Float64Array(ROWS + 1);
+  const WAVE_Y_STR = new Array(ROWS + 1);
+  const WAVE_PARTS = new Array(ROWS + 2);
+
+  for (let i = 0; i <= ROWS; i++) {
+    const ny = i / ROWS;
+    const nyPi = ny * Math.PI;
+    const arch = Math.sin(nyPi);
+    WAVE_NY_PI[i] = nyPi;
+    WAVE_CENTER_ARCH[i] = arch;
+    WAVE_REST_X_RIGHT[i] = WAVE_REST_EDGE_RIGHT - arch * WAVE_REST_BULGE;
+    WAVE_REST_X_LEFT[i] = WAVE_REST_EDGE_LEFT + arch * WAVE_REST_BULGE;
+    WAVE_Y_STR[i] = (ny * SVG_H).toFixed(1);
   }
 
   function buildWavePath(side, progress, phase) {
-    const restEdgeRight = SVG_W * 0.49;
-    const restEdgeLeft = SVG_W * 0.51;
-    const restBulge = 34;
-    const waveLead = 0.28;
+    const isRight = side === "right";
+    const restXs = isRight ? WAVE_REST_X_RIGHT : WAVE_REST_X_LEFT;
+    const leadScale = 1 + WAVE_LEAD;
 
-    const pts = [];
     for (let i = 0; i <= ROWS; i++) {
-      const ny = i / ROWS;
-      const y = ny * SVG_H;
-      const offset = rowOffset(ny, phase);
-      const localP = clamp01(progress * (1 + waveLead) - (1 - offset) * waveLead);
+      const raw = (Math.sin(WAVE_NY_PI[i] + phase) + 1) * 0.5;
+      const offset = clamp01(0.62 * WAVE_CENTER_ARCH[i] + 0.38 * raw);
+      const localP = clamp01(progress * leadScale - (1 - offset) * WAVE_LEAD);
       const eased = easeInOutCubic(localP);
-      const dynamicBulge = restBulge * (1 - eased) + Math.sin(eased * Math.PI) * 95 * offset;
+      const dynamicBulge = WAVE_REST_BULGE * (1 - eased) + Math.sin(eased * Math.PI) * 95 * offset;
+      const restX = restXs[i];
 
-      let x;
-      if (side === "right") {
-        const restX = restEdgeRight - Math.sin(ny * Math.PI) * restBulge;
-        x = Math.max(-4, Math.min(SVG_W + 4, restX * (1 - eased) - dynamicBulge * eased));
+      let x = isRight
+        ? restX * (1 - eased) - dynamicBulge * eased
+        : restX + (SVG_W - restX) * eased + dynamicBulge * eased;
+      if (x < -4) x = -4;
+      else if (x > SVG_W + 4) x = SVG_W + 4;
+
+      if (i === 0) {
+        WAVE_PARTS[0] = isRight
+          ? `M ${SVG_W} 0 L ${x.toFixed(1)} 0`
+          : `M 0 0 L ${x.toFixed(1)} 0`;
       } else {
-        const restX = restEdgeLeft + Math.sin(ny * Math.PI) * restBulge;
-        x = Math.max(-4, Math.min(SVG_W + 4, restX + (SVG_W - restX) * eased + dynamicBulge * eased));
+        WAVE_PARTS[i] = ` L ${x.toFixed(1)} ${WAVE_Y_STR[i]}`;
       }
-      pts.push([x, y]);
     }
 
-    if (side === "right") {
-      let d = `M ${SVG_W} 0 L ${pts[0][0].toFixed(1)} 0`;
-      for (let i = 1; i < pts.length; i++) d += ` L ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
-      return d + ` L ${SVG_W} ${SVG_H} Z`;
-    }
-    let d = `M 0 0 L ${pts[0][0].toFixed(1)} 0`;
-    for (let i = 1; i < pts.length; i++) d += ` L ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
-    return d + ` L 0 ${SVG_H} Z`;
+    WAVE_PARTS[ROWS + 1] = isRight ? ` L ${SVG_W} ${SVG_H} Z` : ` L 0 ${SVG_H} Z`;
+    return WAVE_PARTS.join("");
   }
 
+  const RESTING_WAVE_RIGHT = buildWavePath("right", 0, 0);
+  const RESTING_WAVE_LEFT = buildWavePath("left", 0, 0);
+
   function setRestingWave(currentMode) {
-    const side = currentMode === "login" ? "right" : "left";
-    wavePath.setAttribute("d", buildWavePath(side, 0, 0));
-    brandDecor.setAttribute("transform", side === "right" ? "translate(0 0)" : "translate(-460 0)");
+    const isRight = currentMode === "login";
+    wavePath.setAttribute("d", isRight ? RESTING_WAVE_RIGHT : RESTING_WAVE_LEFT);
+    brandDecor.setAttribute("transform", isRight ? "translate(0 0)" : "translate(-460 0)");
   }
 
   function syncAria(currentMode) {
@@ -1318,6 +1466,7 @@
 
   async function unlockAndNavigate(user) {
     isCurrentlyUnlocked = true;
+    suppressBeforeUnload = true;
     stopFullscreenWatch();
     currentUser = user;
     setTimeout(async () => {
@@ -1326,7 +1475,7 @@
       } catch {
         // Popup window was closed by background.js upon opening normal Chrome window
       }
-    }, 320);
+    }, 120);
   }
 
   let lockoutCountdownTimer = null;
@@ -1396,7 +1545,7 @@
           applyLockoutCountdown(result.remainingSec);
           showToast(t(result.errorKey, result.remainingSec), "error");
           if (result.shouldCloseChrome) {
-            setTimeout(() => window.LumenGateAuth.closeChrome(), 900);
+            setTimeout(() => requestDismissLockedChrome(), 900);
           }
           return;
         }
@@ -1534,6 +1683,10 @@
   logoutBtn.addEventListener("click", async () => {
     disarmDeleteBtn();
     isCurrentlyUnlocked = false;
+    suppressBeforeUnload = false;
+    // Synchronously arm beforeunload inside this real user click so Chrome honors the close-blocking signal
+    // even when only the Home Page is open!
+    armLockBeforeUnloadOnce();
     await window.LumenGateAuth.lockChrome();
     registrationDisabled = await window.LumenGateAuth.hasAnyUser();
     syncRegisterLockCopy();
@@ -1744,7 +1897,7 @@
               applyLockoutCountdown(check.remainingSec);
               showToast(t(check.errorKey, check.remainingSec), "error");
               if (check.shouldCloseChrome) {
-                setTimeout(() => window.LumenGateAuth.closeChrome(), 900);
+                setTimeout(() => requestDismissLockedChrome(), 900);
               }
               return;
             }
@@ -1892,22 +2045,155 @@
     });
   }
 
+  // Unlocked-Only Security Settings Modal (Lock-on-Close Switch + Inactivity Auto-Lock Timer)
+  function updateSessionMetaCopy() {
+    if (!sessionMeta) return;
+    const base = currentSettings.lockOnClose
+      ? t("sessionMetaLockClose")
+      : t("sessionMetaStayUnlocked");
+    const idlePart =
+      currentSettings.idleLockMinutes > 0
+        ? t("sessionMetaIdleSuffix", currentSettings.idleLockMinutes)
+        : "";
+    sessionMeta.textContent = base + idlePart;
+  }
+
+  function renderSettingsControls() {
+    if (settingLockOnCloseSwitch) {
+      const isOn = Boolean(draftSettings.lockOnClose);
+      settingLockOnCloseSwitch.classList.toggle("is-on", isOn);
+      settingLockOnCloseSwitch.setAttribute("aria-checked", String(isOn));
+    }
+    const mins = Math.max(0, Math.min(1440, Math.round(Number(draftSettings.idleLockMinutes) || 0)));
+    if (idlePresetGrid) {
+      idlePresetGrid.querySelectorAll(".idle-preset-btn").forEach((btn) => {
+        const val = Number(btn.dataset.minutes);
+        const active = val === mins;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-checked", String(active));
+      });
+    }
+    if (settingIdleCustomInput && document.activeElement !== settingIdleCustomInput) {
+      settingIdleCustomInput.value = mins > 0 ? String(mins) : "";
+    }
+    if (settingIdleHint) {
+      if (mins <= 0) {
+        settingIdleHint.textContent = t("idleHintOff");
+      } else {
+        const warnSec = mins <= 1 ? 15 : 30;
+        settingIdleHint.textContent = t("idleHintActive", mins, warnSec);
+      }
+    }
+  }
+
+  async function openSettingsModal() {
+    if (!isCurrentlyUnlocked || !settingsModal) return;
+    currentSettings = await window.LumenGateAuth.getSettings();
+    draftSettings = { ...currentSettings };
+    renderSettingsControls();
+    settingsModal.classList.add("is-open");
+    settingsModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeSettingsModal() {
+    if (!settingsModal) return;
+    settingsModal.classList.remove("is-open");
+    settingsModal.setAttribute("aria-hidden", "true");
+  }
+
+  if (openSettingsBtn) openSettingsBtn.addEventListener("click", openSettingsModal);
+  if (closeSettingsBtn) closeSettingsBtn.addEventListener("click", closeSettingsModal);
+  if (settingsModal) {
+    settingsModal.addEventListener("click", (e) => {
+      if (e.target === settingsModal) closeSettingsModal();
+    });
+  }
+
+  if (settingLockOnCloseSwitch) {
+    settingLockOnCloseSwitch.addEventListener("click", () => {
+      draftSettings.lockOnClose = !draftSettings.lockOnClose;
+      renderSettingsControls();
+    });
+  }
+
+  if (idlePresetGrid) {
+    idlePresetGrid.querySelectorAll(".idle-preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        draftSettings.idleLockMinutes = Number(btn.dataset.minutes) || 0;
+        if (settingIdleCustomInput) {
+          settingIdleCustomInput.value =
+            draftSettings.idleLockMinutes > 0 ? String(draftSettings.idleLockMinutes) : "";
+        }
+        renderSettingsControls();
+      });
+    });
+  }
+
+  if (settingIdleCustomInput) {
+    settingIdleCustomInput.addEventListener("input", () => {
+      const raw = settingIdleCustomInput.value.replace(/\D/g, "");
+      if (!raw) {
+        draftSettings.idleLockMinutes = 0;
+      } else {
+        draftSettings.idleLockMinutes = Math.min(1440, Math.max(0, parseInt(raw, 10) || 0));
+      }
+      renderSettingsControls();
+    });
+  }
+
+  if (settingsForm) {
+    settingsForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isCurrentlyUnlocked) return;
+      const res = await window.LumenGateAuth.saveSettings(draftSettings);
+      if (!res.ok) {
+        showToast(t(res.errorKey || "toastSettingsRequiresUnlock"), "error");
+        return;
+      }
+      currentSettings = res.settings;
+      draftSettings = { ...currentSettings };
+      updateSessionMetaCopy();
+      showToast(t("toastSettingsSaved"));
+      closeSettingsModal();
+    });
+  }
+
   // While Chrome is locked:
   // - Escape, F11, or ANY function key (F1-F12) immediately exits Google Chrome
   // - Any attempt to exit fullscreen (resize / fullscreenchange) immediately exits Google Chrome
   // - Right-click & Alt/Ctrl browser shortcuts are blocked (keeping Ctrl+A/C/V/X/Z inside inputs)
   const ALLOWED_INPUT_CTRL_KEYS = new Set(["a", "c", "v", "x", "z", "y"]);
 
+  let fullscreenCheckInFlight = false;
+
+  function requestFullscreenExitCheck() {
+    if (isCurrentlyUnlocked || document.hidden || fullscreenCheckInFlight) return;
+    fullscreenCheckInFlight = true;
+    Promise.resolve(window.LumenGateAuth.checkFullscreenExit())
+      .catch(() => {})
+      .finally(() => {
+        fullscreenCheckInFlight = false;
+      });
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !isCurrentlyUnlocked) {
+      window.LumenGateAuth.ensureLockedFullscreen();
+    }
+  });
+
   function startFullscreenWatch() {
     clearInterval(fullscreenWatchTimer);
+    // Event listeners (onBoundsChanged, resize, fullscreenchange, keydown) handle exits instantly;
+    // keep a lightweight 1.2s fallback heartbeat instead of aggressive 450ms polling.
     fullscreenWatchTimer = setInterval(() => {
       if (!isCurrentlyUnlocked) {
-        window.LumenGateAuth.checkFullscreenExit();
+        requestFullscreenExitCheck();
       } else {
         clearInterval(fullscreenWatchTimer);
         fullscreenWatchTimer = null;
       }
-    }, 450);
+    }, 1200);
   }
 
   function stopFullscreenWatch() {
@@ -1917,13 +2203,13 @@
 
   window.addEventListener("resize", () => {
     if (!isCurrentlyUnlocked) {
-      window.LumenGateAuth.checkFullscreenExit();
+      requestFullscreenExitCheck();
     }
   });
 
   document.addEventListener("fullscreenchange", () => {
     if (!isCurrentlyUnlocked && !document.fullscreenElement) {
-      window.LumenGateAuth.checkFullscreenExit();
+      requestFullscreenExitCheck();
     }
   });
 
@@ -1938,15 +2224,78 @@
     true
   );
 
+  function showNaughtyModal() {
+    if (isCurrentlyUnlocked || !naughtyModal) return;
+    naughtyModal.classList.add("is-open");
+    naughtyModal.setAttribute("aria-hidden", "false");
+    if (closeNaughtyBtn) {
+      setTimeout(() => closeNaughtyBtn.focus({ preventScroll: true }), 60);
+    }
+  }
+
+  function closeNaughtyModal() {
+    if (!naughtyModal) return;
+    naughtyModal.classList.remove("is-open");
+    naughtyModal.setAttribute("aria-hidden", "true");
+    chrome.runtime.sendMessage({ type: "CLEAR_NAUGHTY_WARNING" }).catch(() => {});
+  }
+
+  if (closeNaughtyBtn) closeNaughtyBtn.addEventListener("click", closeNaughtyModal);
+  if (naughtyModal) {
+    naughtyModal.addEventListener("click", (e) => {
+      if (e.target === naughtyModal) closeNaughtyModal();
+    });
+  }
+
+  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message && message.type === "SHOW_NAUGHTY_WARNING" && !isCurrentlyUnlocked) {
+      showNaughtyModal();
+    } else if (message && message.type === "DISARM_GUARD") {
+      suppressBeforeUnload = true;
+      sendResponse({ ok: true });
+    }
+  });
+
+  let lockBeforeUnloadArmed = false;
+
+  function armLockBeforeUnloadOnce() {
+    if (lockBeforeUnloadArmed || isCurrentlyUnlocked) return;
+    lockBeforeUnloadArmed = true;
+    window.addEventListener("beforeunload", (e) => {
+      if (!isCurrentlyUnlocked && !suppressBeforeUnload) {
+        showNaughtyModal();
+        e.preventDefault();
+        e.returnValue = "";
+        return "";
+      }
+    });
+  }
+
+  // Only attach beforeunload after a real user click/keypress so Chrome never logs "Blocked attempt"
+  window.addEventListener("pointerdown", armLockBeforeUnloadOnce, { once: true, capture: true });
+  window.addEventListener("keydown", armLockBeforeUnloadOnce, { once: true, capture: true });
+
+  function requestDismissLockedChrome() {
+    suppressBeforeUnload = true;
+    Promise.resolve(window.LumenGateAuth.closeChrome())
+      .catch(() => {})
+      .finally(() => {
+        // If manual/timer lock minimized instead of closing, re-enable the taskbar close prompt
+        setTimeout(() => {
+          if (!isCurrentlyUnlocked) suppressBeforeUnload = false;
+        }, 600);
+      });
+  }
+
   document.addEventListener(
     "keydown",
     (e) => {
       if (!isCurrentlyUnlocked) {
-        // Escape or ANY function button (F1-F12, including F11) -> exit Google Chrome immediately
+        // Escape or ANY function button (F1-F12, including F11) -> exit (startup) or minimize (manual/timer)
         if (e.key === "Escape" || /^F([1-9]|1[0-2])$/i.test(e.key)) {
           e.preventDefault();
           e.stopPropagation();
-          window.LumenGateAuth.closeChrome();
+          requestDismissLockedChrome();
           return;
         }
 
@@ -1972,7 +2321,9 @@
         return;
       }
 
-      if (e.key === "Escape" && totpModal && totpModal.classList.contains("is-open")) {
+      if (e.key === "Escape" && settingsModal && settingsModal.classList.contains("is-open")) {
+        closeSettingsModal();
+      } else if (e.key === "Escape" && totpModal && totpModal.classList.contains("is-open")) {
         closeTotpModal();
       } else if (e.key === "Escape" && forgotConfirmStep !== 0) {
         forgotConfirmStep = 0;
@@ -1986,35 +2337,44 @@
      Bootstrap
      ======================================================================== */
   (async function bootstrap() {
-    initMaskedAndStagger();
-    initFieldAnimations();
-    applyTheme(currentTheme, null, false);
-    applyLanguage(currentLang, false);
+    // Fire single batched storage IPC immediately in parallel with synchronous DOM setup
+    const bootPromise = window.LumenGateAuth.getBootstrapState();
 
-    const session = await window.LumenGateAuth.getSession();
-    const hasUsers = await window.LumenGateAuth.hasAnyUser();
-    const totpState = await window.LumenGateAuth.getAuthenticatorState();
-    totpConfigured = Boolean(totpState.configured);
+    initStaggerIndices();
+    initFieldAnimations();
+    applyTheme(currentTheme, null, false, false);
+
+    const { session, hasUsers, totpConfigured: isTotpReady, settings: savedSettings, lockState } = await bootPromise;
+    totpConfigured = Boolean(isTotpReady);
+    if (savedSettings) {
+      currentSettings = savedSettings;
+      draftSettings = { ...savedSettings };
+    }
 
     if (session.unlocked && session.user) {
-      isCurrentlyUnlocked = true;
-      currentUser = session.user;
-      registrationDisabled = false;
-      isFirstTimeSetup = false;
-      syncRegisterLockCopy();
-      if (isRegisterView) {
-        openUnlockedRegisterForm();
-      } else if (isManageView) {
-        setRestingWave(mode);
-        syncAria(mode);
-        showSession(session.user);
-      } else {
+      if (!isRegisterView && !isManageView && !isSettingsView) {
         if (nextUrl) {
           window.location.replace(nextUrl);
         } else {
           chrome.tabs.update({ url: "chrome://newtab/" });
         }
         return;
+      }
+      isCurrentlyUnlocked = true;
+      currentUser = session.user;
+      registrationDisabled = false;
+      isFirstTimeSetup = false;
+      applyLanguage(currentLang, false, false);
+      if (isRegisterView) {
+        openUnlockedRegisterForm();
+      } else {
+        setRestingWave(mode);
+        syncAria(mode);
+        showSession(session.user);
+        updateSessionMetaCopy();
+        if (isSettingsView) {
+          openSettingsModal();
+        }
       }
     } else {
       isCurrentlyUnlocked = false;
@@ -2024,19 +2384,31 @@
         mode = "signup";
         authCard.dataset.mode = "signup";
       }
-      syncRegisterLockCopy();
+      applyLanguage(currentLang, false, false);
       setRestingWave(mode);
       syncAria(mode);
       playPanelTextReveal(mode);
       window.LumenGateAuth.ensureLockedFullscreen();
       startFullscreenWatch();
-      const lockState = await window.LumenGateAuth.getLockoutState();
+
       if (lockState.lockedOut) {
         applyLockoutCountdown(lockState.remainingSec);
+      }
+      const firstInput = document.getElementById(hasUsers ? "loginEmail" : "signupName");
+      if (firstInput && !lockState.lockedOut) {
+        firstInput.focus({ preventScroll: true });
       }
       if (!hasUsers) {
         setTimeout(() => showToast(t("toastFirstSetup")), 350);
       }
+      chrome.storage.session
+        .get(["pendingNaughtyWarning"])
+        .then((d) => {
+          if (d && d.pendingNaughtyWarning && !isCurrentlyUnlocked) {
+            showNaughtyModal();
+          }
+        })
+        .catch(() => {});
     }
 
     requestAnimationFrame(() => {

@@ -144,7 +144,11 @@
     return GF_EXP[GF_LOG[a] + GF_LOG[b]];
   }
 
+  const RS_POLY_CACHE = new Map();
+
   function rsGeneratorPoly(degree) {
+    const cached = RS_POLY_CACHE.get(degree);
+    if (cached) return cached;
     let poly = [1];
     for (let i = 0; i < degree; i++) {
       const next = new Array(poly.length + 1).fill(0);
@@ -155,6 +159,7 @@
       }
       poly = next;
     }
+    RS_POLY_CACHE.set(degree, poly);
     return poly;
   }
 
@@ -404,15 +409,24 @@
     const matrix = encodeQRMatrix(text);
     const n = matrix.length;
     const total = n + quietZone * 2;
-    let pathD = "";
+    // Merge consecutive dark modules per row into horizontal runs (~55% smaller SVG path)
+    const runs = [];
     for (let r = 0; r < n; r++) {
-      for (let c = 0; c < n; c++) {
-        if (matrix[r][c]) {
-          pathD += `M${c + quietZone},${r + quietZone}h1v1h-1z`;
+      const row = matrix[r];
+      const y = r + quietZone;
+      let c = 0;
+      while (c < n) {
+        if (!row[c]) {
+          c++;
+          continue;
         }
+        const start = c;
+        while (c < n && row[c]) c++;
+        const len = c - start;
+        runs.push(`M${start + quietZone},${y}h${len}v1h-${len}z`);
       }
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" aria-label="Authenticator QR Code"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${pathD}" fill="#0f172a"/></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" aria-label="Authenticator QR Code"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${runs.join("")}" fill="#0f172a"/></svg>`;
   }
 
   const api = {

@@ -1,1310 +1,1044 @@
 (() => {
-  const SVG_W = 960;
-  const SVG_H = 620;
-  const ROWS = 72;
+  "use strict";
 
-  /* ========================================================================
-     Internationalization (English / Traditional Chinese / Japanese)
-     ======================================================================== */
   const I18N = {
     en: {
-      pageTitle: "Lumen Gate — Sign In",
+      pageTitle: "Lumen Gate — Liquid Glass Firewall for Google Chrome",
+      navOverview: "Overview",
+      navFeatures: "Features",
+      navSecurity: "Security",
+      navSetup: "Setup",
       themeLight: "Light",
       themeDark: "Dark",
-      loginTitle: "Welcome back",
-      loginSubtitle: "Sign in to continue to your workspace.",
-      signupTitle: "Create account",
-      signupSubtitle: "Start your workspace in seconds.",
-      fullNameLabel: "Full name",
-      emailLabel: "Email address",
-      passwordLabel: "Password",
-      createPasswordPlaceholder: "Create password (min 6 chars)",
-      confirmPasswordLabel: "Confirm password",
-      show: "Show",
-      hide: "Hide",
-      keepSignedIn: "Keep me signed in",
-      forgotPassword: "Forgot password?",
-      signInBtn: "Sign In",
-      signingInBtn: "Signing in...",
-      signUpBtn: "Sign Up",
-      createAccountBtn: "Create Account",
-      creatingAccountBtn: "Creating account...",
-      fillDemoBtn: "Fill Demo Account",
-      mobileNewHere: "New here?",
-      mobileCreateLink: "Create an account",
-      mobileHaveAccount: "Already have an account?",
-      mobileSignInLink: "Sign in",
-      panelNewTitle: "New to Lumen?",
-      panelNewDesc: "Create your account to sync projects, manage sessions, and pick up right where you left off.",
-      panelBackTitle: "One of us?",
-      panelBackDesc: "Sign in with your credentials to jump straight back into your active workspace.",
-      sessionBadge: "Authenticated Session",
-      sessionWelcome: (name) => `Welcome, ${name}`,
-      sessionMeta: "Signed in securely with HTTP-only session cookie.",
-      signOutBtn: "Sign Out",
-      deleteAccountBtn: "Delete Account",
-      confirmDeleteBtn: "Click Again to Delete",
-      toastAccountDeleted: "Account deleted permanently",
-      toastDeleteFailed: "Could not delete account.",
-      forgotTitle: "Reset your password",
-      forgotDesc: "Enter the email associated with your account and we will send a reset link.",
-      cancelBtn: "Cancel",
-      sendResetBtn: "Send Reset Link",
-      strength: ["Weak", "Fair", "Good", "Strong"],
-      toastDemoFilled: "Demo credentials filled — click Sign In",
-      toastMissingLogin: "Please enter both email and password.",
-      toastSignedIn: (name) => `Signed in as ${name}`,
-      toastSignInFailed: "Sign in failed.",
-      toastInvalidSignup: "Please enter your name and a valid email.",
-      toastShortPass: "Password must be at least 6 characters.",
-      toastMismatchPass: "Passwords do not match.",
-      toastCreated: "Account created and signed in",
-      toastCreateFailed: "Could not create account.",
-      toastSignedOut: "You have been signed out",
-      toastInvalidEmail: "Enter a valid email address.",
-      toastResetSent: "Password reset instructions sent",
-      toastNetworkErr: "Unable to reach server.",
+      heroBadge: "Manifest V3 • 100% Offline Privacy",
+      heroTitle: "Borderless Liquid Glass Firewall for Chrome.",
+      heroSubtitle:
+        "Lumen Gate locks Google Chrome behind a silky Liquid Glass gate with PBKDF2-HMAC-SHA256 authentication, offline Google Authenticator TOTP recovery, zero-refresh tab preservation, and smart inactivity countdowns.",
+      heroCtaInstall: "Get Started",
+      heroCtaExplore: "Explore Features",
+      metricPbkdf: "PBKDF2-SHA256",
+      metricZeroRefresh: "Tab Refresh on Unlock",
+      metricOffline: "Offline TOTP & QR",
+      previewLocked: "CHROME LOCKED",
+      previewUnlocked: "CHROME UNLOCKED",
+      previewTryUnlock: "Simulate Unlock",
+      previewTryLock: "Lock Preview",
+      previewCardTitle: "Unlock Chrome",
+      previewCardBtn: "Sign In & Unlock",
+      previewPanelTitle: "Chrome Protected",
+      previewPanelDesc: "Borderless fullscreen • Alt+Tab & Ctrl+N blocked",
+      previewCountdownTitle: "Auto-locking soon",
+      previewZeroRefreshNote: "Original tabs stay alive — zero refresh on unlock",
+      floatTitle: "Zero Cloud Needed",
+      floatSub: "Local salted vault + offline QR",
+      scrollExplore: "Scroll to explore",
+      featKicker: "CORE CAPABILITIES",
+      featTitle: "Crafted like glass. Built like a vault.",
+      featDesc:
+        "Every interaction blends tactile Liquid Glass aesthetics with hardened browser firewall engineering.",
+      bento1Title: "Borderless Fullscreen Gate",
+      bento1Desc:
+        "Launches a dedicated chromeless popup window on tick 0 with zero address bar, zero tabs, and instant blocking of Ctrl+N, Ctrl+T, Alt+Tab peeking, and right-click menus.",
+      bento2Title: "Zero-Refresh Unlock",
+      bento2Desc:
+        "Minimizes your open Chrome windows in place behind a blank Lumen Gate shield tab — videos, drafts, and scroll positions resume instantly without reloading.",
+      bento3Title: "100% Offline Authenticator",
+      bento3Desc:
+        "Built-in RFC 6238 TOTP verifier and ISO/IEC 18004 QR SVG encoder. Reset forgotten passwords securely via Google Authenticator with zero cloud servers.",
+      bento4Title: "Inactivity Auto-Lock & Countdown",
+      bento4Desc:
+        "Set any idle timer (1m–1440m). Shortly before locking, a live ticking badge and Liquid Glass popup countdown appear in the extension bar with a Stay Unlocked button.",
+      bento5Title: "Smart Soft-Lock & Windows Guard",
+      bento5Desc:
+        "Choose whether Chrome locks on every close. On manual or timer locks, Esc/F1–F12 minimize safely instead of terminating, and the optional per-user Windows Native Messaging Guard protects even the Home Page from taskbar closes.",
+      secKicker: "SECURITY ARCHITECTURE",
+      secTitle: "Defense in depth, all on your device.",
+      secDesc: "Scroll through the four security layers protecting your browser session.",
+      layer1Name: "PBKDF2-HMAC-SHA256",
+      layer1Sub: "120,000 iterations • 16-byte random salt",
+      layer2Name: "5-Attempt Brute-Force Lockout",
+      layer2Sub: "Persistent 30s timer • constant-time compare",
+      layer3Name: "Offline RFC 6238 TOTP",
+      layer3Sub: "Single-use 2-min reset token • local QR SVG",
+      layer4Name: "Multi-Layer Firewall & Guard",
+      layer4Sub: "Survivor guard • beforeunload • HKCU native host",
+      story1Title: "Passwords never stored in plaintext",
+      story1Desc:
+        "Every account password is derived via Web Crypto PBKDF2-HMAC-SHA256 with 120,000 iterations and a unique cryptographic 16-byte salt, compared in constant time so credentials never leave your local Chrome profile.",
+      story2Title: "Persistent lockout across restarts",
+      story2Desc:
+        "Both password login and Authenticator verification share a persistent 5-attempt counter stored in local storage. Hitting 5 failures triggers a 30-second cooldown that survives browser restarts.",
+      story3Title: "Zero-cloud Google Authenticator recovery",
+      story3Desc:
+        "Scan an offline SVG QR code generated locally in your browser. When you forget your password, verify a 6-digit TOTP code right inside the Liquid Glass panel to reset your password safely—no EmailJS, no OAuth, no third-party servers.",
+      story4Title: "Hardened against sneaky exits & peeking",
+      story4Desc:
+        "Blocks unauthorized new windows and tabs, snaps back automatically if a beforeunload dialog is cancelled, preserves your real tabs behind a blank shield page, and pairs with an optional Windows Native Messaging host to guard even the Home Page.",
+      setupKicker: "QUICK INSTALL",
+      setupTitle: "Up and locked in under a minute.",
+      setupDesc: "Zero build tools, zero cloud setup — load straight into Google Chrome.",
+      step1Title: "Clone Lumen Gate",
+      step1Desc:
+        "Download the repository containing the Manifest V3 extension and optional Windows Guard helper.",
+      step2Title: "Load Unpacked in Chrome",
+      step2Desc:
+        "Open chrome://extensions, enable Developer mode, click Load unpacked, and select the chrome-extension/ folder.",
+      step3Title: "Save Account & Configure Settings",
+      step3Desc:
+        "Create your first username, Gmail, and password. Open Manage Account to bind offline Google Authenticator and tune Lock-on-Close or your Inactivity Auto-Lock timer.",
+      step4Title: "Optional: Enable Windows Taskbar Guard",
+      step4Desc:
+        "Register the per-user Native Messaging host (no admin rights needed) to protect Chrome from taskbar closing even on the Home Page.",
+      copyBtn: "Copy",
+      copiedBtn: "Copied",
+      copiedToast: "Copied to clipboard",
+      copyFailedToast: "Unable to copy — please copy manually",
+      ctaTitle: "Ready to protect your browser?",
+      ctaDesc:
+        "Experience the Liquid Glass login demo or grab the Chrome extension source directly from GitHub.",
+      ctaDemo: "Open Live Login Demo",
+      ctaGithub: "View on GitHub",
+      footerNote:
+        "100% Offline Liquid Glass Chrome Firewall • Built with zero external dependencies",
     },
+
     "zh-TW": {
-      pageTitle: "Lumen Gate — 登入",
+      pageTitle: "Lumen Gate — Google Chrome 液態玻璃防火牆",
+      navOverview: "總覽",
+      navFeatures: "核心功能",
+      navSecurity: "安全架構",
+      navSetup: "快速安裝",
       themeLight: "淺色",
       themeDark: "深色",
-      loginTitle: "歡迎回來",
-      loginSubtitle: "登入以繼續使用你的工作區。",
-      signupTitle: "建立帳號",
-      signupSubtitle: "幾秒鐘即可啟用你的專屬空間。",
-      fullNameLabel: "姓名",
-      emailLabel: "電子郵件",
-      passwordLabel: "密碼",
-      createPasswordPlaceholder: "建立密碼（至少 6 個字元）",
-      confirmPasswordLabel: "確認密碼",
-      show: "顯示",
-      hide: "隱藏",
-      keepSignedIn: "保持登入狀態",
-      forgotPassword: "忘記密碼？",
-      signInBtn: "立即登入",
-      signingInBtn: "登入中...",
-      signUpBtn: "立即註冊",
-      createAccountBtn: "建立帳號",
-      creatingAccountBtn: "建立中...",
-      fillDemoBtn: "填入測試帳號",
-      mobileNewHere: "還沒有帳號？",
-      mobileCreateLink: "建立新帳號",
-      mobileHaveAccount: "已經有帳號了？",
-      mobileSignInLink: "前往登入",
-      panelNewTitle: "初次來到 Lumen？",
-      panelNewDesc: "建立帳號即可同步專案、管理工作階段，隨時無縫接續你的工作。",
-      panelBackTitle: "已經是成員？",
-      panelBackDesc: "使用既有帳號登入，立即回到你目前的工作區。",
-      sessionBadge: "已通過驗證",
-      sessionWelcome: (name) => `歡迎回來，${name}`,
-      sessionMeta: "已透過 HTTP-only Cookie 安全建立工作階段。",
-      signOutBtn: "登出",
-      deleteAccountBtn: "刪除帳號",
-      confirmDeleteBtn: "再次點擊以確認刪除",
-      toastAccountDeleted: "帳號已永久刪除",
-      toastDeleteFailed: "無法刪除帳號。",
-      forgotTitle: "重設你的密碼",
-      forgotDesc: "請輸入與帳號關聯的電子郵件，我們將寄送重設連結給你。",
-      cancelBtn: "取消",
-      sendResetBtn: "寄送重設連結",
-      strength: ["弱", "普通", "良好", "強"],
-      toastDemoFilled: "已填入測試帳號，請點擊立即登入",
-      toastMissingLogin: "請輸入電子郵件與密碼。",
-      toastSignedIn: (name) => `已登入為 ${name}`,
-      toastSignInFailed: "登入失敗，請檢查帳號密碼。",
-      toastInvalidSignup: "請輸入姓名與有效的電子郵件。",
-      toastShortPass: "密碼長度至少需要 6 個字元。",
-      toastMismatchPass: "兩次輸入的密碼不一致。",
-      toastCreated: "帳號建立成功並已登入",
-      toastCreateFailed: "無法建立帳號。",
-      toastSignedOut: "你已安全登出",
-      toastInvalidEmail: "請輸入有效的電子郵件地址。",
-      toastResetSent: "重設密碼指示已寄出",
-      toastNetworkErr: "無法連線至伺服器。",
+      heroBadge: "Manifest V3 • 100% 離線隱私保護",
+      heroTitle: "為 Chrome 打造的無邊框液態玻璃防火牆。",
+      heroSubtitle:
+        "Lumen Gate 以流暢的液態玻璃介面守護 Google Chrome，結合 PBKDF2-HMAC-SHA256 加密驗證、離線 Google Authenticator TOTP 密碼重設、解鎖零重整分頁保留與智慧閒置倒數鎖定。",
+      heroCtaInstall: "立即開始",
+      heroCtaExplore: "探索功能",
+      metricPbkdf: "PBKDF2-SHA256 迭代",
+      metricZeroRefresh: "解鎖免重整分頁",
+      metricOffline: "完全離線 TOTP 與 QR",
+      previewLocked: "CHROME 已鎖定",
+      previewUnlocked: "CHROME 已解鎖",
+      previewTryUnlock: "模擬解鎖",
+      previewTryLock: "重新鎖定",
+      previewCardTitle: "解鎖 Chrome",
+      previewCardBtn: "登入並解鎖",
+      previewPanelTitle: "Chrome 防護中",
+      previewPanelDesc: "無邊框全螢幕 • 封鎖 Alt+Tab 與 Ctrl+N",
+      previewCountdownTitle: "即將自動鎖定",
+      previewZeroRefreshNote: "原本分頁完整保留，解鎖後無需重新整理",
+      floatTitle: "無需任何雲端服務",
+      floatSub: "本機加鹽保險庫 + 離線 QR 產生",
+      scrollExplore: "向下捲動探索",
+      featKicker: "核心功能",
+      featTitle: "玻璃般清透，金庫般堅固。",
+      featDesc: "每一處互動都將細膩的液態玻璃美學與嚴謹的瀏覽器防火牆機制融為一體。",
+      bento1Title: "無邊框全螢幕鎖定閘門",
+      bento1Desc:
+        "啟動瞬間零延遲彈出專屬無框視窗，無網址列、無分頁列，即時攔截 Ctrl+N、Ctrl+T、切窗窺視與右鍵選單。",
+      bento2Title: "解鎖零重整保留現場",
+      bento2Desc:
+        "鎖定時將原本 Chrome 視窗原地最小化並以空白 Lumen Gate 防護頁遮罩，解鎖後影片進度、表單草稿與捲動位置立即恢復。",
+      bento3Title: "100% 離線驗證器救援",
+      bento3Desc:
+        "內建 RFC 6238 TOTP 驗證與 ISO/IEC 18004 QR SVG 編碼器，不需任何雲端伺服器即可透過 Google Authenticator 安全重設忘記的密碼。",
+      bento4Title: "閒置自動鎖定與擴充列倒數",
+      bento4Desc:
+        "自由設定閒置時間（1–1440 分鐘）。即將鎖定前，擴充功能列會亮起即時倒數徽章並彈出液態玻璃提醒視窗，可一鍵延長解鎖。",
+      bento5Title: "智慧軟鎖定與 Windows 防護",
+      bento5Desc:
+        "可自訂關閉 Chrome 時是否自動鎖定；手動或計時鎖定時按 Esc / F1–F12 只會安全最小化，搭配選配的 Windows 原生防護主機，連首頁也能抵擋工作列關閉。",
+      secKicker: "安全架構",
+      secTitle: "四層縱深防禦，全程留在你的裝置。",
+      secDesc: "向下捲動，逐層檢視守護瀏覽器連線的四道安全防線。",
+      layer1Name: "PBKDF2-HMAC-SHA256",
+      layer1Sub: "120,000 次迭代 • 16-byte 隨機鹽值",
+      layer2Name: "5 次暴力破解鎖定",
+      layer2Sub: "重啟仍生效的 30 秒冷卻 • 恆定時間比對",
+      layer3Name: "離線 RFC 6238 TOTP",
+      layer3Sub: "單次 2 分鐘重設權杖 • 本機 QR SVG",
+      layer4Name: "多層防火牆與防護主機",
+      layer4Sub: "存活守護 • beforeunload • HKCU 原生主機",
+      story1Title: "密碼絕不以明文儲存",
+      story1Desc:
+        "每組密碼皆使用 Web Crypto PBKDF2-HMAC-SHA256 搭配 120,000 次迭代與 16-byte 隨機鹽值衍生雜湊，並以恆定時間比對，憑證永不離開本機 Chrome 設定檔。",
+      story2Title: "跨重啟持續生效的暴力破解防禦",
+      story2Desc:
+        "密碼登入與驗證器驗證共用本機持久化的 5 次失敗計數器。連續錯誤 5 次即觸發 30 秒鎖定冷卻，即使重新啟動瀏覽器也無法繞過。",
+      story3Title: "零雲端 Google Authenticator 密碼重設",
+      story3Desc:
+        "直接掃描瀏覽器本機生成的離線 SVG QR Code。忘記密碼時在液態玻璃介面中輸入 6 位數動態驗證碼即可重設密碼，無需 EmailJS、OAuth 或任何第三方伺服器。",
+      story4Title: "嚴防繞過、偷關閉與偷窺視窗",
+      story4Desc:
+        "封鎖未授權的新視窗與分頁，在使用者取消離頁確認對話框時自動跳回鎖定畫面，透過空白防護分頁保全原始分頁，並可搭配 Windows 原生主機保護首頁不被工作列強關。",
+      setupKicker: "快速安裝",
+      setupTitle: "不到一分鐘完成部署與鎖定。",
+      setupDesc: "無需建置工具、無需雲端設定，直接載入 Google Chrome 即可啟用。",
+      step1Title: "下載 Lumen Gate 專案",
+      step1Desc: "取得包含 Manifest V3 擴充功能與選配 Windows 防護工具的完整原始碼。",
+      step2Title: "在 Chrome 載入未封裝擴充功能",
+      step2Desc:
+        "開啟 chrome://extensions，啟用「開發人員模式」，點擊「載入未封裝項目」並選取 chrome-extension/ 資料夾。",
+      step3Title: "建立帳號並調整設定",
+      step3Desc:
+        "設定你的使用者名稱、Gmail 與密碼。接著開啟「管理帳號」綁定離線 Google Authenticator，並自訂關閉鎖定開關與閒置自動鎖定計時器。",
+      step4Title: "選配：啟用 Windows 工作列防護",
+      step4Desc:
+        "註冊目前使用者的原生訊息主機（不需系統管理員權限），讓 Chrome 即使停留在首頁也能抵禦工作列右鍵關閉。",
+      copyBtn: "複製",
+      copiedBtn: "已複製",
+      copiedToast: "已複製到剪貼簿",
+      copyFailedToast: "無法自動複製，請手動選取複製",
+      ctaTitle: "準備好守護你的瀏覽器了嗎？",
+      ctaDesc: "立即體驗液態玻璃登入示範頁面，或直接前往 GitHub 取得 Chrome 擴充功能原始碼。",
+      ctaDemo: "開啟互動登入示範",
+      ctaGithub: "前往 GitHub 檢視",
+      footerNote: "100% 離線液態玻璃 Chrome 防火牆 • 零外部相依套件打造",
     },
+
     ja: {
-      pageTitle: "Lumen Gate — ログイン",
+      pageTitle: "Lumen Gate — Google Chrome 用リキッドグラス・ファイアウォール",
+      navOverview: "概要",
+      navFeatures: "機能",
+      navSecurity: "セキュリティ",
+      navSetup: "導入手順",
       themeLight: "ライト",
       themeDark: "ダーク",
-      loginTitle: "おかえりなさい",
-      loginSubtitle: "ログインしてワークスペースを続けましょう。",
-      signupTitle: "アカウント作成",
-      signupSubtitle: "数秒でワークスペースを始められます。",
-      fullNameLabel: "お名前",
-      emailLabel: "メールアドレス",
-      passwordLabel: "パスワード",
-      createPasswordPlaceholder: "パスワード作成（6文字以上）",
-      confirmPasswordLabel: "パスワード確認",
-      show: "表示",
-      hide: "非表示",
-      keepSignedIn: "ログイン状態を保持",
-      forgotPassword: "パスワードをお忘れですか？",
-      signInBtn: "ログイン",
-      signingInBtn: "ログイン中...",
-      signUpBtn: "新規登録",
-      createAccountBtn: "アカウント作成",
-      creatingAccountBtn: "作成中...",
-      fillDemoBtn: "デモアカウントを入力",
-      mobileNewHere: "初めての方はこちら",
-      mobileCreateLink: "アカウントを作成",
-      mobileHaveAccount: "すでにアカウントをお持ちですか？",
-      mobileSignInLink: "ログイン",
-      panelNewTitle: "Lumenは初めてですか？",
-      panelNewDesc: "アカウントを作成してプロジェクトを同期し、続きからすぐに再開できます。",
-      panelBackTitle: "アカウントをお持ちの方",
-      panelBackDesc: "認証情報でログインして、アクティブなワークスペースへ戻りましょう。",
-      sessionBadge: "認証済みセッション",
-      sessionWelcome: (name) => `ようこそ、${name} さん`,
-      sessionMeta: "HTTP-only セッション Cookie で安全にログインしています。",
-      signOutBtn: "ログアウト",
-      deleteAccountBtn: "アカウント削除",
-      confirmDeleteBtn: "もう一度押して削除",
-      toastAccountDeleted: "アカウントを削除しました",
-      toastDeleteFailed: "アカウントを削除できませんでした。",
-      forgotTitle: "パスワードをリセット",
-      forgotDesc: "アカウントに紐づくメールアドレスを入力するとリセットリンクを送信します。",
-      cancelBtn: "キャンセル",
-      sendResetBtn: "リセットリンクを送信",
-      strength: ["弱い", "普通", "良好", "強力"],
-      toastDemoFilled: "デモ情報を入力しました。ログインを押してください",
-      toastMissingLogin: "メールアドレスとパスワードを入力してください。",
-      toastSignedIn: (name) => `${name} としてログインしました`,
-      toastSignInFailed: "ログインに失敗しました。",
-      toastInvalidSignup: "お名前と有効なメールアドレスを入力してください。",
-      toastShortPass: "パスワードは6文字以上で入力してください。",
-      toastMismatchPass: "パスワードが一致しません。",
-      toastCreated: "アカウントを作成しログインしました",
-      toastCreateFailed: "アカウントを作成できませんでした。",
-      toastSignedOut: "ログアウトしました",
-      toastInvalidEmail: "有効なメールアドレスを入力してください。",
-      toastResetSent: "パスワード再設定メールを送信しました",
-      toastNetworkErr: "サーバーに接続できません。",
+      heroBadge: "Manifest V3 • 100% オフライン設計",
+      heroTitle: "Chrome のためのボーダレス・リキッドグラス防火壁。",
+      heroSubtitle:
+        "Lumen Gate は PBKDF2-HMAC-SHA256 認証、オフライン Google Authenticator TOTP 復旧、リロードなしのタブ保持、スマート自動ロック通知を融合したリキッドグラス製 Chrome ロック拡張機能です。",
+      heroCtaInstall: "はじめる",
+      heroCtaExplore: "機能を見る",
+      metricPbkdf: "PBKDF2-SHA256 反復",
+      metricZeroRefresh: "解除時のタブ再読込ゼロ",
+      metricOffline: "完全オフライン TOTP & QR",
+      previewLocked: "CHROME ロック中",
+      previewUnlocked: "CHROME 解除済み",
+      previewTryUnlock: "解除をシミュレート",
+      previewTryLock: "ロック画面に戻す",
+      previewCardTitle: "Chrome のロック解除",
+      previewCardBtn: "サインインして解除",
+      previewPanelTitle: "Chrome を保護中",
+      previewPanelDesc: "ボーダレス全画面 • Alt+Tab・Ctrl+N を遮断",
+      previewCountdownTitle: "まもなく自動ロック",
+      previewZeroRefreshNote: "開いていたタブはそのまま保持 — 解除時の再読み込みなし",
+      floatTitle: "クラウド設定一切不要",
+      floatSub: "ローカル保護庫 + オフライン QR 生成",
+      scrollExplore: "スクロールして探索",
+      featKicker: "主な機能",
+      featTitle: "ガラスのように繊細。金庫のように堅牢。",
+      featDesc: "心地よいリキッドグラスの質感と、実戦的なブラウザ防火壁設計を融合しました。",
+      bento1Title: "ボーダレス全画面ロックゲート",
+      bento1Desc:
+        "起動直後のティック 0 でアドレスバー・タブなしの専用ウィンドウを展開。Ctrl+N、Ctrl+T、ウィンドウ切り替え、右クリックメニューを即座に遮断します。",
+      bento2Title: "リロードなしの即時復帰",
+      bento2Desc:
+        "既存の Chrome ウィンドウを空白の Lumen Gate シールドタブ裏に最小化保持。解除後は動画の再生位置や入力中のフォームがそのまま戻ります。",
+      bento3Title: "100% オフライン認証アプリ復旧",
+      bento3Desc:
+        "RFC 6238 TOTP 検証と ISO/IEC 18004 QR SVG 生成を内蔵。クラウドサーバーなしで Google Authenticator による安全なパスワード再設定が可能です。",
+      bento4Title: "無操作自動ロックとカウントダウン",
+      bento4Desc:
+        "1分〜1440分で自由にタイマー設定。ロック直前には拡張機能バーに残り秒数バッジとリキッドグラス通知が表示され、ワンクリックで延長できます。",
+      bento5Title: "スマートソフトロック & Windows ガード",
+      bento5Desc:
+        "終了時ロックのオン／オフを切り替え可能。手動・タイマーロック中は Esc / F1–F12 で安全に最小化し、任意の Windows ネイティブガードでホームページ終了も防ぎます。",
+      secKicker: "セキュリティ設計",
+      secTitle: "4層の多層防御を、すべて端末内で完結。",
+      secDesc: "スクロールしてブラウザセッションを守る4つの防御レイヤーを確認してください。",
+      layer1Name: "PBKDF2-HMAC-SHA256",
+      layer1Sub: "120,000 回反復 • 16バイト乱数ソルト",
+      layer2Name: "5回試行ブルートフォース防御",
+      layer2Sub: "再起動後も維持される30秒ロック • 定数時間比較",
+      layer3Name: "オフライン RFC 6238 TOTP",
+      layer3Sub: "1回限り2分リセットトークン • ローカル QR SVG",
+      layer4Name: "多層ファイアウォール & ガード",
+      layer4Sub: "サバイバー監視 • beforeunload • HKCU ネイティブホスト",
+      story1Title: "パスワードを平文で保存しない",
+      story1Desc:
+        "すべてのパスワードは Web Crypto の PBKDF2-HMAC-SHA256（120,000 回反復・16バイト固有ソルト）でハッシュ化し定数時間で検証。認証情報は端末外へ一切送信されません。",
+      story2Title: "再起動しても解除されない試行制限",
+      story2Desc:
+        "パスワード認証と TOTP 認証は永続化された 5 回失敗カウンターを共有。5 回連続で失敗すると 30 秒のクールダウンが発動し、ブラウザを再起動しても回避できません。",
+      story3Title: "クラウド不要の Google Authenticator 復旧",
+      story3Desc:
+        "ブラウザ内で直接生成されるオフライン SVG QR コードを読み取るだけ。パスワード忘れ時もリキッドグラス画面内で 6 桁コードを入力して安全に再設定できます。",
+      story4Title: "抜け道終了や覗き見を徹底防御",
+      story4Desc:
+        "未許可の新規ウィンドウ・タブを遮断し、離脱確認ダイアログのキャンセル時も自動でロック画面へ復帰。空白シールドと任意の Windows ネイティブホストでホームページまで保護します。",
+      setupKicker: "クイック導入",
+      setupTitle: "1分足らずでロック開始。",
+      setupDesc: "ビルドツール不要・クラウド設定不要。そのまま Google Chrome に読み込めます。",
+      step1Title: "Lumen Gate をクローン",
+      step1Desc:
+        "Manifest V3 拡張機能と任意の Windows ガード補助スクリプトを含むリポジトリを取得します。",
+      step2Title: "Chrome にパッケージ化されていない拡張機能を読み込む",
+      step2Desc:
+        "chrome://extensions を開き「デベロッパー モード」を有効化。「パッケージ化されていない拡張機能を読み込む」から chrome-extension/ フォルダを選択します。",
+      step3Title: "アカウント登録と設定調整",
+      step3Desc:
+        "ユーザー名・Gmail・パスワードを登録し、アカウント管理画面からオフライン Google Authenticator 連携や終了時ロック・無操作タイマーを設定します。",
+      step4Title: "任意：Windows タスクバーガードを有効化",
+      step4Desc:
+        "管理者権限不要のユーザー単位ネイティブホストを登録すると、ホームページ表示中でもタスクバーからの強制終了を防御できます。",
+      copyBtn: "コピー",
+      copiedBtn: "完了",
+      copiedToast: "クリップボードにコピーしました",
+      copyFailedToast: "コピーできませんでした。手動でコピーしてください",
+      ctaTitle: "ブラウザを守る準備はできましたか？",
+      ctaDesc:
+        "リキッドグラスのログインデモを体験するか、GitHub から Chrome 拡張機能のソースを取得してください。",
+      ctaDemo: "ライブログインデモを開く",
+      ctaGithub: "GitHub で見る",
+      footerNote: "100% オフライン・リキッドグラス Chrome ファイアウォール • 外部依存ゼロ",
     },
   };
 
-  /* ========================================================================
-     DOM References
-     ======================================================================== */
-  const authCard = document.getElementById("authCard");
-  const wavePath = document.getElementById("wavePath");
-  const brandDecor = document.getElementById("brandDecor");
-  const loginSlot = document.getElementById("loginSlot");
-  const signupSlot = document.getElementById("signupSlot");
-  const brandOverlayRight = document.getElementById("brandOverlayRight");
-  const brandOverlayLeft = document.getElementById("brandOverlayLeft");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const langSwitcher = document.getElementById("langSwitcher");
-  const langPillIndicator = document.getElementById("langPillIndicator");
-  const themeSwitcher = document.getElementById("themeSwitcher");
-  const themePillIndicator = document.getElementById("themePillIndicator");
+  const state = {
+    lang: "en",
+    theme: "dark",
+    previewLocked: true,
+    previewSeconds: 28,
+    previewTimerId: null,
+    activeSection: "hero",
+    activeStoryLayer: 0,
+  };
 
-  const loginForm = document.getElementById("loginForm");
-  const signupForm = document.getElementById("signupForm");
-  const forgotForm = document.getElementById("forgotForm");
-  const forgotModal = document.getElementById("forgotModal");
-  const openForgotBtn = document.getElementById("openForgotBtn");
-  const closeForgotBtn = document.getElementById("closeForgotBtn");
-  const fillDemoBtn = document.getElementById("fillDemoBtn");
+  const dom = {
+    scrollProgress: document.getElementById("scrollProgress"),
+    navPillBar: document.getElementById("navPillBar"),
+    navPillIndicator: document.getElementById("navPillIndicator"),
+    langSwitcher: document.getElementById("langSwitcher"),
+    langPillIndicator: document.getElementById("langPillIndicator"),
+    themeSwitcher: document.getElementById("themeSwitcher"),
+    themePillIndicator: document.getElementById("themePillIndicator"),
+    heroPreviewCard: document.getElementById("heroPreviewCard"),
+    previewStatusPill: document.getElementById("previewStatusPill"),
+    previewToggleBtn: document.getElementById("previewToggleBtn"),
+    previewBody: document.getElementById("previewBody"),
+    previewBadge: document.getElementById("previewBadge"),
+    previewClock: document.getElementById("previewClock"),
+    previewBarFill: document.getElementById("previewBarFill"),
+    storyVault: document.getElementById("storyVault"),
+    setupTimeline: document.getElementById("setupTimeline"),
+    timelineRailFill: document.getElementById("timelineRailFill"),
+    toastStack: document.getElementById("toastStack"),
+  };
 
-  const sessionView = document.getElementById("sessionView");
-  const sessionAvatar = document.getElementById("sessionAvatar");
-  const sessionName = document.getElementById("sessionName");
-  const sessionEmail = document.getElementById("sessionEmail");
-  const logoutBtn = document.getElementById("logoutBtn");
-  const deleteAccountBtn = document.getElementById("deleteAccountBtn");
-  const toastStack = document.getElementById("toastStack");
-  const strengthMeter = document.getElementById("strengthMeter");
-  const strengthFill = document.getElementById("strengthFill");
-  const strengthLabel = document.getElementById("strengthLabel");
-
-  let mode = "login"; // "login" => brand panel on right; "signup" => brand panel on left
-  let isAnimating = false;
-  let currentLang = localStorage.getItem("lumen_lang") || "en";
-  if (!I18N[currentLang]) currentLang = "en";
-  let currentTheme = localStorage.getItem("lumen_theme") || "dark";
-  if (currentTheme !== "light" && currentTheme !== "dark") currentTheme = "dark";
-  let currentUser = null;
-
-  const t = (key, ...args) => {
-    const val = (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key];
-    return typeof val === "function" ? val(...args) : val;
+  const t = (key) => {
+    const dict = I18N[state.lang] || I18N.en;
+    return dict[key] ?? I18N.en[key] ?? key;
   };
 
   /* ========================================================================
-     Liquid Glass Name Pill Switcher Controller (Source 1)
-     Stretches wide while sliding across siblings, then contracts onto active item.
+     1. NAME PILL CONTROLLER (Elastic Liquid Indicator)
      ======================================================================== */
-  function createNamePillController(barEl, indicatorEl) {
-    let settleTimer = null;
-    let rafTrack = null;
-
-    function getMetrics(itemEl) {
-      const barRect = barEl.getBoundingClientRect();
-      const itemRect = itemEl.getBoundingClientRect();
-      return {
-        left: itemRect.left - barRect.left,
-        width: itemRect.width,
-      };
+  function createNamePillController(bar, indicator) {
+    if (!bar || !indicator) {
+      return { moveTo: () => {}, snap: () => {} };
     }
 
-    function snapToActive(animate = false) {
-      const active = barEl.querySelector(".pill-item.is-active");
-      if (!active) return;
-      const { left, width } = getMetrics(active);
-      if (!animate) {
-        const prevTransition = indicatorEl.style.transition;
-        indicatorEl.style.transition = "none";
-        indicatorEl.style.transform = `translateX(${(left - 5).toFixed(1)}px)`;
-        indicatorEl.style.width = `${width.toFixed(1)}px`;
-        void indicatorEl.offsetWidth;
-        indicatorEl.style.transition = prevTransition;
-      } else {
-        indicatorEl.style.transform = `translateX(${(left - 5).toFixed(1)}px)`;
-        indicatorEl.style.width = `${width.toFixed(1)}px`;
-      }
-    }
+    let currentItem = bar.querySelector(".pill-item.is-active");
+    let stretchTimeout = null;
+    let rafId = null;
 
-    function selectItem(nextItem) {
-      const prevActive = barEl.querySelector(".pill-item.is-active");
-      if (!nextItem || prevActive === nextItem) {
-        snapToActive(true);
-        return;
-      }
-
-      clearTimeout(settleTimer);
-      cancelAnimationFrame(rafTrack);
-
-      const oldM = prevActive ? getMetrics(prevActive) : getMetrics(nextItem);
-      const preNewM = getMetrics(nextItem);
-
-      // Update active states (siblings shift smoothly while new label reveals)
-      barEl.querySelectorAll(".pill-item").forEach((btn) => {
-        const isTarget = btn === nextItem;
-        btn.classList.toggle("is-active", isTarget);
-        btn.setAttribute("aria-checked", String(isTarget));
-      });
-
-      // Phase 1: Stretch capsule across old -> new while sliding (Source 1 Name Pill)
-      const spanLeft = Math.min(oldM.left, preNewM.left);
-      const spanRight = Math.max(oldM.left + oldM.width, preNewM.left + preNewM.width);
-      const stretchedWidth = Math.max(spanRight - spanLeft, oldM.width + 18);
-
-      indicatorEl.classList.add("is-stretching");
-      indicatorEl.style.transform = `translateX(${(spanLeft - 5).toFixed(1)}px)`;
-      indicatorEl.style.width = `${stretchedWidth.toFixed(1)}px`;
-
-      // Phase 2: Contract and follow target as label finishes expanding
-      settleTimer = setTimeout(() => {
-        indicatorEl.classList.remove("is-stretching");
-        const startTrack = performance.now();
-        function track(now) {
-          snapToActive(true);
-          if (now - startTrack < 440) {
-            rafTrack = requestAnimationFrame(track);
-          }
-        }
-        rafTrack = requestAnimationFrame(track);
-      }, 135);
-    }
-
-    // Keep indicator perfectly aligned on resize or label width changes
-    if (typeof ResizeObserver !== "undefined") {
-      const ro = new ResizeObserver(() => snapToActive(false));
-      ro.observe(barEl);
-    }
-    window.addEventListener("resize", () => snapToActive(false));
-
-    return { selectItem, snapToActive };
-  }
-
-  const langPillCtrl = createNamePillController(langSwitcher, langPillIndicator);
-  const themePillCtrl = createNamePillController(themeSwitcher, themePillIndicator);
-
-  /* ========================================================================
-     Theme Switching (Name Pill + Source 4 Circular View Transition Wipe)
-     ======================================================================== */
-  function applyTheme(nextTheme, sourceEl, withTransition = true) {
-    currentTheme = nextTheme;
-    localStorage.setItem("lumen_theme", currentTheme);
-
-    const targetBtn = themeSwitcher.querySelector(`[data-theme-value="${currentTheme}"]`);
-    if (withTransition && targetBtn) {
-      themePillCtrl.selectItem(targetBtn);
-    } else if (targetBtn) {
-      themeSwitcher.querySelectorAll(".pill-item").forEach((b) => {
-        const active = b === targetBtn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-checked", String(active));
-      });
-      themePillCtrl.snapToActive(false);
-    }
-
-    const commit = () => {
-      document.documentElement.setAttribute("data-theme", currentTheme);
+    const getMetrics = (item) => {
+      if (!item) return null;
+      const barRect = bar.getBoundingClientRect();
+      const itemRect = item.getBoundingClientRect();
+      const left = itemRect.left - barRect.left;
+      return { left, width: itemRect.width };
     };
 
-    if (withTransition && typeof document.startViewTransition === "function" && sourceEl) {
-      const rect = sourceEl.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      document.documentElement.style.setProperty("--wipe-x", `${cx.toFixed(1)}px`);
-      document.documentElement.style.setProperty("--wipe-y", `${cy.toFixed(1)}px`);
-      document.startViewTransition(commit);
-    } else {
-      commit();
-    }
-  }
+    const applyInstant = (metrics) => {
+      if (!metrics) return;
+      indicator.classList.remove("is-stretching");
+      indicator.style.transform = `translateX(${metrics.left}px)`;
+      indicator.style.width = `${metrics.width}px`;
+    };
 
-  themeSwitcher.querySelectorAll(".pill-item").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const next = btn.dataset.themeValue;
-      if (next !== currentTheme) {
-        applyTheme(next, btn, true);
-      }
-    });
-  });
+    const snap = () => {
+      currentItem = bar.querySelector(".pill-item.is-active");
+      const m = getMetrics(currentItem);
+      if (m) applyInstant(m);
+    };
 
-  /* ========================================================================
-     Language Switching (EN / 繁體中文 / 日本語)
-     ======================================================================== */
-  function syncPasswordToggleLabels() {
-    document.querySelectorAll(".toggle-password").forEach((btn) => {
-      const target = document.getElementById(btn.dataset.target);
-      const revealed = target && target.type === "text";
-      btn.textContent = revealed ? t("hide") : t("show");
-    });
-  }
+    const moveTo = (targetItem, { animate = true } = {}) => {
+      if (!targetItem) return;
+      const prevItem = currentItem;
+      const prevMetrics = prevItem ? getMetrics(prevItem) : null;
 
-  function applyLanguage(lang, animate = true) {
-    if (!I18N[lang]) return;
-    currentLang = lang;
-    localStorage.setItem("lumen_lang", currentLang);
-    document.documentElement.lang = currentLang;
-    document.title = t("pageTitle");
-
-    // Standard text nodes
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      if (el._labelTimer) {
-        clearTimeout(el._labelTimer);
-        el._labelTimer = null;
-      }
-      el.classList.remove("is-exiting", "is-entering");
-      el.textContent = t(el.dataset.i18n);
-    });
-
-    // Placeholders
-    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-      el.placeholder = t(el.dataset.i18nPlaceholder);
-    });
-
-    // Masked headings (re-split for Source 9 masked rise)
-    document.querySelectorAll("[data-i18n-masked]").forEach((el) => {
-      splitMaskedHeading(el, t(el.dataset.i18nMasked));
-    });
-
-    syncPasswordToggleLabels();
-
-    // Update live password strength label if non-empty
-    const signupPass = document.getElementById("signupPassword");
-    if (signupPass && signupPass.value) {
-      updatePasswordStrength(signupPass.value);
-    }
-
-    // Update authenticated session heading if visible
-    if (currentUser) {
-      splitMaskedHeading(sessionName, t("sessionWelcome", currentUser.name));
-    }
-
-    // Update Language Name Pill indicator
-    const targetLangBtn = langSwitcher.querySelector(`[data-lang="${currentLang}"]`);
-    if (animate && targetLangBtn) {
-      langPillCtrl.selectItem(targetLangBtn);
-    } else if (targetLangBtn) {
-      langSwitcher.querySelectorAll(".pill-item").forEach((b) => {
-        const active = b === targetLangBtn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-checked", String(active));
+      bar.querySelectorAll(".pill-item").forEach((el) => {
+        const isTarget = el === targetItem;
+        el.classList.toggle("is-active", isTarget);
+        if (el.getAttribute("role") === "radio") {
+          el.setAttribute("aria-checked", isTarget ? "true" : "false");
+        }
       });
-      langPillCtrl.snapToActive(false);
+
+      currentItem = targetItem;
+
+      if (stretchTimeout) clearTimeout(stretchTimeout);
+      if (rafId) cancelAnimationFrame(rafId);
+
+      const measureAndMove = () => {
+        const nextMetrics = getMetrics(targetItem);
+        if (!nextMetrics) return;
+
+        if (!animate || !prevMetrics || prefersReducedMotion.matches || prevItem === targetItem) {
+          applyInstant(nextMetrics);
+          return;
+        }
+
+        // Elastic liquid stretch bridging previous & target positions
+        const minLeft = Math.min(prevMetrics.left, nextMetrics.left);
+        const maxRight = Math.max(
+          prevMetrics.left + prevMetrics.width,
+          nextMetrics.left + nextMetrics.width
+        );
+        const bridgeWidth = Math.max(nextMetrics.width, maxRight - minLeft);
+
+        indicator.classList.add("is-stretching");
+        indicator.style.transform = `translateX(${minLeft}px)`;
+        indicator.style.width = `${bridgeWidth}px`;
+
+        stretchTimeout = setTimeout(() => {
+          indicator.classList.remove("is-stretching");
+          const settled = getMetrics(currentItem);
+          if (settled) {
+            indicator.style.transform = `translateX(${settled.left}px)`;
+            indicator.style.width = `${settled.width}px`;
+          }
+        }, 125);
+      };
+
+      // Wait for CSS label expansion transition to compute target width accurately
+      rafId = requestAnimationFrame(() => {
+        measureAndMove();
+        // Final settle sync after label transition completes
+        setTimeout(() => {
+          if (currentItem === targetItem) {
+            const finalMetrics = getMetrics(targetItem);
+            if (finalMetrics) {
+              indicator.classList.remove("is-stretching");
+              indicator.style.transform = `translateX(${finalMetrics.left}px)`;
+              indicator.style.width = `${finalMetrics.width}px`;
+            }
+          }
+        }, 380);
+      });
+    };
+
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(() => snap());
+      ro.observe(bar);
+    }
+    window.addEventListener("resize", snap, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => snap());
     }
 
-    // Re-fit Theme Name Pill since Light/Dark label width changed
-    requestAnimationFrame(() => themePillCtrl.snapToActive(true));
-
-    if (animate) {
-      playPanelTextReveal(mode);
-      if (currentUser) {
-        sessionView.classList.remove("is-text-visible");
-        void sessionView.offsetWidth;
-        requestAnimationFrame(() => sessionView.classList.add("is-text-visible"));
-      }
-    }
+    return { moveTo, snap };
   }
 
-  langSwitcher.querySelectorAll(".pill-item").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const nextLang = btn.dataset.lang;
-      if (nextLang !== currentLang) {
-        applyLanguage(nextLang, true);
-      }
-    });
-  });
+  const navPill = createNamePillController(dom.navPillBar, dom.navPillIndicator);
+  const langPill = createNamePillController(dom.langSwitcher, dom.langPillIndicator);
+  const themePill = createNamePillController(dom.themeSwitcher, dom.themePillIndicator);
 
   /* ========================================================================
-     Login Text Masked-Rise & Stagger Transition (Source 9)
+     2. MASKED-RISE HEADINGS (Kinetic Word/Clause Reveal)
      ======================================================================== */
   function splitMaskedHeading(el, text) {
-    const content = text !== undefined ? text : el.textContent;
-    el.setAttribute("aria-label", content);
-    el.textContent = "";
+    const isCjk = /[\u3040-\u30ff\u3400-\u9fff]/.test(text);
+    const tokens = isCjk
+      ? text.match(/[^\s、。，・]+(?:[、。，・])?|\s+/g) || [text]
+      : text.split(/(\s+)/);
+
     const frag = document.createDocumentFragment();
-    [...content].forEach((ch, idx) => {
-      if (ch === " ") {
-        frag.appendChild(document.createTextNode(" "));
+    let wordIndex = 0;
+
+    tokens.forEach((token) => {
+      if (!token) return;
+      if (/^\s+$/.test(token)) {
+        frag.appendChild(document.createTextNode(token));
         return;
       }
-      const clip = document.createElement("span");
-      clip.className = "mask-char-clip";
-      clip.setAttribute("aria-hidden", "true");
-      const span = document.createElement("span");
-      span.className = "mask-char";
-      span.style.setProperty("--ci", String(idx));
-      span.textContent = ch;
-      clip.appendChild(span);
-      frag.appendChild(clip);
+
+      if (isCjk && token.length > 6) {
+        // Chunk longer CJK clauses into smooth 3–4 char kinetic bursts
+        const chunks = token.match(/.{1,4}/g) || [token];
+        chunks.forEach((chunk) => {
+          const clip = document.createElement("span");
+          clip.className = "mask-word-clip";
+          const word = document.createElement("span");
+          word.className = "mask-word";
+          word.style.setProperty("--wi", String(wordIndex++));
+          word.textContent = chunk;
+          clip.appendChild(word);
+          frag.appendChild(clip);
+        });
+      } else {
+        const clip = document.createElement("span");
+        clip.className = "mask-word-clip";
+        const word = document.createElement("span");
+        word.className = "mask-word";
+        word.style.setProperty("--wi", String(wordIndex++));
+        word.textContent = token;
+        clip.appendChild(word);
+        frag.appendChild(clip);
+      }
     });
+
+    el.textContent = "";
     el.appendChild(frag);
   }
 
-  function initMaskedAndStagger() {
-    document.querySelectorAll(".js-masked-text").forEach((el) => splitMaskedHeading(el));
-    [loginSlot, signupSlot, brandOverlayRight, brandOverlayLeft].forEach((container) => {
-      container.querySelectorAll(".js-stagger-item").forEach((el, idx) => {
-        el.style.setProperty("--si", String(idx));
-      });
-    });
-  }
+  function setupMaskedHeadingsObserver() {
+    const headings = document.querySelectorAll(".js-masked-heading");
+    if (!headings.length) return;
 
-  function playPanelTextReveal(currentMode) {
-    const activeContainers =
-      currentMode === "login"
-        ? [loginSlot, brandOverlayRight]
-        : [signupSlot, brandOverlayLeft];
-    const inactiveContainers =
-      currentMode === "login"
-        ? [signupSlot, brandOverlayLeft]
-        : [loginSlot, brandOverlayRight];
-
-    inactiveContainers.forEach((c) => c.classList.remove("is-text-visible"));
-    activeContainers.forEach((c) => c.classList.remove("is-text-visible"));
-
-    void authCard.offsetWidth;
-    requestAnimationFrame(() => {
-      activeContainers.forEach((c) => c.classList.add("is-text-visible"));
-    });
-  }
-
-  function setButtonLabel(btn, nextText, immediate = false) {
-    const textEl = btn.querySelector(".btn-label-text");
-    if (!textEl) {
-      btn.textContent = nextText;
+    if (prefersReducedMotion.matches || typeof IntersectionObserver === "undefined") {
+      headings.forEach((h) => h.classList.add("is-heading-visible"));
       return;
     }
 
-    // Cancel any in-flight label swap so fast responses never get overwritten by a stale timer
-    if (textEl._labelTimer) {
-      clearTimeout(textEl._labelTimer);
-      textEl._labelTimer = null;
-    }
-
-    if (immediate || textEl.textContent === nextText) {
-      textEl.textContent = nextText;
-      textEl.classList.remove("is-exiting", "is-entering");
-      return;
-    }
-
-    textEl.classList.add("is-exiting");
-    textEl._labelTimer = setTimeout(() => {
-      textEl._labelTimer = null;
-      textEl.textContent = nextText;
-      textEl.classList.remove("is-exiting");
-      textEl.classList.add("is-entering");
-      void textEl.offsetWidth;
-      textEl.classList.remove("is-entering");
-    }, 140);
-  }
-
-  /* ========================================================================
-     Selecting Textbox & Smooth Liquid Typing Motion
-     Uses damped rAF interpolation (clamped dt <= 0.033s) — zero keyframe stutter
-     ======================================================================== */
-  function syncFieldValue(field, input) {
-    field.classList.toggle("has-value", input.value.length > 0);
-  }
-
-  function initFieldAnimations() {
-    document.querySelectorAll(".field").forEach((field) => {
-      const input = field.querySelector("input");
-      const mirror = field.querySelector(".field-text-mirror");
-      if (!input) return;
-
-      let energy = 0;
-      let targetEnergy = 0;
-      let flowPos = 50;
-      let caretX = 18;
-      let targetCaretX = 18;
-      let rafId = null;
-      let lastTs = 0;
-      let decayTimer = null;
-      let prevDisplay = "";
-      let isComposing = false;
-
-      syncFieldValue(field, input);
-
-      function getDisplayChars() {
-        const val = input.value || "";
-        if (input.type === "password") {
-          return Array.from({ length: val.length }, () => "•");
-        }
-        return [...val];
-      }
-
-      function syncMirrorVisibility() {
-        if (!mirror) return;
-        const hasSelection =
-          document.activeElement === input &&
-          typeof input.selectionStart === "number" &&
-          typeof input.selectionEnd === "number" &&
-          input.selectionStart !== input.selectionEnd;
-        const shouldMirror = !isComposing && !hasSelection && input.value.length > 0;
-        field.classList.toggle("has-mirror", shouldMirror);
-      }
-
-      function syncMirrorScroll() {
-        if (mirror) {
-          mirror.scrollLeft = input.scrollLeft;
-        }
-      }
-
-      function renderTextMirror(animateAll = false) {
-        if (!mirror) return;
-        const chars = getDisplayChars();
-        const prevChars = [...prevDisplay];
-        const isPassDots = input.type === "password";
-
-        // Find common prefix and suffix to identify newly inserted characters cleanly
-        let prefix = 0;
-        while (
-          prefix < prevChars.length &&
-          prefix < chars.length &&
-          prevChars[prefix] === chars[prefix]
-        ) {
-          prefix++;
-        }
-
-        let suffix = 0;
-        while (
-          suffix < prevChars.length - prefix &&
-          suffix < chars.length - prefix &&
-          prevChars[prevChars.length - 1 - suffix] === chars[chars.length - 1 - suffix]
-        ) {
-          suffix++;
-        }
-
-        const insertStart = animateAll ? 0 : prefix;
-        const insertEnd = animateAll ? chars.length : chars.length - suffix;
-        const insertedCount = Math.max(0, insertEnd - insertStart);
-
-        const frag = document.createDocumentFragment();
-        chars.forEach((ch, idx) => {
-          const span = document.createElement("span");
-          const isNew = idx >= insertStart && idx < insertEnd;
-          span.className = "typed-char" + (isPassDots ? " is-dot" : "") + (isNew ? " is-new" : "");
-          if (isNew && insertedCount > 1) {
-            const staggerIdx = idx - insertStart;
-            span.style.setProperty("--cd", `${Math.min(staggerIdx * 16, 180)}ms`);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-heading-visible");
+            observer.unobserve(entry.target);
           }
-          span.textContent = ch;
-          frag.appendChild(span);
         });
-
-        mirror.textContent = "";
-        mirror.appendChild(frag);
-        prevDisplay = chars.join("");
-        syncMirrorVisibility();
-        syncMirrorScroll();
-      }
-
-      // Expose mirror refresh hook for password Show/Hide and form reset
-      field._refreshMirror = (animateAll = false) => {
-        renderTextMirror(animateAll);
-      };
-
-      function estimateCaretPercent() {
-        const len = input.value.length;
-        const pos = typeof input.selectionStart === "number" ? input.selectionStart : len;
-        return Math.min(84, 16 + pos * 2.6);
-      }
-
-      function tick(ts) {
-        const dt = lastTs ? Math.min(0.033, (ts - lastTs) / 1000) : 0.016;
-        lastTs = ts;
-
-        const riseRate = targetEnergy > energy ? 9.5 : 4.2;
-        energy += (targetEnergy - energy) * (1 - Math.exp(-riseRate * dt));
-        caretX += (targetCaretX - caretX) * (1 - Math.exp(-10 * dt));
-        flowPos = (flowPos + (24 + energy * 72) * dt) % 200;
-
-        field.style.setProperty("--type-energy", energy.toFixed(4));
-        field.style.setProperty("--caret-x", `${caretX.toFixed(1)}%`);
-        field.style.setProperty("--type-flow", `${(flowPos - 50).toFixed(1)}%`);
-
-        if (energy > 0.003 || targetEnergy > 0 || Math.abs(targetCaretX - caretX) > 0.2) {
-          rafId = requestAnimationFrame(tick);
-        } else {
-          energy = 0;
-          field.style.setProperty("--type-energy", "0");
-          rafId = null;
-          lastTs = 0;
-        }
-      }
-
-      function ensureTick() {
-        if (!rafId) {
-          lastTs = 0;
-          rafId = requestAnimationFrame(tick);
-        }
-      }
-
-      field.addEventListener("pointerdown", (e) => {
-        const rect = field.getBoundingClientRect();
-        field.style.setProperty("--rx", `${(e.clientX - rect.left).toFixed(1)}px`);
-        field.style.setProperty("--ry", `${(e.clientY - rect.top).toFixed(1)}px`);
-        field.classList.remove("is-rippling");
-        void field.offsetWidth;
-        field.classList.add("is-rippling");
-      });
-
-      input.addEventListener("compositionstart", () => {
-        isComposing = true;
-        syncMirrorVisibility();
-      });
-
-      input.addEventListener("compositionend", () => {
-        isComposing = false;
-        renderTextMirror(false);
-      });
-
-      input.addEventListener("focus", () => {
-        field.classList.add("is-focused");
-        targetCaretX = estimateCaretPercent();
-        targetEnergy = Math.max(targetEnergy, 0.28);
-        clearTimeout(decayTimer);
-        decayTimer = setTimeout(() => {
-          targetEnergy = 0;
-        }, 420);
-        syncMirrorVisibility();
-        ensureTick();
-      });
-
-      input.addEventListener("blur", () => {
-        field.classList.remove("is-focused");
-        clearTimeout(decayTimer);
-        targetEnergy = 0;
-        syncFieldValue(field, input);
-        syncMirrorVisibility();
-        ensureTick();
-      });
-
-      input.addEventListener("input", () => {
-        markInvalid(input, false);
-        syncFieldValue(field, input);
-        if (!isComposing) {
-          renderTextMirror(false);
-        }
-
-        targetEnergy = Math.min(1, Math.max(targetEnergy + 0.32, 0.65));
-        targetCaretX = estimateCaretPercent();
-
-        clearTimeout(decayTimer);
-        decayTimer = setTimeout(() => {
-          targetEnergy = 0;
-        }, 520);
-
-        ensureTick();
-      });
-
-      input.addEventListener("scroll", syncMirrorScroll);
-      input.addEventListener("select", syncMirrorVisibility);
-      input.addEventListener("mouseup", () => {
-        syncMirrorVisibility();
-        syncMirrorScroll();
-      });
-
-      input.addEventListener("keyup", () => {
-        if (document.activeElement === input) {
-          targetCaretX = estimateCaretPercent();
-          syncMirrorVisibility();
-          syncMirrorScroll();
-          ensureTick();
-        }
-      });
-
-      renderTextMirror(false);
-    });
-
-    const signupPass = document.getElementById("signupPassword");
-    if (signupPass && strengthMeter) {
-      signupPass.addEventListener("input", () => updatePasswordStrength(signupPass.value));
-    }
-  }
-
-  function updatePasswordStrength(val) {
-    if (!val) {
-      strengthMeter.classList.remove("is-active");
-      strengthFill.style.width = "0%";
-      strengthLabel.textContent = "";
-      return;
-    }
-    strengthMeter.classList.add("is-active");
-    let score = 0;
-    if (val.length >= 6) score++;
-    if (val.length >= 10) score++;
-    if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
-    if (/\d/.test(val) || /[^A-Za-z0-9]/.test(val)) score++;
-
-    const labels = t("strength");
-    const levels = [
-      { w: "25%", color: "#f87171", label: labels[0] },
-      { w: "50%", color: "#fbbf24", label: labels[1] },
-      { w: "78%", color: "#38bdf8", label: labels[2] },
-      { w: "100%", color: "#34d399", label: labels[3] },
-    ];
-    const lvl = levels[Math.max(0, Math.min(3, score - 1))];
-    strengthFill.style.width = lvl.w;
-    strengthFill.style.backgroundColor = lvl.color;
-    strengthLabel.textContent = lvl.label;
-    strengthLabel.style.color = lvl.color;
-  }
-
-  /* ========================================================================
-     Source 6 Liquid Wave Panel Switch (Per-Row Clamped Sine + Random Phase)
-     ======================================================================== */
-  const clamp01 = (v) => Math.max(0, Math.min(1, v));
-  const easeInOutCubic = (tVal) =>
-    tVal < 0.5 ? 4 * tVal * tVal * tVal : 1 - Math.pow(-2 * tVal + 2, 3) / 2;
-
-  function rowOffset(normY, phase) {
-    const shifted = normY * Math.PI + phase;
-    const raw = (Math.sin(shifted) + 1) * 0.5;
-    const centerArch = Math.sin(normY * Math.PI);
-    return clamp01(0.62 * centerArch + 0.38 * raw);
-  }
-
-  function buildWavePath(side, progress, phase) {
-    const restEdgeRight = SVG_W * 0.49;
-    const restEdgeLeft = SVG_W * 0.51;
-    const restBulge = 34;
-    const waveLead = 0.28;
-
-    const pts = [];
-    for (let i = 0; i <= ROWS; i++) {
-      const ny = i / ROWS;
-      const y = ny * SVG_H;
-      const offset = rowOffset(ny, phase);
-      const localP = clamp01(progress * (1 + waveLead) - (1 - offset) * waveLead);
-      const eased = easeInOutCubic(localP);
-      const dynamicBulge = restBulge * (1 - eased) + Math.sin(eased * Math.PI) * 95 * offset;
-
-      let x;
-      if (side === "right") {
-        const restX = restEdgeRight - Math.sin(ny * Math.PI) * restBulge;
-        x = restX * (1 - eased) - dynamicBulge * eased;
-        x = Math.max(-4, Math.min(SVG_W + 4, x));
-      } else {
-        const restX = restEdgeLeft + Math.sin(ny * Math.PI) * restBulge;
-        x = restX + (SVG_W - restX) * eased + dynamicBulge * eased;
-        x = Math.max(-4, Math.min(SVG_W + 4, x));
-      }
-      pts.push([x, y]);
-    }
-
-    if (side === "right") {
-      let d = `M ${SVG_W} 0 L ${pts[0][0].toFixed(1)} 0`;
-      for (let i = 1; i < pts.length; i++) {
-        d += ` L ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
-      }
-      d += ` L ${SVG_W} ${SVG_H} Z`;
-      return d;
-    } else {
-      let d = `M 0 0 L ${pts[0][0].toFixed(1)} 0`;
-      for (let i = 1; i < pts.length; i++) {
-        d += ` L ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
-      }
-      d += ` L 0 ${SVG_H} Z`;
-      return d;
-    }
-  }
-
-  function setRestingWave(currentMode) {
-    const side = currentMode === "login" ? "right" : "left";
-    wavePath.setAttribute("d", buildWavePath(side, 0, 0));
-    brandDecor.setAttribute("transform", side === "right" ? "translate(0 0)" : "translate(-460 0)");
-  }
-
-  function syncAria(currentMode) {
-    const isLogin = currentMode === "login";
-    loginSlot.setAttribute("aria-hidden", String(!isLogin));
-    signupSlot.setAttribute("aria-hidden", String(isLogin));
-    brandOverlayRight.setAttribute("aria-hidden", String(!isLogin));
-    brandOverlayLeft.setAttribute("aria-hidden", String(isLogin));
-  }
-
-  function switchMode() {
-    if (isAnimating) return;
-
-    const nextMode = mode === "login" ? "signup" : "login";
-
-    if (window.matchMedia("(max-width: 780px)").matches) {
-      mode = nextMode;
-      authCard.dataset.mode = mode;
-      syncAria(mode);
-      playPanelTextReveal(mode);
-      return;
-    }
-
-    isAnimating = true;
-    authCard.classList.add("is-waving");
-    [loginSlot, signupSlot, brandOverlayRight, brandOverlayLeft].forEach((c) =>
-      c.classList.remove("is-text-visible")
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
     );
 
-    const fromSide = mode === "login" ? "right" : "left";
-    const toSide = nextMode === "login" ? "right" : "left";
-
-    const expandPhase = (Math.random() - 0.5) * 1.1;
-    const retreatPhase = (Math.random() - 0.5) * 1.1;
-
-    const expandMs = 460;
-    const retreatMs = 480;
-    const totalMs = expandMs + retreatMs;
-    const startTime = performance.now();
-    let swapped = false;
-    let textRevealed = false;
-
-    function frame(now) {
-      const elapsed = now - startTime;
-
-      if (elapsed < expandMs) {
-        const p = clamp01(elapsed / expandMs);
-        wavePath.setAttribute("d", buildWavePath(fromSide, p, expandPhase));
-        const decorX = fromSide === "right" ? -230 * easeInOutCubic(p) : -460 + 230 * easeInOutCubic(p);
-        brandDecor.setAttribute("transform", `translate(${decorX.toFixed(1)} 0)`);
-        requestAnimationFrame(frame);
-        return;
-      }
-
-      if (!swapped) {
-        swapped = true;
-        mode = nextMode;
-        authCard.dataset.mode = mode;
-        syncAria(mode);
-      }
-
-      const retreatP = clamp01((elapsed - expandMs) / retreatMs);
-      const remainingCover = 1 - retreatP;
-      wavePath.setAttribute("d", buildWavePath(toSide, remainingCover, retreatPhase));
-      const decorX = toSide === "right" ? -230 * (1 - easeInOutCubic(retreatP)) : -230 - 230 * easeInOutCubic(retreatP);
-      brandDecor.setAttribute("transform", `translate(${decorX.toFixed(1)} 0)`);
-
-      if (!textRevealed && retreatP >= 0.45) {
-        textRevealed = true;
-        authCard.classList.remove("is-waving");
-        playPanelTextReveal(mode);
-      }
-
-      if (elapsed < totalMs) {
-        requestAnimationFrame(frame);
+    headings.forEach((h, idx) => {
+      if (idx === 0) {
+        requestAnimationFrame(() => h.classList.add("is-heading-visible"));
       } else {
-        setRestingWave(mode);
-        authCard.classList.remove("is-waving");
-        if (!textRevealed) playPanelTextReveal(mode);
-        isAnimating = false;
+        observer.observe(h);
       }
-    }
-
-    requestAnimationFrame(frame);
+    });
   }
 
   /* ========================================================================
-     Toasts, Session View, Forms & Modal
+     3. INTERNATIONALIZATION (EN / 繁體中文 / 日本語)
      ======================================================================== */
-  const MAX_TOASTS = 2;
+  function applyLanguage(lang, { animatePill = false } = {}) {
+    state.lang = I18N[lang] ? lang : "en";
+    document.documentElement.lang = state.lang;
+    document.title = t("pageTitle");
 
-  function dismissToast(toast, fast = false) {
-    if (!toast || toast.dataset.leaving === "true") return;
-    toast.dataset.leaving = "true";
-    clearTimeout(toast._dismissTimer);
-    clearTimeout(toast._removeTimer);
-    toast.classList.remove("is-visible");
-    if (fast) {
-      toast.classList.add("is-evicted");
-      toast._removeTimer = setTimeout(() => toast.remove(), 160);
+    try {
+      localStorage.setItem("lumen_site_lang", state.lang);
+    } catch {
+      // ignore storage failures in private/file contexts
+    }
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key) el.textContent = t(key);
+    });
+
+    document.querySelectorAll("[data-i18n-masked]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-masked");
+      if (!key) return;
+      const alreadyVisible = el.classList.contains("is-heading-visible");
+      splitMaskedHeading(el, t(key));
+      if (alreadyVisible) {
+        el.classList.add("is-heading-visible");
+      }
+    });
+
+    // Re-sync dynamic preview labels for current lock state
+    updatePreviewLabels();
+
+    // Update language Name Pill
+    if (dom.langSwitcher) {
+      const targetBtn = dom.langSwitcher.querySelector(`.pill-item[data-lang="${state.lang}"]`);
+      if (targetBtn) langPill.moveTo(targetBtn, { animate: animatePill });
+    }
+
+    // Re-measure nav & theme pills because localized label widths change
+    requestAnimationFrame(() => {
+      navPill.snap();
+      themePill.snap();
+    });
+  }
+
+  /* ========================================================================
+     4. LIGHT / DARK THEME WITH CIRCULAR VIEW TRANSITION WIPE
+     ======================================================================== */
+  function applyTheme(nextTheme, triggerEvent = null) {
+    const resolved = nextTheme === "light" ? "light" : "dark";
+    const changed = resolved !== state.theme;
+    state.theme = resolved;
+
+    const commitTheme = () => {
+      document.documentElement.setAttribute("data-theme", resolved);
+      try {
+        localStorage.setItem("lumen_theme", resolved);
+      } catch {
+        // ignore storage errors
+      }
+      if (dom.themeSwitcher) {
+        const btn = dom.themeSwitcher.querySelector(
+          `.pill-item[data-theme-value="${resolved}"]`
+        );
+        if (btn) themePill.moveTo(btn, { animate: changed });
+      }
+    };
+
+    if (
+      changed &&
+      typeof document.startViewTransition === "function" &&
+      !prefersReducedMotion.matches
+    ) {
+      let x = window.innerWidth * 0.85;
+      let y = 36;
+      if (triggerEvent && typeof triggerEvent.clientX === "number" && triggerEvent.clientX > 0) {
+        x = triggerEvent.clientX;
+        y = triggerEvent.clientY;
+      } else if (triggerEvent && triggerEvent.currentTarget) {
+        const r = triggerEvent.currentTarget.getBoundingClientRect();
+        x = r.left + r.width / 2;
+        y = r.top + r.height / 2;
+      }
+      document.documentElement.style.setProperty("--wipe-x", `${x}px`);
+      document.documentElement.style.setProperty("--wipe-y", `${y}px`);
+      document.startViewTransition(commitTheme);
     } else {
-      toast._removeTimer = setTimeout(() => toast.remove(), 260);
+      commitTheme();
     }
   }
 
-  function showToast(message, type = "success") {
-    // Immediately purge any already-leaving toasts so no more than 2 ever appear
-    toastStack.querySelectorAll('.toast[data-leaving="true"]').forEach((el) => {
-      clearTimeout(el._removeTimer);
-      el.remove();
+  /* ========================================================================
+     5. INTERACTIVE HERO PREVIEW (Lock / Unlock + Live Auto-Lock Countdown)
+     ======================================================================== */
+  function updatePreviewLabels() {
+    if (!dom.previewStatusPill || !dom.previewToggleBtn) return;
+    if (state.previewLocked) {
+      dom.previewStatusPill.textContent = t("previewLocked");
+      dom.previewStatusPill.classList.remove("is-unlocked");
+      dom.previewToggleBtn.textContent = t("previewTryUnlock");
+    } else {
+      dom.previewStatusPill.textContent = t("previewUnlocked");
+      dom.previewStatusPill.classList.add("is-unlocked");
+      dom.previewToggleBtn.textContent = t("previewTryLock");
+    }
+  }
+
+  function renderPreviewCountdown() {
+    const total = 30;
+    const sec = Math.max(0, state.previewSeconds);
+    const pct = Math.max(0, Math.min(100, (sec / total) * 100));
+    if (dom.previewBadge) dom.previewBadge.textContent = `${sec}s`;
+    if (dom.previewClock) dom.previewClock.textContent = `00:${String(sec).padStart(2, "0")}`;
+    if (dom.previewBarFill) dom.previewBarFill.style.width = `${pct}%`;
+  }
+
+  function stopPreviewTimer() {
+    if (state.previewTimerId) {
+      clearInterval(state.previewTimerId);
+      state.previewTimerId = null;
+    }
+  }
+
+  function setPreviewLocked(locked) {
+    state.previewLocked = Boolean(locked);
+    if (dom.previewBody) {
+      dom.previewBody.setAttribute("data-state", state.previewLocked ? "locked" : "unlocked");
+      const lockedSplit = dom.previewBody.querySelector(".preview-split--locked");
+      const unlockedSplit = dom.previewBody.querySelector(".preview-split--unlocked");
+      if (lockedSplit) lockedSplit.setAttribute("aria-hidden", state.previewLocked ? "false" : "true");
+      if (unlockedSplit) unlockedSplit.setAttribute("aria-hidden", state.previewLocked ? "true" : "false");
+    }
+
+    updatePreviewLabels();
+    stopPreviewTimer();
+
+    if (!state.previewLocked) {
+      state.previewSeconds = 30;
+      renderPreviewCountdown();
+      state.previewTimerId = setInterval(() => {
+        state.previewSeconds -= 1;
+        renderPreviewCountdown();
+        if (state.previewSeconds <= 0) {
+          // Auto-relock to demonstrate the inactivity countdown end
+          setPreviewLocked(true);
+        }
+      }, 1000);
+    }
+  }
+
+  /* ========================================================================
+     6. SCROLL CHOREOGRAPHY: SPY, STICKY STORYTELLING & FALLBACKS
+     ======================================================================== */
+  function setupScrollSpy() {
+    if (!dom.navPillBar) return;
+    const sectionIds = ["hero", "features", "security", "setup"];
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (!sections.length) return;
+
+    const activateNav = (id) => {
+      if (state.activeSection === id) return;
+      state.activeSection = id;
+      const link = dom.navPillBar.querySelector(`.pill-item[data-section="${id}"]`);
+      if (link) navPill.moveTo(link, { animate: true });
+    };
+
+    // Clicking nav links updates indicator right away
+    dom.navPillBar.querySelectorAll(".pill-item[data-section]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const sec = link.getAttribute("data-section");
+        if (sec) activateNav(sec);
+      });
     });
 
-    // If 2 active messages are already shown, dismiss the oldest as the new one appears
-    const activeToasts = Array.from(toastStack.querySelectorAll('.toast:not([data-leaving="true"])'));
-    while (activeToasts.length >= MAX_TOASTS) {
-      const oldest = activeToasts.shift();
-      dismissToast(oldest, true);
+    if (typeof IntersectionObserver !== "undefined") {
+      const ratios = new Map();
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+          });
+          let bestId = state.activeSection;
+          let bestScore = 0;
+          ratios.forEach((ratio, id) => {
+            if (ratio > bestScore) {
+              bestScore = ratio;
+              bestId = id;
+            }
+          });
+          if (bestScore > 0) activateNav(bestId);
+        },
+        {
+          rootMargin: "-20% 0px -48% 0px",
+          threshold: [0, 0.15, 0.35, 0.6, 0.9],
+        }
+      );
+
+      sections.forEach((sec) => spyObserver.observe(sec));
+    }
+  }
+
+  function setupStickyStorytelling() {
+    if (!dom.storyVault) return;
+    const steps = Array.from(document.querySelectorAll(".story-step[data-story-step]"));
+    const layers = Array.from(dom.storyVault.querySelectorAll(".vault-layer[data-layer-idx]"));
+    if (!steps.length || !layers.length) return;
+
+    const setActiveLayer = (idx) => {
+      const clamped = Math.max(0, Math.min(layers.length - 1, idx));
+      if (state.activeStoryLayer === clamped) return;
+      state.activeStoryLayer = clamped;
+      dom.storyVault.setAttribute("data-active-layer", String(clamped));
+
+      layers.forEach((layer) => {
+        const layerIdx = Number(layer.getAttribute("data-layer-idx"));
+        layer.classList.toggle("is-active", layerIdx === clamped);
+      });
+
+      steps.forEach((step) => {
+        const stepIdx = Number(step.getAttribute("data-story-step"));
+        step.classList.toggle("is-active", stepIdx === clamped);
+      });
+    };
+
+    // Allow clicking or pressing Enter/Space on any vault layer to jump to its story chapter
+    layers.forEach((layer) => {
+      layer.style.cursor = "pointer";
+      layer.setAttribute("role", "button");
+      layer.setAttribute("tabindex", "0");
+      const jumpToLayer = () => {
+        const idx = Number(layer.getAttribute("data-layer-idx"));
+        setActiveLayer(idx);
+        const targetStep = steps[idx];
+        if (targetStep) {
+          targetStep.scrollIntoView({
+            behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+            block: "center",
+          });
+        }
+      };
+      layer.addEventListener("click", jumpToLayer);
+      layer.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          jumpToLayer();
+        }
+      });
+    });
+
+    if (typeof IntersectionObserver !== "undefined") {
+      const storyObserver = new IntersectionObserver(
+        (entries) => {
+          let bestEntry = null;
+          entries.forEach((entry) => {
+            if (
+              entry.isIntersecting &&
+              (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio)
+            ) {
+              bestEntry = entry;
+            }
+          });
+          if (bestEntry) {
+            const idx = Number(bestEntry.target.getAttribute("data-story-step"));
+            if (!Number.isNaN(idx)) setActiveLayer(idx);
+          }
+        },
+        {
+          rootMargin: "-32% 0px -36% 0px",
+          threshold: [0.15, 0.4, 0.7],
+        }
+      );
+
+      steps.forEach((step) => storyObserver.observe(step));
+    }
+  }
+
+  function setupScrollFallbacks() {
+    const supportsScrollTimeline =
+      typeof CSS !== "undefined" &&
+      typeof CSS.supports === "function" &&
+      CSS.supports("animation-timeline", "scroll()");
+    const supportsViewTimeline =
+      typeof CSS !== "undefined" &&
+      typeof CSS.supports === "function" &&
+      CSS.supports("animation-timeline", "view()");
+
+    if (!supportsScrollTimeline || !supportsViewTimeline) {
+      let ticking = false;
+      const updateScrollVars = () => {
+        ticking = false;
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        if (!supportsScrollTimeline && dom.scrollProgress) {
+          const p = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+          dom.scrollProgress.style.setProperty("--scroll-p", p.toFixed(4));
+        }
+        if (!supportsViewTimeline && dom.setupTimeline && dom.timelineRailFill) {
+          const rect = dom.setupTimeline.getBoundingClientRect();
+          const vh = window.innerHeight || 1;
+          const progress = (vh * 0.75 - rect.top) / Math.max(1, rect.height);
+          const clamped = Math.max(0, Math.min(1, progress));
+          dom.timelineRailFill.style.setProperty("--timeline-p", clamped.toFixed(4));
+        }
+      };
+
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScrollVars);
+        }
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      updateScrollVars();
+    }
+
+    if (!supportsViewTimeline) {
+      const revealItems = document.querySelectorAll(".reveal-item");
+      if (prefersReducedMotion.matches || typeof IntersectionObserver === "undefined") {
+        revealItems.forEach((el) => el.classList.add("is-revealed"));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
+        );
+        revealItems.forEach((el) => revealObserver.observe(el));
+      }
+    }
+  }
+
+  /* ========================================================================
+     7. GLASS LENS CURSOR GLOW
+     ======================================================================== */
+  function setupGlassLensHover() {
+    if (prefersReducedMotion.matches) return;
+    const cards = document.querySelectorAll(".glass-lens-card");
+    cards.forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+        const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+        card.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        card.style.setProperty("--my", `${y.toFixed(1)}%`);
+      });
+    });
+  }
+
+  /* ========================================================================
+     8. TOAST NOTIFICATIONS & COPY BUTTONS
+     ======================================================================== */
+  function showToast(message) {
+    if (!dom.toastStack) return;
+
+    // Keep at most 2 visible toasts at once
+    while (dom.toastStack.children.length >= 2) {
+      dom.toastStack.firstElementChild.remove();
     }
 
     const toast = document.createElement("div");
-    toast.className = `toast ${type === "error" ? "toast--error" : ""}`;
-    toast.innerHTML = `<span class="toast-dot"></span><span></span>`;
-    toast.querySelector("span:last-child").textContent = message;
-    toastStack.appendChild(toast);
+    toast.className = "toast";
+    toast.textContent = message;
+    dom.toastStack.appendChild(toast);
 
     requestAnimationFrame(() => toast.classList.add("is-visible"));
 
-    toast._dismissTimer = setTimeout(() => {
-      dismissToast(toast, false);
-    }, 3200);
+    setTimeout(() => {
+      toast.classList.remove("is-visible");
+      setTimeout(() => toast.remove(), 260);
+    }, 2200);
   }
 
-  function showSession(user) {
-    currentUser = user;
-    const initial = (user.name || user.email || "U").trim().charAt(0).toUpperCase();
-    sessionAvatar.textContent = initial;
-    splitMaskedHeading(sessionName, t("sessionWelcome", user.name));
-    sessionEmail.textContent = user.email;
-    sessionView.classList.remove("is-text-visible");
-    sessionView.classList.add("is-visible");
-    sessionView.setAttribute("aria-hidden", "false");
-    void sessionView.offsetWidth;
-    requestAnimationFrame(() => sessionView.classList.add("is-text-visible"));
-  }
-
-  function hideSession() {
-    currentUser = null;
-    sessionView.classList.remove("is-visible", "is-text-visible");
-    sessionView.setAttribute("aria-hidden", "true");
-    const loginBtn = document.getElementById("loginSubmit");
-    const signupBtn = document.getElementById("signupSubmit");
-    if (loginBtn) {
-      loginBtn.disabled = false;
-      setButtonLabel(loginBtn, t("signInBtn"), true);
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
     }
-    if (signupBtn) {
-      signupBtn.disabled = false;
-      setButtonLabel(signupBtn, t("createAccountBtn"), true);
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } finally {
+      ta.remove();
     }
-    playPanelTextReveal(mode);
+    return ok;
   }
 
-  function markInvalid(input, bad) {
-    input.classList.toggle("is-invalid", bad);
-  }
-
-  document.querySelectorAll(".js-switch-mode").forEach((btn) => {
-    btn.addEventListener("click", switchMode);
-  });
-
-  // Password text Show/Hide toggles (Source 6) with smooth wave text reveal
-  document.querySelectorAll(".toggle-password").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = document.getElementById(btn.dataset.target);
-      const revealing = target.type === "password";
-      target.type = revealing ? "text" : "password";
-      btn.textContent = revealing ? t("hide") : t("show");
-      btn.setAttribute("aria-pressed", String(revealing));
-      const field = target.closest(".field");
-      if (field && field._refreshMirror) {
-        field._refreshMirror(true);
-      }
-    });
-  });
-
-  // Animated Demo Autofill
-  let demoTypingToken = 0;
-  function typeIntoInput(input, text, token, speedMs = 28) {
-    return new Promise((resolve) => {
-      input.value = "";
-      input.focus();
-      let i = 0;
-      function step() {
-        if (token !== demoTypingToken) return resolve(false);
-        if (i < text.length) {
-          input.value += text[i++];
-          input.dispatchEvent(new Event("input", { bubbles: true }));
-          setTimeout(step, speedMs);
-        } else {
-          input.blur();
-          resolve(true);
+  function setupCopyButtons() {
+    document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy") || "";
+        try {
+          const ok = await copyText(text);
+          if (!ok) throw new Error("Copy failed");
+          btn.textContent = t("copiedBtn");
+          showToast(t("copiedToast"));
+          setTimeout(() => {
+            btn.textContent = t("copyBtn");
+          }, 1500);
+        } catch {
+          showToast(t("copyFailedToast"));
         }
-      }
-      step();
+      });
     });
   }
-
-  fillDemoBtn.addEventListener("click", async () => {
-    const token = ++demoTypingToken;
-    const emailInput = document.getElementById("loginEmail");
-    const passInput = document.getElementById("loginPassword");
-    const ok = await typeIntoInput(emailInput, "demo@lumen.io", token, 36);
-    if (!ok) return;
-    const ok2 = await typeIntoInput(passInput, "demo1234", token, 40);
-    if (!ok2) return;
-    showToast(t("toastDemoFilled"));
-  });
-
-  // Login submit
-  loginForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const emailEl = document.getElementById("loginEmail");
-    const passEl = document.getElementById("loginPassword");
-    const submitBtn = document.getElementById("loginSubmit");
-
-    const email = emailEl.value.trim();
-    const password = passEl.value;
-
-    markInvalid(emailEl, !email);
-    markInvalid(passEl, !password);
-    if (!email || !password) {
-      showToast(t("toastMissingLogin"), "error");
-      return;
-    }
-
-    submitBtn.disabled = true;
-    setButtonLabel(submitBtn, t("signingInBtn"));
-
-    try {
-      const res = await fetch("/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        showToast(data.error || t("toastSignInFailed"), "error");
-        return;
-      }
-      showToast(t("toastSignedIn", data.user.name));
-      showSession(data.user);
-    } catch {
-      showToast(t("toastNetworkErr"), "error");
-    } finally {
-      submitBtn.disabled = false;
-      setButtonLabel(submitBtn, t("signInBtn"));
-    }
-  });
-
-  // Signup submit
-  signupForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const nameEl = document.getElementById("signupName");
-    const emailEl = document.getElementById("signupEmail");
-    const passEl = document.getElementById("signupPassword");
-    const confirmEl = document.getElementById("signupConfirm");
-    const submitBtn = document.getElementById("signupSubmit");
-
-    const name = nameEl.value.trim();
-    const email = emailEl.value.trim();
-    const password = passEl.value;
-    const confirm = confirmEl.value;
-
-    markInvalid(nameEl, !name);
-    markInvalid(emailEl, !email || !email.includes("@"));
-    markInvalid(passEl, password.length < 6);
-    markInvalid(confirmEl, password !== confirm || !confirm);
-
-    if (!name || !email || !email.includes("@")) {
-      showToast(t("toastInvalidSignup"), "error");
-      return;
-    }
-    if (password.length < 6) {
-      showToast(t("toastShortPass"), "error");
-      return;
-    }
-    if (password !== confirm) {
-      showToast(t("toastMismatchPass"), "error");
-      return;
-    }
-
-    submitBtn.disabled = true;
-    setButtonLabel(submitBtn, t("creatingAccountBtn"));
-
-    try {
-      const res = await fetch("/api/signup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        showToast(data.error || t("toastCreateFailed"), "error");
-        return;
-      }
-      signupForm.reset();
-      signupForm.querySelectorAll(".field").forEach((f) => {
-        f.classList.remove("has-value");
-        if (f._refreshMirror) f._refreshMirror(false);
-      });
-      updatePasswordStrength("");
-      showToast(t("toastCreated"));
-      showSession(data.user);
-    } catch {
-      showToast(t("toastNetworkErr"), "error");
-    } finally {
-      submitBtn.disabled = false;
-      setButtonLabel(submitBtn, t("createAccountBtn"));
-    }
-  });
-
-  // Logout
-  logoutBtn.addEventListener("click", async () => {
-    disarmDeleteBtn();
-    try {
-      await fetch("/api/logout", { method: "POST" });
-    } finally {
-      hideSession();
-      showToast(t("toastSignedOut"));
-    }
-  });
-
-  // Two-click liquid Delete Account button (no ugly browser alert dialog)
-  let deleteArmed = false;
-  let deleteArmTimer = null;
-
-  function disarmDeleteBtn() {
-    deleteArmed = false;
-    clearTimeout(deleteArmTimer);
-    if (deleteAccountBtn) {
-      deleteAccountBtn.classList.remove("is-armed");
-      deleteAccountBtn.textContent = t("deleteAccountBtn");
-    }
-  }
-
-  if (deleteAccountBtn) {
-    deleteAccountBtn.addEventListener("click", async () => {
-      if (!deleteArmed) {
-        deleteArmed = true;
-        deleteAccountBtn.classList.add("is-armed");
-        deleteAccountBtn.textContent = t("confirmDeleteBtn");
-        clearTimeout(deleteArmTimer);
-        deleteArmTimer = setTimeout(disarmDeleteBtn, 4000);
-        return;
-      }
-
-      disarmDeleteBtn();
-      deleteAccountBtn.disabled = true;
-      try {
-        const res = await fetch("/api/delete-account", { method: "POST" });
-        const data = await res.json();
-        if (!res.ok) {
-          showToast(data.error || t("toastDeleteFailed"), "error");
-          return;
-        }
-        hideSession();
-        showToast(t("toastAccountDeleted"));
-      } catch {
-        showToast(t("toastNetworkErr"), "error");
-      } finally {
-        deleteAccountBtn.disabled = false;
-      }
-    });
-  }
-
-  // Forgot Password Modal
-  function openForgotModal() {
-    forgotModal.classList.add("is-open");
-    forgotModal.setAttribute("aria-hidden", "false");
-    setTimeout(() => document.getElementById("forgotEmail").focus(), 60);
-  }
-
-  function closeForgotModal() {
-    forgotModal.classList.remove("is-open");
-    forgotModal.setAttribute("aria-hidden", "true");
-  }
-
-  openForgotBtn.addEventListener("click", openForgotModal);
-  closeForgotBtn.addEventListener("click", closeForgotModal);
-  forgotModal.addEventListener("click", (e) => {
-    if (e.target === forgotModal) closeForgotModal();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && forgotModal.classList.contains("is-open")) {
-      closeForgotModal();
-    }
-  });
-
-  forgotForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const emailEl = document.getElementById("forgotEmail");
-    const email = emailEl.value.trim();
-    markInvalid(emailEl, !email || !email.includes("@"));
-    if (!email || !email.includes("@")) {
-      showToast(t("toastInvalidEmail"), "error");
-      return;
-    }
-
-    try {
-      const res = await fetch("/api/forgot-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      await res.json();
-      closeForgotModal();
-      forgotForm.reset();
-      forgotForm.querySelectorAll(".field").forEach((f) => {
-        f.classList.remove("has-value");
-        if (f._refreshMirror) f._refreshMirror(false);
-      });
-      showToast(t("toastResetSent"));
-    } catch {
-      showToast(t("toastNetworkErr"), "error");
-    }
-  });
 
   /* ========================================================================
-     Bootstrap
+     9. INITIALIZATION
      ======================================================================== */
-  initMaskedAndStagger();
-  initFieldAnimations();
-  applyTheme(currentTheme, null, false);
-  applyLanguage(currentLang, false);
-  setRestingWave(mode);
-  syncAria(mode);
-  playPanelTextReveal(mode);
+  function init() {
+    // Load saved theme or honor OS preference
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem("lumen_theme");
+    } catch {
+      savedTheme = null;
+    }
+    const initialTheme =
+      savedTheme === "light" || savedTheme === "dark"
+        ? savedTheme
+        : window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
 
-  // Snap Name Pill indicators after layout & fonts settle
-  requestAnimationFrame(() => {
-    langPillCtrl.snapToActive(false);
-    themePillCtrl.snapToActive(false);
-  });
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => {
-      langPillCtrl.snapToActive(false);
-      themePillCtrl.snapToActive(false);
+    // Load saved language
+    let savedLang = null;
+    try {
+      savedLang = localStorage.getItem("lumen_site_lang");
+    } catch {
+      savedLang = null;
+    }
+    const initialLang = savedLang && I18N[savedLang] ? savedLang : "en";
+
+    applyTheme(initialTheme);
+    applyLanguage(initialLang, { animatePill: false });
+
+    // Language switcher events
+    if (dom.langSwitcher) {
+      dom.langSwitcher.querySelectorAll(".pill-item[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.getAttribute("data-lang");
+          if (lang) applyLanguage(lang, { animatePill: true });
+        });
+      });
+    }
+
+    // Theme switcher events
+    if (dom.themeSwitcher) {
+      dom.themeSwitcher.querySelectorAll(".pill-item[data-theme-value]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const themeVal = btn.getAttribute("data-theme-value");
+          if (themeVal) applyTheme(themeVal, e);
+        });
+      });
+    }
+
+    // Interactive Hero Preview events
+    if (dom.previewToggleBtn) {
+      dom.previewToggleBtn.addEventListener("click", () => {
+        setPreviewLocked(!state.previewLocked);
+      });
+    }
+    const mockSignInBtn = dom.heroPreviewCard?.querySelector(".mock-btn");
+    if (mockSignInBtn) {
+      mockSignInBtn.style.cursor = "pointer";
+      mockSignInBtn.setAttribute("role", "button");
+      mockSignInBtn.setAttribute("tabindex", "0");
+      mockSignInBtn.addEventListener("click", () => setPreviewLocked(false));
+      mockSignInBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setPreviewLocked(false);
+        }
+      });
+    }
+    setPreviewLocked(true);
+
+    // Initialize motion, observers, hover glass lens, and copy buttons
+    setupMaskedHeadingsObserver();
+    setupScrollSpy();
+    setupStickyStorytelling();
+    setupScrollFallbacks();
+    setupGlassLensHover();
+    setupCopyButtons();
+
+    // Final snap of all three Name Pills once layout settles
+    requestAnimationFrame(() => {
+      navPill.snap();
+      langPill.snap();
+      themePill.snap();
     });
   }
 
-  fetch("/api/me")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      if (data && data.user) showSession(data.user);
-    })
-    .catch(() => {});
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

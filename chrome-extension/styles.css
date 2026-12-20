@@ -1619,12 +1619,319 @@ html[data-theme="light"] .btn-danger-ghost {
   max-width: 420px;
   border-radius: 26px;
   padding: 32px;
-  transform: translateY(10px) scale(0.98);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(14px) scale(0.95);
+  transition: transform 0.36s cubic-bezier(0.34, 1.38, 0.64, 1);
 }
 
 .modal-backdrop.is-open .modal-card {
   transform: translateY(0) scale(1);
+}
+
+.brand-panel-actions--stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-panel-actions--stack .btn {
+  min-width: 204px;
+}
+
+/* Liquid Glass Security Settings Modal */
+.settings-modal-card {
+  max-width: 456px;
+  padding: 28px 28px 26px;
+}
+
+.settings-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.settings-modal-header h3 {
+  margin: 0;
+}
+
+.settings-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--session-pill-bg);
+  border: 1px solid rgba(129, 140, 248, 0.32);
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Concentric Liquid Glass Setting Tiles (26px modal -> 18px inner tile) */
+.setting-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  box-shadow: inset 0 1px 0 var(--field-inner-top);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.setting-tile--column {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.setting-tile-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.setting-tile-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.setting-tile-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* Tactile Liquid Glass Spring Switch */
+.lg-switch {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--field-border);
+  background: rgba(148, 163, 184, 0.22);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition:
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.lg-switch.is-on {
+  background: linear-gradient(135deg, var(--accent-strong), var(--accent-cyan));
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 6px 18px -6px rgba(99, 102, 241, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.lg-switch-thumb {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff, #e2e8f0);
+  box-shadow:
+    0 3px 8px rgba(15, 23, 42, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transform: translateX(0);
+  transition: transform 0.38s cubic-bezier(0.34, 1.42, 0.64, 1);
+}
+
+.lg-switch.is-on .lg-switch-thumb {
+  transform: translateX(22px);
+}
+
+.lg-switch:active .lg-switch-thumb {
+  transform: translateX(0) scale(1.12, 0.92);
+}
+
+.lg-switch.is-on:active .lg-switch-thumb {
+  transform: translateX(22px) scale(1.12, 0.92);
+}
+
+.lg-switch:focus-visible,
+.idle-preset-btn:focus-visible,
+.idle-custom-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Inactivity Timer Liquid Glass Preset Pills */
+.idle-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.idle-preset-btn {
+  height: 34px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--field-border);
+  background: var(--btn-ghost-bg);
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 var(--field-inner-top);
+  transition:
+    transform 0.34s cubic-bezier(0.34, 1.42, 0.64, 1),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+.idle-preset-btn:hover:not(.is-active) {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.idle-preset-btn.is-active {
+  background: linear-gradient(135deg, var(--accent-strong), var(--accent-cyan));
+  border-color: rgba(255, 255, 255, 0.44);
+  color: #ffffff;
+  box-shadow:
+    0 8px 18px -8px rgba(79, 70, 229, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transform: translateY(-1px) scale(1.03);
+}
+
+.idle-preset-btn:active {
+  transform: scale(0.95);
+  transition-duration: 0.1s;
+}
+
+.idle-custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.idle-custom-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.idle-custom-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--field-bg-focus);
+  border: 1px solid var(--field-border);
+  box-shadow: inset 0 1px 0 var(--field-inner-top);
+}
+
+.idle-custom-input {
+  width: 68px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.idle-custom-input:focus {
+  outline: none;
+}
+
+.idle-custom-unit {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.setting-idle-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--accent);
+}
+
+/* Taskbar Close Warning Messagebox (Liquid Glass + Tactile Spring) */
+.naughty-modal-card {
+  max-width: 360px;
+  text-align: center;
+  padding: 28px 28px 24px;
+  border-color: rgba(251, 191, 36, 0.45);
+  box-shadow:
+    0 28px 70px -20px rgba(0, 0, 0, 0.72),
+    0 0 36px -12px rgba(245, 158, 11, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.naughty-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #fbbf24;
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.24), rgba(239, 68, 68, 0.14));
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  box-shadow:
+    0 12px 24px -10px rgba(245, 158, 11, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.naughty-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.naughty-desc {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+html[data-theme="light"] .naughty-modal-card {
+  border-color: rgba(217, 119, 6, 0.38);
+  box-shadow:
+    0 24px 60px -22px rgba(15, 23, 42, 0.24),
+    0 0 30px -10px rgba(245, 158, 11, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="light"] .naughty-icon {
+  color: #d97706;
+  background: linear-gradient(145deg, rgba(254, 243, 199, 0.92), rgba(253, 230, 138, 0.65));
+  border-color: rgba(217, 119, 6, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-card,
+  .lg-switch-thumb,
+  .idle-preset-btn {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .modal-card h3 {
