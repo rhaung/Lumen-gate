@@ -44,6 +44,8 @@ ALLOWED_STATIC = {
     "/index.html",
     "/styles.css",
     "/app.js",
+    "/robots.txt",
+    "/sitemap.xml",
     "/demo",
     "/demo/",
     "/demo/index.html",
