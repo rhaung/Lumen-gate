@@ -371,6 +371,7 @@
     top: 14px;
     z-index: 50;
     padding-inline: clamp(0.75rem, 3vw, 2rem);
+    transform: translateZ(0);
   }
 
   .nav-shell {
@@ -421,6 +422,7 @@
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-highlight);
     overflow: hidden;
+    contain: layout style;
   }
 
   .name-pill-indicator {
@@ -435,15 +437,16 @@
     box-shadow: var(--pill-indicator-glow);
     pointer-events: none;
     z-index: 1;
+    will-change: transform, width;
     transition:
-      transform 0.44s cubic-bezier(0.22, 1.12, 0.36, 1),
-      width 0.44s cubic-bezier(0.22, 1.12, 0.36, 1);
+      transform 0.28s cubic-bezier(0.22, 1.08, 0.36, 1),
+      width 0.28s cubic-bezier(0.22, 1.08, 0.36, 1);
   }
 
   .name-pill-indicator.is-stretching {
     transition:
-      transform 0.16s cubic-bezier(0.4, 0, 0.2, 1),
-      width 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+      transform 0.1s cubic-bezier(0.4, 0, 0.2, 1),
+      width 0.1s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .pill-item {
@@ -464,9 +467,9 @@
     cursor: pointer;
     white-space: nowrap;
     transition:
-      color 0.24s var(--ease-effects),
-      padding 0.38s var(--spring-smooth),
-      gap 0.38s var(--spring-smooth);
+      color 0.18s var(--ease-effects),
+      padding 0.24s var(--spring-smooth),
+      gap 0.24s var(--spring-smooth);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -506,17 +509,17 @@
     max-inline-size: 0;
     opacity: 0;
     overflow: hidden;
-    transform: translateX(-5px);
+    transform: translate3d(-4px, 0, 0);
     transition:
-      max-inline-size 0.36s var(--spring-smooth),
-      opacity 0.22s var(--ease-effects),
-      transform 0.32s var(--spring-smooth);
+      max-inline-size 0.24s var(--spring-smooth),
+      opacity 0.16s var(--ease-effects),
+      transform 0.22s var(--spring-smooth);
   }
 
   .pill-item.is-active .pill-label {
-    max-inline-size: 96px;
+    max-inline-size: var(--label-w, 96px);
     opacity: 1;
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 
   /* Buttons */
@@ -1687,10 +1690,14 @@
       border-radius: 24px;
       padding: 10px 14px;
       gap: 10px;
+      backdrop-filter: blur(16px) saturate(1.45);
+      -webkit-backdrop-filter: blur(16px) saturate(1.45);
     }
     .nav-links {
       order: 3;
-      flex: 1 0 100%;
+      width: fit-content;
+      max-inline-size: 100%;
+      margin-inline: auto;
       justify-content: center;
     }
     section[id] {
@@ -1743,6 +1750,9 @@
 
   /* Large Mobile & Phablets */
   @media (max-width: 680px) {
+    .ambient-blob {
+      filter: blur(64px);
+    }
     .container {
       width: min(100% - 1.5rem, 1160px);
     }
@@ -1864,7 +1874,7 @@
       padding-inline: 8px;
     }
     .compact-pill-bar .pill-item.is-active {
-      padding-inline: 9px;
+      padding-inline: 8px;
       gap: 0;
     }
     .compact-pill-bar .pill-label {
@@ -1873,7 +1883,10 @@
     .nav-links {
       padding: 3px;
       gap: 2px;
-      justify-content: space-between;
+      width: fit-content;
+      max-inline-size: 100%;
+      margin-inline: auto;
+      justify-content: center;
     }
     .nav-links .name-pill-indicator {
       top: 3px;
