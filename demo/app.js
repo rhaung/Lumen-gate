@@ -234,12 +234,13 @@
   };
 
   /* ========================================================================
-     Liquid Glass Name Pill Switcher Controller (Source 1)
-     Stretches wide while sliding across siblings, then contracts onto active item.
+     Liquid Glass Name Pill Switcher Controller (Zero-Thrash Elastic Glide)
      ======================================================================== */
   function createNamePillController(barEl, indicatorEl) {
+    let stretchTimer = null;
     let settleTimer = null;
-    let rafTrack = null;
+    let resizeRaf = null;
+    const itemDeltaMap = new WeakMap();
 
     function getMetrics(itemEl) {
       const barRect = barEl.getBoundingClientRect();
@@ -250,77 +251,122 @@
       };
     }
 
-    function snapToActive(animate = false) {
-      const active = barEl.querySelector(".pill-item.is-active");
-      if (!active) return;
-      const { left, width } = getMetrics(active);
-      if (!animate) {
+    function refreshMetrics() {
+      const items = Array.from(barEl.querySelectorAll(".pill-item"));
+      items.forEach((item) => {
+        const label = item.querySelector(".pill-label");
+        if (!label) {
+          itemDeltaMap.set(item, 0);
+          return;
+        }
+        const labelStyle = getComputedStyle(label);
+        if (labelStyle.display === "none") {
+          itemDeltaMap.set(item, 0);
+          return;
+        }
+        const labelW = Math.ceil(label.scrollWidth);
+        label.style.setProperty("--label-w", `${labelW}px`);
+        // Active item adds labelW + gap(7px) + horizontal padding delta(6px)
+        itemDeltaMap.set(item, labelW > 0 ? labelW + 13 : 0);
+      });
+    }
+
+    function setIndicator(left, width, instant = false) {
+      if (instant) {
         const prevTransition = indicatorEl.style.transition;
         indicatorEl.style.transition = "none";
-        indicatorEl.style.transform = `translateX(${left.toFixed(1)}px)`;
+        indicatorEl.style.transform = `translate3d(${left.toFixed(1)}px, 0, 0)`;
         indicatorEl.style.width = `${width.toFixed(1)}px`;
         void indicatorEl.offsetWidth;
         indicatorEl.style.transition = prevTransition;
       } else {
-        indicatorEl.style.transform = `translateX(${left.toFixed(1)}px)`;
+        indicatorEl.style.transform = `translate3d(${left.toFixed(1)}px, 0, 0)`;
         indicatorEl.style.width = `${width.toFixed(1)}px`;
       }
     }
 
+    function snapToActive(animate = false) {
+      clearTimeout(stretchTimer);
+      clearTimeout(settleTimer);
+      refreshMetrics();
+      const active = barEl.querySelector(".pill-item.is-active");
+      if (!active) return;
+      const { left, width } = getMetrics(active);
+      indicatorEl.classList.remove("is-stretching");
+      setIndicator(left, width, !animate);
+    }
+
     function selectItem(nextItem) {
+      const items = Array.from(barEl.querySelectorAll(".pill-item"));
       const prevActive = barEl.querySelector(".pill-item.is-active");
       if (!nextItem || prevActive === nextItem) {
         snapToActive(true);
         return;
       }
 
+      clearTimeout(stretchTimer);
       clearTimeout(settleTimer);
-      cancelAnimationFrame(rafTrack);
 
+      const prevIdx = prevActive ? items.indexOf(prevActive) : -1;
+      const targetIdx = items.indexOf(nextItem);
       const oldM = prevActive ? getMetrics(prevActive) : getMetrics(nextItem);
       const preNewM = getMetrics(nextItem);
 
-      // Update active states (siblings shift smoothly while new label reveals)
-      barEl.querySelectorAll(".pill-item").forEach((btn) => {
+      items.forEach((btn) => {
         const isTarget = btn === nextItem;
         btn.classList.toggle("is-active", isTarget);
         btn.setAttribute("aria-checked", String(isTarget));
       });
 
-      // Phase 1: Stretch capsule across old -> new while sliding (Source 1 Name Pill)
-      const spanLeft = Math.min(oldM.left, preNewM.left);
-      const spanRight = Math.max(oldM.left + oldM.width, preNewM.left + preNewM.width);
-      const stretchedWidth = Math.max(spanRight - spanLeft, oldM.width + 18);
+      const prevDelta = itemDeltaMap.get(prevActive) || 0;
+      const targetDelta = itemDeltaMap.get(nextItem) || 0;
+      const finalLeft =
+        targetIdx > prevIdx
+          ? Math.max(0, preNewM.left - prevDelta)
+          : preNewM.left;
+      const finalWidth = preNewM.width + targetDelta;
+
+      // Phase 1: Brief elastic stretch bridging old -> final bounds
+      const spanLeft = Math.min(oldM.left, finalLeft);
+      const spanRight = Math.max(oldM.left + oldM.width, finalLeft + finalWidth);
+      const stretchedWidth = Math.max(finalWidth, spanRight - spanLeft);
 
       indicatorEl.classList.add("is-stretching");
-      indicatorEl.style.transform = `translateX(${spanLeft.toFixed(1)}px)`;
-      indicatorEl.style.width = `${stretchedWidth.toFixed(1)}px`;
+      setIndicator(spanLeft, stretchedWidth, false);
 
-      // Phase 2: Contract and follow target as label finishes expanding
-      settleTimer = setTimeout(() => {
+      // Phase 2: Single smooth spring contraction onto exact target
+      stretchTimer = setTimeout(() => {
         indicatorEl.classList.remove("is-stretching");
-        const startTrack = performance.now();
-        function track(now) {
-          snapToActive(true);
-          if (now - startTrack < 440) {
-            rafTrack = requestAnimationFrame(track);
-          }
+        setIndicator(finalLeft, finalWidth, false);
+      }, 95);
+
+      // Silent sub-pixel verification once transitions settle
+      settleTimer = setTimeout(() => {
+        const actual = getMetrics(nextItem);
+        if (
+          Math.abs(actual.left - finalLeft) > 0.8 ||
+          Math.abs(actual.width - finalWidth) > 0.8
+        ) {
+          setIndicator(actual.left, actual.width, false);
         }
-        rafTrack = requestAnimationFrame(track);
-      }, 135);
+      }, 310);
     }
 
-    // Keep indicator perfectly aligned on resize, orientation change, or label width changes
-    if (typeof ResizeObserver !== "undefined") {
-      const ro = new ResizeObserver(() => snapToActive(false));
-      ro.observe(barEl);
-    }
-    window.addEventListener("resize", () => snapToActive(false), { passive: true });
+    const scheduleSnap = () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = null;
+        snapToActive(false);
+      });
+    };
+
+    window.addEventListener("resize", scheduleSnap, { passive: true });
     window.addEventListener("orientationchange", () => {
-      setTimeout(() => snapToActive(false), 120);
+      setTimeout(() => snapToActive(false), 140);
     }, { passive: true });
 
-    return { selectItem, snapToActive };
+    refreshMetrics();
+    return { selectItem, snapToActive, refreshMetrics };
   }
 
   const langPillCtrl = createNamePillController(langSwitcher, langPillIndicator);
@@ -426,6 +472,7 @@
     }
 
     // Update Language Name Pill indicator
+    langPillCtrl.refreshMetrics();
     const targetLangBtn = langSwitcher.querySelector(`[data-lang="${currentLang}"]`);
     if (animate && targetLangBtn) {
       langPillCtrl.selectItem(targetLangBtn);
@@ -439,7 +486,7 @@
     }
 
     // Re-fit Theme Name Pill since Light/Dark label width changed
-    requestAnimationFrame(() => themePillCtrl.snapToActive(true));
+    requestAnimationFrame(() => themePillCtrl.snapToActive(false));
 
     if (animate) {
       playPanelTextReveal(mode);
