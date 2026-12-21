@@ -353,17 +353,18 @@
   };
 
   /* ========================================================================
-     1. NAME PILL CONTROLLER (Elastic Liquid Indicator)
+     1. NAME PILL CONTROLLER (Zero-Thrash Elastic Liquid Indicator)
      ======================================================================== */
   function createNamePillController(bar, indicator) {
     if (!bar || !indicator) {
-      return { moveTo: () => {}, snap: () => {} };
+      return { moveTo: () => {}, snap: () => {}, refreshMetrics: () => {} };
     }
 
     let currentItem = bar.querySelector(".pill-item.is-active");
     let stretchTimeout = null;
     let settleTimeout = null;
-    let rafId = null;
+    let resizeRaf = null;
+    const itemDeltaMap = new WeakMap();
 
     const getMetrics = (item) => {
       if (!item) return null;
@@ -373,25 +374,69 @@
       return { left, width: itemRect.width };
     };
 
-    const applyInstant = (metrics) => {
-      if (!metrics) return;
-      indicator.classList.remove("is-stretching");
-      indicator.style.transform = `translateX(${metrics.left}px)`;
-      indicator.style.width = `${metrics.width}px`;
+    const refreshMetrics = () => {
+      const items = Array.from(bar.querySelectorAll(".pill-item"));
+      items.forEach((item) => {
+        const label = item.querySelector(".pill-label");
+        if (!label) {
+          itemDeltaMap.set(item, 0);
+          return;
+        }
+        const labelStyle = getComputedStyle(label);
+        if (labelStyle.display === "none") {
+          itemDeltaMap.set(item, 0);
+          return;
+        }
+        const labelW = Math.ceil(label.scrollWidth);
+        label.style.setProperty("--label-w", `${labelW}px`);
+        // Active item adds labelW + gap + horizontal padding delta vs idle state
+        const isSmallMobile = window.matchMedia("(max-width: 520px)").matches;
+        const padDelta = isSmallMobile ? 4 : 6;
+        const gapDelta = isSmallMobile ? 5 : 6;
+        itemDeltaMap.set(item, labelW > 0 ? labelW + padDelta + gapDelta : 0);
+      });
+    };
+
+    const setIndicator = (left, width, instant = false) => {
+      if (instant) {
+        const prevTransition = indicator.style.transition;
+        indicator.style.transition = "none";
+        indicator.style.transform = `translate3d(${left.toFixed(1)}px, 0, 0)`;
+        indicator.style.width = `${width.toFixed(1)}px`;
+        void indicator.offsetWidth;
+        indicator.style.transition = prevTransition;
+      } else {
+        indicator.style.transform = `translate3d(${left.toFixed(1)}px, 0, 0)`;
+        indicator.style.width = `${width.toFixed(1)}px`;
+      }
     };
 
     const snap = () => {
+      if (stretchTimeout) clearTimeout(stretchTimeout);
+      if (settleTimeout) clearTimeout(settleTimeout);
+      refreshMetrics();
       currentItem = bar.querySelector(".pill-item.is-active");
       const m = getMetrics(currentItem);
-      if (m) applyInstant(m);
+      if (m) {
+        indicator.classList.remove("is-stretching");
+        setIndicator(m.left, m.width, true);
+      }
     };
 
     const moveTo = (targetItem, { animate = true } = {}) => {
       if (!targetItem) return;
+      const items = Array.from(bar.querySelectorAll(".pill-item"));
       const prevItem = currentItem;
-      const prevMetrics = prevItem ? getMetrics(prevItem) : null;
+      const prevIdx = prevItem ? items.indexOf(prevItem) : -1;
+      const targetIdx = items.indexOf(targetItem);
 
-      bar.querySelectorAll(".pill-item").forEach((el) => {
+      const prevMetrics = prevItem ? getMetrics(prevItem) : null;
+      const preTargetMetrics = getMetrics(targetItem);
+
+      if (stretchTimeout) clearTimeout(stretchTimeout);
+      if (settleTimeout) clearTimeout(settleTimeout);
+
+      items.forEach((el) => {
         const isTarget = el === targetItem;
         el.classList.toggle("is-active", isTarget);
         if (el.getAttribute("role") === "radio") {
@@ -401,71 +446,79 @@
 
       currentItem = targetItem;
 
-      if (stretchTimeout) clearTimeout(stretchTimeout);
-      if (settleTimeout) clearTimeout(settleTimeout);
-      if (rafId) cancelAnimationFrame(rafId);
-
-      const measureAndMove = () => {
-        const nextMetrics = getMetrics(targetItem);
-        if (!nextMetrics) return;
-
-        if (!animate || !prevMetrics || prefersReducedMotion.matches || prevItem === targetItem) {
-          applyInstant(nextMetrics);
-          return;
-        }
-
-        // Elastic liquid stretch bridging previous & target positions
-        const minLeft = Math.min(prevMetrics.left, nextMetrics.left);
-        const maxRight = Math.max(
-          prevMetrics.left + prevMetrics.width,
-          nextMetrics.left + nextMetrics.width
-        );
-        const bridgeWidth = Math.max(nextMetrics.width, maxRight - minLeft);
-
-        indicator.classList.add("is-stretching");
-        indicator.style.transform = `translateX(${minLeft}px)`;
-        indicator.style.width = `${bridgeWidth}px`;
-
-        stretchTimeout = setTimeout(() => {
+      if (
+        !animate ||
+        !prevMetrics ||
+        !preTargetMetrics ||
+        prefersReducedMotion.matches ||
+        prevItem === targetItem
+      ) {
+        const m = getMetrics(targetItem);
+        if (m) {
           indicator.classList.remove("is-stretching");
-          const settled = getMetrics(currentItem);
-          if (settled) {
-            indicator.style.transform = `translateX(${settled.left}px)`;
-            indicator.style.width = `${settled.width}px`;
-          }
-        }, 125);
-      };
+          setIndicator(m.left, m.width, true);
+        }
+        return;
+      }
 
-      // Wait for CSS label expansion transition to compute target width accurately
-      rafId = requestAnimationFrame(() => {
-        measureAndMove();
-        // Final settle sync after label transition completes
-        settleTimeout = setTimeout(() => {
-          if (currentItem === targetItem) {
-            const finalMetrics = getMetrics(targetItem);
-            if (finalMetrics) {
-              indicator.classList.remove("is-stretching");
-              indicator.style.transform = `translateX(${finalMetrics.left}px)`;
-              indicator.style.width = `${finalMetrics.width}px`;
-            }
-          }
-        }, 380);
+      // Predict exact final position & width with zero layout thrash
+      const prevDelta = itemDeltaMap.get(prevItem) || 0;
+      const targetDelta = itemDeltaMap.get(targetItem) || 0;
+      const finalLeft =
+        targetIdx > prevIdx
+          ? Math.max(0, preTargetMetrics.left - prevDelta)
+          : preTargetMetrics.left;
+      const finalWidth = preTargetMetrics.width + targetDelta;
+
+      // Phase 1: Brief elastic stretch bridging previous & final bounds
+      const minLeft = Math.min(prevMetrics.left, finalLeft);
+      const maxRight = Math.max(
+        prevMetrics.left + prevMetrics.width,
+        finalLeft + finalWidth
+      );
+      const bridgeWidth = Math.max(finalWidth, maxRight - minLeft);
+
+      indicator.classList.add("is-stretching");
+      setIndicator(minLeft, bridgeWidth, false);
+
+      // Phase 2: Single smooth spring contraction straight onto exact target
+      stretchTimeout = setTimeout(() => {
+        indicator.classList.remove("is-stretching");
+        setIndicator(finalLeft, finalWidth, false);
+      }, 95);
+
+      // Silent sub-pixel verification once transitions finish (no visual jump if accurate)
+      settleTimeout = setTimeout(() => {
+        if (currentItem !== targetItem) return;
+        const actual = getMetrics(targetItem);
+        if (!actual) return;
+        if (
+          Math.abs(actual.left - finalLeft) > 0.8 ||
+          Math.abs(actual.width - finalWidth) > 0.8
+        ) {
+          setIndicator(actual.left, actual.width, false);
+        }
+      }, 310);
+    };
+
+    const scheduleSnap = () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = null;
+        snap();
       });
     };
 
-    if (typeof ResizeObserver !== "undefined") {
-      const ro = new ResizeObserver(() => snap());
-      ro.observe(bar);
-    }
-    window.addEventListener("resize", snap, { passive: true });
+    window.addEventListener("resize", scheduleSnap, { passive: true });
     window.addEventListener("orientationchange", () => {
-      setTimeout(snap, 120);
+      setTimeout(snap, 140);
     }, { passive: true });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => snap());
     }
 
-    return { moveTo, snap };
+    refreshMetrics();
+    return { moveTo, snap, refreshMetrics };
   }
 
   const navPill = createNamePillController(dom.navPillBar, dom.navPillIndicator);
@@ -587,6 +640,7 @@
     }
 
     // Update language Name Pill
+    langPill.refreshMetrics();
     if (dom.langSwitcher) {
       const targetBtn = dom.langSwitcher.querySelector(`.pill-item[data-lang="${state.lang}"]`);
       if (targetBtn) langPill.moveTo(targetBtn, { animate: animatePill });
@@ -719,6 +773,8 @@
 
     if (!sections.length) return;
 
+    let scrollSpyHoldUntil = 0;
+
     const activateNav = (id) => {
       if (state.activeSection === id) return;
       state.activeSection = id;
@@ -726,13 +782,22 @@
       if (link) navPill.moveTo(link, { animate: true });
     };
 
-    // Clicking nav links updates indicator right away
+    // Clicking nav links glides straight to target without intermediate spy jitter
     dom.navPillBar.querySelectorAll(".pill-item[data-section]").forEach((link) => {
       link.addEventListener("click", () => {
         const sec = link.getAttribute("data-section");
-        if (sec) activateNav(sec);
+        if (sec) {
+          scrollSpyHoldUntil = performance.now() + 750;
+          activateNav(sec);
+        }
       });
     });
+
+    const releaseSpyHold = () => {
+      scrollSpyHoldUntil = 0;
+    };
+    window.addEventListener("wheel", releaseSpyHold, { passive: true });
+    window.addEventListener("touchstart", releaseSpyHold, { passive: true });
 
     if (typeof IntersectionObserver !== "undefined") {
       const ratios = new Map();
@@ -741,6 +806,7 @@
           entries.forEach((entry) => {
             ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
           });
+          if (performance.now() < scrollSpyHoldUntil) return;
           let bestId = state.activeSection;
           let bestScore = 0;
           ratios.forEach((ratio, id) => {
