@@ -369,7 +369,7 @@
       if (!item) return null;
       const barRect = bar.getBoundingClientRect();
       const itemRect = item.getBoundingClientRect();
-      const left = itemRect.left - barRect.left;
+      const left = itemRect.left - barRect.left - bar.clientLeft;
       return { left, width: itemRect.width };
     };
 
@@ -458,6 +458,9 @@
       ro.observe(bar);
     }
     window.addEventListener("resize", snap, { passive: true });
+    window.addEventListener("orientationchange", () => {
+      setTimeout(snap, 120);
+    }, { passive: true });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => snap());
     }
@@ -557,6 +560,7 @@
 
     try {
       localStorage.setItem("lumen_site_lang", state.lang);
+      localStorage.setItem("lumen_lang", state.lang);
     } catch {
       // ignore storage failures in private/file contexts
     }
@@ -663,10 +667,10 @@
   function renderPreviewCountdown() {
     const total = 30;
     const sec = Math.max(0, state.previewSeconds);
-    const pct = Math.max(0, Math.min(100, (sec / total) * 100));
+    const ratio = Math.max(0, Math.min(1, sec / total));
     if (dom.previewBadge) dom.previewBadge.textContent = `${sec}s`;
     if (dom.previewClock) dom.previewClock.textContent = `00:${String(sec).padStart(2, "0")}`;
-    if (dom.previewBarFill) dom.previewBarFill.style.width = `${pct}%`;
+    if (dom.previewBarFill) dom.previewBarFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
 
   function stopPreviewTimer() {
@@ -898,7 +902,12 @@
      7. GLASS LENS CURSOR GLOW
      ======================================================================== */
   function setupGlassLensHover() {
-    if (prefersReducedMotion.matches) return;
+    if (
+      prefersReducedMotion.matches ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      return;
+    }
     const cards = document.querySelectorAll(".glass-lens-card");
     cards.forEach((card) => {
       card.addEventListener("pointermove", (e) => {
@@ -992,10 +1001,10 @@
           ? "light"
           : "dark";
 
-    // Load saved language
+    // Load saved language (shared across landing page & demo)
     let savedLang = null;
     try {
-      savedLang = localStorage.getItem("lumen_site_lang");
+      savedLang = localStorage.getItem("lumen_site_lang") || localStorage.getItem("lumen_lang");
     } catch {
       savedLang = null;
     }
