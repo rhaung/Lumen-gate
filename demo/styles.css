@@ -166,8 +166,14 @@ body {
   font-family: "Inter", "Noto Sans TC", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
   background: var(--bg-base);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.35s ease, color 0.3s ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .sr-only {
@@ -286,8 +292,10 @@ body {
   height: 16px;
 }
 
-.back-home-pill:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .back-home-pill:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .back-home-pill:active {
@@ -323,7 +331,7 @@ body {
 .name-pill-indicator {
   position: absolute;
   top: 5px;
-  left: 5px;
+  left: 0;
   height: calc(100% - 10px);
   width: 0;
   border-radius: var(--radius-pill);
@@ -372,8 +380,10 @@ body {
     gap 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.pill-item:hover:not(.is-active) {
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .pill-item:hover:not(.is-active) {
+    color: var(--ink);
+  }
 }
 
 .pill-item.is-active {
@@ -436,10 +446,10 @@ body {
 .page {
   position: relative;
   z-index: 1;
-  min-height: calc(100vh - 70px);
+  min-height: calc(100dvh - 74px);
   display: grid;
   place-items: center;
-  padding: 18px 24px 32px;
+  padding: 18px 24px calc(32px + env(safe-area-inset-bottom, 0px));
 }
 
 .liquid-glass-card {
@@ -965,7 +975,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   font-size: 13px;
   margin: 2px 4px 4px;
 }
@@ -1040,8 +1051,10 @@ body {
   pointer-events: none;
 }
 
-.btn:hover:not(:disabled)::before {
-  left: 140%;
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled)::before {
+    left: 140%;
+  }
 }
 
 .btn:active {
@@ -1067,12 +1080,14 @@ body {
   -webkit-backdrop-filter: blur(12px);
 }
 
-.btn-primary:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow:
-    0 18px 36px -12px rgba(79, 70, 229, 0.85),
-    0 0 22px -6px rgba(56, 189, 248, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.58);
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow:
+      0 18px 36px -12px rgba(79, 70, 229, 0.85),
+      0 0 22px -6px rgba(56, 189, 248, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  }
 }
 
 /* Secondary Frosted Liquid Glass Button */
@@ -1088,10 +1103,12 @@ body {
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
 }
 
-.btn-outline:hover:not(:disabled) {
-  transform: translateY(-1px);
-  background: var(--btn-ghost-bg-hover);
-  border-color: var(--field-border-focus);
+@media (hover: hover) and (pointer: fine) {
+  .btn-outline:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: var(--btn-ghost-bg-hover);
+    border-color: var(--field-border-focus);
+  }
 }
 
 /* Liquid Glass Button on Saturated Wave Panel */
@@ -1107,11 +1124,13 @@ body {
   -webkit-backdrop-filter: blur(14px);
 }
 
-.btn-panel:hover {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.94);
-  color: #4338ca;
-  border-color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  .btn-panel:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.94);
+    color: #4338ca;
+    border-color: #ffffff;
+  }
 }
 
 /* Masked vertical text roll for primary button status transitions */
@@ -1270,6 +1289,7 @@ body {
   display: grid;
   place-items: center;
   padding: 36px;
+  overflow-y: auto;
   opacity: 0;
   pointer-events: none;
   transform: translateY(10px);
@@ -1426,9 +1446,10 @@ html[data-theme="light"] .btn-danger-ghost {
 .toast-stack {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 50;
+  width: min(calc(100vw - 24px), 420px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1441,7 +1462,8 @@ html[data-theme="light"] .btn-danger-ghost {
   align-items: center;
   gap: 10px;
   padding: 12px 18px;
-  max-height: 64px;
+  max-width: 100%;
+  max-height: 120px;
   border-radius: var(--radius-pill);
   background: var(--toast-bg);
   border: 1px solid var(--toast-border);
@@ -1450,6 +1472,7 @@ html[data-theme="light"] .btn-danger-ghost {
   color: var(--toast-ink);
   font-size: 13.5px;
   font-weight: 500;
+  line-height: 1.4;
   box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.48);
   opacity: 0;
   transform: translateY(12px) scale(0.97);
@@ -1498,17 +1521,28 @@ html[data-theme="light"] .btn-danger-ghost {
   color: var(--ink-muted);
 }
 
-/* Mobile Layout */
-@media (max-width: 780px) {
+/* Landscape Tablet Breathing Room */
+@media (max-width: 960px) {
+  .form-slot {
+    padding: 40px 32px;
+  }
+
+  .brand-overlay {
+    padding: 40px 32px;
+  }
+}
+
+/* Portrait Tablet & Mobile Layout */
+@media (max-width: 860px) {
   .top-controls {
-    justify-content: center;
-    padding-top: 16px;
+    padding: 16px 20px 0;
+    gap: 10px;
   }
 
   .auth-card {
     grid-template-columns: 1fr;
-    min-height: 550px;
-    max-width: 440px;
+    min-height: auto;
+    max-width: 460px;
   }
 
   .wave-layer,
@@ -1518,10 +1552,115 @@ html[data-theme="light"] .btn-danger-ghost {
 
   .form-slot {
     grid-area: 1 / 1;
-    padding: 36px 26px;
+    padding: 36px 28px;
   }
 
   .mobile-switch {
     display: block;
+  }
+
+  /* 16px input font-size prevents iOS Safari automatic zoom on focus */
+  .field input,
+  .field-text-mirror {
+    font-size: 16px;
+  }
+}
+
+/* Compact Mobile Phones */
+@media (max-width: 540px) {
+  .top-controls {
+    padding: 12px 12px 0;
+    gap: 6px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .back-home-pill {
+    margin-right: 0;
+    height: 38px;
+    padding: 0 11px 0 8px;
+    gap: 4px;
+    font-size: 0.78rem;
+    flex: none;
+  }
+
+  .liquid-pill-bar {
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .name-pill-indicator {
+    top: 3px;
+    height: calc(100% - 6px);
+  }
+
+  .pill-item {
+    height: 30px;
+    padding: 0 8px;
+  }
+
+  .pill-item.is-active {
+    padding: 0 9px;
+    gap: 0;
+  }
+
+  .pill-label {
+    display: none;
+  }
+
+  .page {
+    min-height: calc(100dvh - 58px);
+    padding: 14px 12px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .auth-card {
+    border-radius: 24px;
+  }
+
+  .form-slot {
+    padding: 28px 18px;
+  }
+
+  .form-title {
+    font-size: 24px;
+  }
+
+  .form-subtitle {
+    margin-bottom: 20px;
+    font-size: 13.5px;
+  }
+
+  .session-overlay {
+    padding: 24px 18px;
+  }
+
+  .modal-card {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .modal-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Keep native text visible on touchscreens for reliable IME, autocorrect, and selection */
+@media (pointer: coarse) {
+  .field.has-mirror input,
+  .field.has-mirror input:-webkit-autofill,
+  .field.has-mirror input:-webkit-autofill:hover,
+  .field.has-mirror input:-webkit-autofill:focus {
+    color: var(--ink);
+    -webkit-text-fill-color: var(--ink);
+  }
+
+  .field-text-mirror {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-blob {
+    animation: none !important;
   }
 }
