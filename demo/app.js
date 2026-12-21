@@ -217,10 +217,12 @@
   const strengthMeter = document.getElementById("strengthMeter");
   const strengthFill = document.getElementById("strengthFill");
   const strengthLabel = document.getElementById("strengthLabel");
+  const metaThemeColor = document.getElementById("metaThemeColor");
+  const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
   let mode = "login"; // "login" => brand panel on right; "signup" => brand panel on left
   let isAnimating = false;
-  let currentLang = localStorage.getItem("lumen_lang") || "en";
+  let currentLang = localStorage.getItem("lumen_lang") || localStorage.getItem("lumen_site_lang") || "en";
   if (!I18N[currentLang]) currentLang = "en";
   let currentTheme = localStorage.getItem("lumen_theme") || "dark";
   if (currentTheme !== "light" && currentTheme !== "dark") currentTheme = "dark";
@@ -243,7 +245,7 @@
       const barRect = barEl.getBoundingClientRect();
       const itemRect = itemEl.getBoundingClientRect();
       return {
-        left: itemRect.left - barRect.left,
+        left: itemRect.left - barRect.left - barEl.clientLeft,
         width: itemRect.width,
       };
     }
@@ -255,12 +257,12 @@
       if (!animate) {
         const prevTransition = indicatorEl.style.transition;
         indicatorEl.style.transition = "none";
-        indicatorEl.style.transform = `translateX(${(left - 5).toFixed(1)}px)`;
+        indicatorEl.style.transform = `translateX(${left.toFixed(1)}px)`;
         indicatorEl.style.width = `${width.toFixed(1)}px`;
         void indicatorEl.offsetWidth;
         indicatorEl.style.transition = prevTransition;
       } else {
-        indicatorEl.style.transform = `translateX(${(left - 5).toFixed(1)}px)`;
+        indicatorEl.style.transform = `translateX(${left.toFixed(1)}px)`;
         indicatorEl.style.width = `${width.toFixed(1)}px`;
       }
     }
@@ -291,7 +293,7 @@
       const stretchedWidth = Math.max(spanRight - spanLeft, oldM.width + 18);
 
       indicatorEl.classList.add("is-stretching");
-      indicatorEl.style.transform = `translateX(${(spanLeft - 5).toFixed(1)}px)`;
+      indicatorEl.style.transform = `translateX(${spanLeft.toFixed(1)}px)`;
       indicatorEl.style.width = `${stretchedWidth.toFixed(1)}px`;
 
       // Phase 2: Contract and follow target as label finishes expanding
@@ -308,12 +310,15 @@
       }, 135);
     }
 
-    // Keep indicator perfectly aligned on resize or label width changes
+    // Keep indicator perfectly aligned on resize, orientation change, or label width changes
     if (typeof ResizeObserver !== "undefined") {
       const ro = new ResizeObserver(() => snapToActive(false));
       ro.observe(barEl);
     }
-    window.addEventListener("resize", () => snapToActive(false));
+    window.addEventListener("resize", () => snapToActive(false), { passive: true });
+    window.addEventListener("orientationchange", () => {
+      setTimeout(() => snapToActive(false), 120);
+    }, { passive: true });
 
     return { selectItem, snapToActive };
   }
@@ -342,6 +347,9 @@
 
     const commit = () => {
       document.documentElement.setAttribute("data-theme", currentTheme);
+      if (metaThemeColor) {
+        metaThemeColor.setAttribute("content", currentTheme === "light" ? "#e9effb" : "#070b16");
+      }
     };
 
     if (withTransition && typeof document.startViewTransition === "function" && sourceEl) {
@@ -380,6 +388,7 @@
     if (!I18N[lang]) return;
     currentLang = lang;
     localStorage.setItem("lumen_lang", currentLang);
+    localStorage.setItem("lumen_site_lang", currentLang);
     document.documentElement.lang = currentLang;
     document.title = t("pageTitle");
 
@@ -575,7 +584,10 @@
       }
 
       function syncMirrorVisibility() {
-        if (!mirror) return;
+        if (!mirror || isTouchDevice) {
+          field.classList.remove("has-mirror");
+          return;
+        }
         const hasSelection =
           document.activeElement === input &&
           typeof input.selectionStart === "number" &&
@@ -779,7 +791,7 @@
 
       input.addEventListener("scroll", syncMirrorScroll);
       input.addEventListener("select", syncMirrorVisibility);
-      input.addEventListener("mouseup", () => {
+      input.addEventListener("pointerup", () => {
         syncMirrorVisibility();
         syncMirrorScroll();
       });
@@ -913,7 +925,7 @@
 
     const nextMode = mode === "login" ? "signup" : "login";
 
-    if (window.matchMedia("(max-width: 780px)").matches) {
+    if (window.matchMedia("(max-width: 860px)").matches) {
       mode = nextMode;
       authCard.dataset.mode = mode;
       syncAria(mode);
